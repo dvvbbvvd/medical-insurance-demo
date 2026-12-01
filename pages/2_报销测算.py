@@ -16,7 +16,7 @@ import pandas as pd
 import streamlit as st
 from pydantic import ValidationError
 
-import medical_insurance.ui.runtime as runtime
+import medical_insurance.ui.runtime as runtime_module
 from medical_insurance.calculator import calculate_reimbursement
 from medical_insurance.config import DEMO_DISCLAIMER
 from medical_insurance.history import HistoryRepository
@@ -303,7 +303,9 @@ if submitted:
                     document,
                 )
                 try:
-                    record_id = HistoryRepository(runtime.DEFAULT_DB_PATH).save(
+                    record_id = HistoryRepository(
+                        runtime_module.DEFAULT_DB_PATH
+                    ).save(
                         data,
                         result,
                         rule.id,

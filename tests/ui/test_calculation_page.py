@@ -158,6 +158,7 @@ def test_default_demo_calculates_and_shows_explainable_result(
     assert "年度限额" in warnings
     assert len(app.get("plotly_chart")) == 1
     assert app.button(key="view_policy_source").label == "查看相关政策原文"
+    assert len(HistoryRepository(calculation_db).list_records()) == 1
 
 
 def test_calculation_regions_exclude_official_only_regions(
