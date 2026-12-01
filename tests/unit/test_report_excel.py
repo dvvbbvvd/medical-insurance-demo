@@ -1,0 +1,63 @@
+from io import BytesIO
+
+from openpyxl import load_workbook
+
+from medical_insurance.report_excel import build_calculation_workbook
+
+
+def test_workbook_contains_required_sheets_and_disclaimer(make_result_bundle) -> None:
+    data, result, rule, document = make_result_bundle()
+    content = build_calculation_workbook(data, result, rule, document)
+    workbook = load_workbook(BytesIO(content))
+
+    assert workbook.sheetnames == ["测算结果", "计算过程", "政策依据"]
+    assert "课程演示" in workbook["测算结果"]["A1"].value
+    exported_steps = [
+        row[1].value for row in workbook["计算过程"].iter_rows(min_row=2)
+    ]
+    assert exported_steps == [step.name for step in result.steps]
+    assert workbook["政策依据"]["B2"].value == rule.source_document_id
+
+
+def test_yuan_amounts_use_two_decimal_number_format(make_result_bundle) -> None:
+    data, result, rule, document = make_result_bundle()
+    workbook = load_workbook(
+        BytesIO(build_calculation_workbook(data, result, rule, document))
+    )
+    sheet = workbook["测算结果"]
+
+    assert sheet["A4"].value == "医疗总费用（元）"
+    assert sheet["B4"].value == data.total_cost_fen / 100
+    assert sheet["B4"].number_format == "0.00"
+    assert sheet["A12"].value == "基本医保支付（元）"
+    assert sheet["B12"].value == result.basic_payment_fen / 100
+
+
+def test_exported_steps_preserve_formula_and_trace(make_result_bundle) -> None:
+    data, result, rule, document = make_result_bundle()
+    workbook = load_workbook(
+        BytesIO(build_calculation_workbook(data, result, rule, document))
+    )
+    sheet = workbook["计算过程"]
+
+    first = result.steps[0]
+    assert sheet["B2"].value == first.name
+    assert sheet["D2"].value == first.formula
+    assert sheet["E2"].value == first.output_fen
+    assert sheet["G2"].value == first.rule_id
+
+
+def test_policy_sheet_contains_source_and_conditions(make_result_bundle) -> None:
+    data, result, rule, document = make_result_bundle()
+    workbook = load_workbook(
+        BytesIO(build_calculation_workbook(data, result, rule, document))
+    )
+    sheet = workbook["政策依据"]
+    values = [sheet.cell(row=row, column=2).value for row in range(1, 15)]
+
+    assert document.title in values
+    assert document.document_number in values
+    assert document.source_url in values
+    assert "异地长期居住人员适用。" in values
+    assert rule.version in values
+    assert "课程演示" in sheet["A1"].value

@@ -1,0 +1,78 @@
+"""Streamlit 进程内共享的应用服务。"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+import streamlit as st
+
+from medical_insurance.config import (
+    DEFAULT_DB_PATH,
+    DEFAULT_MODEL_PATH,
+    DEFAULT_POLICIES_DIR,
+    DEFAULT_RULES_DIR,
+)
+from medical_insurance.intent_classifier import IntentClassifierService
+from medical_insurance.policy_loader import load_policy_package
+from medical_insurance.policy_repository import PolicyRepository
+from medical_insurance.search import PolicySearchService
+
+# 仅部署默认数据库会按需导入；测试或运维显式替换路径时保留空库提示。
+AUTO_BOOTSTRAP_DB_PATH = DEFAULT_DB_PATH
+
+
+class RuntimeUnavailable(RuntimeError):
+    """应用数据或服务无法初始化时显示的中文异常。"""
+
+
+@dataclass(frozen=True, slots=True)
+class ApplicationRuntime:
+    """页面共享的仓库、检索和分类服务。"""
+
+    repository: PolicyRepository
+    search_service: PolicySearchService
+    classifier: IntentClassifierService
+
+
+def bootstrap_policy_database(
+    db_path: Path,
+    policies_dir: Path,
+    rules_dir: Path,
+) -> None:
+    """首次启动时用版本化 JSON 初始化空政策库。"""
+
+    repository = PolicyRepository(db_path)
+    if repository.get_package_info() is not None:
+        return
+    package = load_policy_package(policies_dir, rules_dir)
+    repository.import_package(package)
+
+
+@st.cache_resource
+def get_runtime() -> ApplicationRuntime:
+    """创建并缓存本地数据访问与业务服务。"""
+
+    try:
+        if DEFAULT_DB_PATH == AUTO_BOOTSTRAP_DB_PATH:
+            bootstrap_policy_database(
+                DEFAULT_DB_PATH,
+                DEFAULT_POLICIES_DIR,
+                DEFAULT_RULES_DIR,
+            )
+        repository = PolicyRepository(DEFAULT_DB_PATH)
+        search_service = PolicySearchService(repository.list_search_units())
+        model_path = Path(
+            os.environ.get("MEDICAL_INSURANCE_MODEL_PATH", DEFAULT_MODEL_PATH)
+        )
+        classifier = IntentClassifierService(model_path)
+    except Exception as exc:
+        raise RuntimeUnavailable(
+            "应用数据或服务加载失败。请检查政策 JSON、数据库和项目依赖后重试。"
+        ) from exc
+    return ApplicationRuntime(
+        repository=repository,
+        search_service=search_service,
+        classifier=classifier,
+    )

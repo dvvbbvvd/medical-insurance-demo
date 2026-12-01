@@ -1,0 +1,260 @@
+"""SQLite 政策仓库与原子替换导入。"""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from dataclasses import dataclass
+from pathlib import Path
+
+from medical_insurance.database import connect, initialize_database
+from medical_insurance.models import (
+    PolicyDocument,
+    PolicyPackage,
+    PolicyPackageInfo,
+    PolicyRule,
+    SearchUnit,
+)
+
+
+@dataclass(frozen=True, slots=True)
+class ImportSummary:
+    """一次政策包导入的记录数量。"""
+
+    document_count: int
+    rule_count: int
+    section_count: int
+
+
+class PolicyRepository:
+    """提供政策包导入和页面所需只读查询。"""
+
+    def __init__(self, db_path: Path) -> None:
+        self.db_path = Path(db_path)
+        initialize_database(self.db_path)
+
+    def import_package(self, package: PolicyPackage) -> ImportSummary:
+        """在一个事务中全量替换政策包，失败时保留旧数据。"""
+
+        section_count = sum(len(document.sections) for document in package.documents)
+        connection = connect(self.db_path)
+        try:
+            connection.execute("BEGIN IMMEDIATE")
+            connection.execute("DELETE FROM policy_rules")
+            connection.execute("DELETE FROM policy_sections")
+            connection.execute("DELETE FROM policy_documents")
+            connection.execute("DELETE FROM policy_package")
+
+            manifest = package.manifest
+            connection.execute(
+                """
+                INSERT INTO policy_package (
+                    id, name, version, data_updated_at, source_kind,
+                    regions_json, description, manifest_json
+                )
+                VALUES (1, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    manifest.name,
+                    manifest.version,
+                    manifest.data_updated_at.isoformat(),
+                    manifest.source_kind,
+                    json.dumps(manifest.regions, ensure_ascii=False),
+                    manifest.description,
+                    manifest.model_dump_json(),
+                ),
+            )
+
+            for document in package.documents:
+                self._insert_document(connection, document)
+            for rule in package.rules:
+                self._insert_rule(connection, rule)
+
+            connection.commit()
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
+
+        return ImportSummary(
+            document_count=len(package.documents),
+            rule_count=len(package.rules),
+            section_count=section_count,
+        )
+
+    @staticmethod
+    def _insert_document(
+        connection: sqlite3.Connection,
+        document: PolicyDocument,
+    ) -> None:
+        connection.execute(
+            """
+            INSERT INTO policy_documents (
+                id, title, region_code, policy_type,
+                effective_from, effective_to, document_json
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                document.id,
+                document.title,
+                document.region_code,
+                document.policy_type.value,
+                document.effective_from.isoformat(),
+                document.effective_to.isoformat() if document.effective_to else None,
+                document.model_dump_json(),
+            ),
+        )
+
+        for position, section in enumerate(document.sections):
+            search_unit = SearchUnit(
+                document_id=document.id,
+                document_title=document.title,
+                document_number=document.document_number,
+                issuer=document.issuer,
+                published_at=document.published_at,
+                effective_from=document.effective_from,
+                effective_to=document.effective_to,
+                region_code=document.region_code,
+                region_name=document.region_name,
+                region_role=document.region_role,
+                policy_type=document.policy_type,
+                source_url=document.source_url,
+                version=document.version,
+                tags=document.tags,
+                summary=document.summary,
+                heading=section.heading,
+                text=section.text,
+                anchor=section.anchor,
+            )
+            connection.execute(
+                """
+                INSERT INTO policy_sections (
+                    document_id, anchor, position, heading, text,
+                    region_code, region_role, policy_type, published_at,
+                    effective_from, effective_to, search_unit_json
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    document.id,
+                    section.anchor,
+                    position,
+                    section.heading,
+                    section.text,
+                    document.region_code,
+                    document.region_role.value,
+                    document.policy_type.value,
+                    document.published_at.isoformat(),
+                    document.effective_from.isoformat(),
+                    document.effective_to.isoformat() if document.effective_to else None,
+                    search_unit.model_dump_json(),
+                ),
+            )
+
+    @staticmethod
+    def _insert_rule(connection: sqlite3.Connection, rule: PolicyRule) -> None:
+        connection.execute(
+            """
+            INSERT INTO policy_rules (
+                id, source_document_id, source_anchor,
+                insured_region_code, treatment_region_code, insurance_type,
+                person_category, filing_type, hospital_level,
+                effective_from, effective_to, version, rule_json
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                rule.id,
+                rule.source_document_id,
+                rule.source_anchor,
+                rule.insured_region_code,
+                rule.treatment_region_code,
+                rule.insurance_type.value,
+                rule.person_category.value,
+                rule.filing_type.value,
+                rule.hospital_level.value,
+                rule.effective_from.isoformat(),
+                rule.effective_to.isoformat() if rule.effective_to else None,
+                rule.version,
+                rule.model_dump_json(),
+            ),
+        )
+
+    def get_document(self, document_id: str) -> PolicyDocument | None:
+        """按稳定 ID 读取完整政策文档。"""
+
+        connection = connect(self.db_path)
+        try:
+            row = connection.execute(
+                "SELECT document_json FROM policy_documents WHERE id = ?",
+                (document_id,),
+            ).fetchone()
+        finally:
+            connection.close()
+        return (
+            PolicyDocument.model_validate_json(row["document_json"])
+            if row is not None
+            else None
+        )
+
+    def list_search_units(self) -> list[SearchUnit]:
+        """按文档和段落顺序返回检索单元。"""
+
+        connection = connect(self.db_path)
+        try:
+            rows = connection.execute(
+                """
+                SELECT search_unit_json
+                FROM policy_sections
+                ORDER BY document_id, position
+                """
+            ).fetchall()
+        finally:
+            connection.close()
+        return [
+            SearchUnit.model_validate_json(row["search_unit_json"])
+            for row in rows
+        ]
+
+    def list_rules(self) -> list[PolicyRule]:
+        """返回全部可计算规则。"""
+
+        connection = connect(self.db_path)
+        try:
+            rows = connection.execute(
+                "SELECT rule_json FROM policy_rules ORDER BY id"
+            ).fetchall()
+        finally:
+            connection.close()
+        return [PolicyRule.model_validate_json(row["rule_json"]) for row in rows]
+
+    def get_package_info(self) -> PolicyPackageInfo | None:
+        """读取当前政策包摘要。"""
+
+        connection = connect(self.db_path)
+        try:
+            row = connection.execute(
+                """
+                SELECT name, version, data_updated_at, source_kind,
+                       regions_json, description
+                FROM policy_package
+                WHERE id = 1
+                """
+            ).fetchone()
+        finally:
+            connection.close()
+
+        if row is None:
+            return None
+        return PolicyPackageInfo.model_validate(
+            {
+                "name": row["name"],
+                "version": row["version"],
+                "data_updated_at": row["data_updated_at"],
+                "source_kind": row["source_kind"],
+                "regions": json.loads(row["regions_json"]),
+                "description": row["description"],
+            }
+        )

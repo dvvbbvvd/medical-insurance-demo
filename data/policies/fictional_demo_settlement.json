@@ -1,0 +1,59 @@
+{
+  "id": "demo-settlement",
+  "title": "虚构演示：异地就医直接结算与未备案说明",
+  "document_number": "DEMO-SETTLEMENT-2026",
+  "issuer": "虚构演示医保政策编写组",
+  "published_at": "2026-01-10",
+  "effective_from": "2026-01-01",
+  "effective_to": "2026-12-31",
+  "region_code": "DEMO-B",
+  "region_name": "演示就医地 B",
+  "region_role": "treatment",
+  "policy_type": "settlement",
+  "source_url": "",
+  "retrieved_at": "2026-11-29",
+  "version": "1.0.0",
+  "tags": [
+    "虚构演示",
+    "直接结算",
+    "未备案"
+  ],
+  "summary": "演示直接结算流程，以及未备案时规则参数发生变化的说明。",
+  "sections": [
+    {
+      "heading": "直接结算",
+      "text": "演示流程假定联网直接结算成功，基本医保支付金额由本系统根据虚构规则测算。",
+      "anchor": "settlement-direct"
+    },
+    {
+      "heading": "未备案场景",
+      "text": "未备案时，演示规则使用更高的起付线和更低的支付比例，以展示政策差异。",
+      "anchor": "settlement-no-filing"
+    },
+    {
+      "heading": "自费项目",
+      "text": "目录外全自费不进入政策范围内费用，乙类先自付按用户输入金额单独列示。",
+      "anchor": "settlement-self-pay"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "本演示假设参保人在演示就医地 B 就医并完成直接结算。",
+        "anchor": "settlement-direct"
+      }
+    ],
+    "filing_tips": [],
+    "benefit_points": [],
+    "cautions": [
+      {
+        "text": "未备案会改变演示规则参数，但真实影响必须以实际政策为准。",
+        "anchor": "settlement-no-filing"
+      },
+      {
+        "text": "用户输入的目录外费用不会由基本医保基金支付。",
+        "anchor": "settlement-self-pay"
+      }
+    ]
+  }
+}

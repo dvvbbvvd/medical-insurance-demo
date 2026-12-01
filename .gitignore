@@ -1,0 +1,26 @@
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 构建产物与本机数据库
+build/
+dist/
+*.egg-info/
+data/demo.db
+
+# 编辑器与操作系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 临时执行记录
+.superpowers/
+.codex-build/
+.chart-data-*/
+*.zip

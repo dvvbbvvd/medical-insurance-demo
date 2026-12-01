@@ -1,0 +1,178 @@
+# 数据字典
+
+所有文本文件使用 UTF-8。政策与规则是两类数据：政策文本供检索和展示，规则供确定性计算。检索命中的文字不能直接当作可执行公式。
+
+## 1. 意图问题数据
+
+文件：
+
+- `data/intents/raw/questions.csv`：保存清洗前采集结果。
+- `data/intents/processed/questions.csv`：保存规范化、复核和固定划分结果。
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `sample_id` | 字符串 | 是 | 稳定唯一编号 |
+| `question` | 字符串 | 是 | 用户问题原文 |
+| `normalized_question` | 字符串 | 处理后必填 | 统一全半角、空白与标点后的检索文本 |
+| `template_key` | 字符串 | 否 | 近重复模板组；独立问题为空 |
+| `intent_label` | 枚举 | 是 | 六类主标签之一 |
+| `label_note` | 字符串 | 否 | 标注边界或复核理由 |
+| `source` | 枚举 | 是 | `self_written`、`course_demo` 或 `public_example` |
+| `annotator` | 字符串 | 是 | 匿名成员编号 `A`–`D` |
+| `reviewed` | 布尔 | 是 | 是否由第二位成员复核 |
+| `split` | 枚举 | 处理后必填 | `train`、`validation` 或 `test` |
+
+标签定义：
+
+| 标签 | 中文含义 | 典型问题 |
+|---|---|---|
+| `filing` | 备案 | 备案渠道、材料、时限、类型、未备案补救 |
+| `benefits` | 待遇 | 起付线、支付比例、限额、待遇差异 |
+| `settlement` | 结算 | 直接结算、手工报销、凭证、流程 |
+| `directory` | 目录 | 药品、诊疗项目、耗材是否在目录内 |
+| `emergency` | 急诊 | 急诊抢救、视同备案和特殊材料 |
+| `other` | 其他 | 问候、界面请求、无法判断或跨类且无主次 |
+
+固定数据摘要：
+
+- 总数：240 条。
+- 每类：40 条。
+- 复核：240 条，复核率 100%。
+- 划分：训练 148、验证 43、测试 49。
+- 随机种子：42。
+- 规范化数据 SHA-256：`df38d72d8d5983e886fba6f9cd136c71e73b20d428fe55f18aa37138a33db5b2`。
+
+## 2. 政策文档
+
+文件：`data/policies/<document_id>.json`，一个文件保存一份政策。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `id` | 字符串 | 稳定唯一 ID |
+| `title` | 字符串 | 政策标题 |
+| `document_number` | 字符串 | 文号，无文号可为空 |
+| `issuer` | 字符串 | 发布机构 |
+| `published_at` | ISO 日期 | 发布日期 |
+| `effective_from` | ISO 日期 | 生效日期 |
+| `effective_to` | ISO 日期或 `null` | 失效日期 |
+| `region_code` | 字符串 | 地区代码 |
+| `region_name` | 字符串 | 地区显示名 |
+| `region_role` | 枚举 | `insured`、`treatment`、`both` 或 `general` |
+| `policy_type` | 枚举 | `filing`、`benefits`、`settlement`、`directory`、`emergency` |
+| `source_url` | 字符串 | 官方来源；虚构文档可为空，`official` 或 `mixed` 包中的非虚构文档必须是 `http(s)` 链接 |
+| `retrieved_at` | ISO 日期 | 数据整理日期 |
+| `version` | 字符串 | 数据版本 |
+| `tags` | 字符串数组 | 检索标签和同义词 |
+| `summary` | 字符串 | 人工摘要，不补写原文没有的事实 |
+| `sections` | 数组 | 可检索段落，至少一段 |
+| `interpretation` | 对象或 `null` | 模板化解读的结构化依据 |
+
+`sections` 元素：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `heading` | 字符串 | 段落标题 |
+| `text` | 字符串 | 段落原文或课程演示文本 |
+| `anchor` | 字符串 | 文档内稳定锚点，必须唯一 |
+
+`interpretation` 的四个列表均为 `{text, anchor}` 数组：
+
+- `applicable_conditions`：适用条件。
+- `filing_tips`：办理提示。
+- `benefit_points`：待遇要点。
+- `cautions`：注意事项。
+
+## 3. 可计算规则
+
+文件：`data/rules/<group>.json`，每个文件保存一个规则数组。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `id` | 字符串 | 稳定唯一规则 ID |
+| `source_document_id` | 字符串 | 关联政策文档 |
+| `source_anchor` | 字符串 | 关联政策段落 |
+| `insured_region_code` | 字符串 | 参保地 |
+| `treatment_region_code` | 字符串 | 就医地 |
+| `insurance_type` | 枚举 | `employee` 或 `resident` |
+| `person_category` | 枚举 | 人员类别 |
+| `filing_type` | 枚举 | `long_term`、`referral`、`emergency` 或 `none` |
+| `hospital_level` | 枚举 | `primary`、`secondary` 或 `tertiary` |
+| `deductible_fen` | 非负整数 | 起付线，单位分 |
+| `reimbursement_rate` | 十进制字符串 | 支付比例，范围 `0` 到 `1` |
+| `annual_cap_fen` | 非负整数或 `null` | 年度限额，单位分 |
+| `effective_from` | ISO 日期 | 规则生效日 |
+| `effective_to` | ISO 日期或 `null` | 规则失效日 |
+| `version` | 字符串 | 规则版本 |
+| `notes` | 字符串 | 适用范围及演示说明 |
+
+## 4. 测算输入与结果
+
+`CalculationInput` 的金额字段：
+
+| 字段 | 单位 | 含义 |
+|---|---:|---|
+| `total_cost_fen` | 分 | 医疗总费用 |
+| `full_self_pay_fen` | 分 | 目录外全自费 |
+| `partial_first_self_pay_fen` | 分 | 乙类先自付 |
+| `remaining_cap_fen` | 分或 `null` | 本年度基本医保剩余限额 |
+
+输入校验要求：
+
+- 所有金额不能为负。
+- 目录外全自费和乙类先自付之和不能超过总费用。
+- 人员类别应与保险类型匹配。
+- 结算日期必须命中有效规则；只有过期规则时不出估算结果。
+
+核心公式：
+
+```text
+政策范围内费用 = max(总费用 - 目录外全自费 - 乙类先自付, 0)
+实际起付线 = min(政策范围内费用, 规则起付线)
+可支付基数 = max(政策范围内费用 - 实际起付线, 0)
+未封顶支付额 = ROUND_HALF_UP(可支付基数 × 支付比例)
+基本医保支付 = min(未封顶支付额, 可用限额)
+限额损失 = 未封顶支付额 - 基本医保支付
+个人负担合计 = 总费用 - 基本医保支付
+```
+
+## 5. 实验产物
+
+| 文件 | 内容 |
+|---|---|
+| `artifacts/intent/metrics.json` | 数据哈希、划分、候选 `C`、验证/测试指标和基线 |
+| `artifacts/intent/classification_report.csv` | 每类 precision、recall、F1、support |
+| `artifacts/intent/confusion_matrix.csv` | 六类混淆矩阵，行是真实标签，列是预测标签 |
+| `artifacts/intent/error_cases.csv` | 测试集错误问题、真实标签、预测标签和置信度 |
+| `artifacts/intent/dataset_summary.json` | 样本数、类别数、复核比例和输出哈希 |
+
+标签顺序固定为：
+
+```text
+filing, benefits, settlement, directory, emergency, other
+```
+
+## 6. 匿名历史记录
+
+SQLite 表 `calculation_history` 保存：
+
+- 自增记录 ID。
+- UTC 创建时间。
+- 测算输入与结果快照 JSON。
+- 规则 ID 和政策版本。
+
+该表不保存检索问题正文、姓名、身份证号、手机号或病历。数据库文件 `demo.db` 是本机运行产物，不进入提交包。
+
+## 7. 虚构演示数据边界
+
+当前政策包：
+
+- 名称：异地就医政策检索与演示测算包。
+- 版本：`1.1.0`。
+- 地区：`DEMO-A`、`DEMO-B`、`110000`（北京市）、`330000`（浙江省）。
+- 数据性质：`mixed`，即官方政策正文与虚构演示测算规则混合。
+
+北京、浙江文档摘录医保部门公开政策，必须保留 `source_url`、文号、发布日期和生效日期。这两份文档当前没有关联 `PolicyRule`，只用于检索和展示，不得据正文补写真实起付线、支付比例或限额。
+
+`DEMO-A`、`DEMO-B` 的政策正文、地区和全部可计算规则均为虚构演示数据。即使检索问题包含“北京”或“浙江”，测算页也只允许选择已配置虚构规则的地区。
+
+替换或新增真实地区时，应逐项核对官方来源、适用范围、人员类别、医院等级、备案类型、年度限额和有效期；只有完成结构化规则审核和回归测试后，才能开放该地区的金额测算。

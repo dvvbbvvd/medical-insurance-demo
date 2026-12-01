@@ -1,0 +1,19 @@
+{
+  "sample_count": 240,
+  "split_counts": {
+    "train": 148,
+    "validation": 43,
+    "test": 49
+  },
+  "label_counts": {
+    "filing": 40,
+    "benefits": 40,
+    "settlement": 40,
+    "directory": 40,
+    "emergency": 40,
+    "other": 40
+  },
+  "reviewed_count": 240,
+  "reviewed_ratio": 1.0,
+  "output_sha256": "df38d72d8d5983e886fba6f9cd136c71e73b20d428fe55f18aa37138a33db5b2"
+}

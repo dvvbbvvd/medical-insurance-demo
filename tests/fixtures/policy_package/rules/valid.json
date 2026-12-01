@@ -1,0 +1,20 @@
+[
+  {
+    "id": "fixture-valid-rule",
+    "source_document_id": "demo-filing",
+    "source_anchor": "demo-filing-anchor",
+    "insured_region_code": "DEMO-A",
+    "treatment_region_code": "DEMO-B",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_type": "long_term",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "reimbursement_rate": "0.7",
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "version": "1.0.0",
+    "notes": "测试有效规则"
+  }
+]

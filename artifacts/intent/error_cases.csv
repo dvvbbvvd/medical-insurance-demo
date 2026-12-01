@@ -1,0 +1,17 @@
+﻿sample_id,question,expected,predicted,confidence
+course-filing-019,去外地看病没有备案怎么办,filing,emergency,0.22339989615673977
+course-filing-021,未备案直接异地住院如何补救,filing,benefits,0.23293115238926246
+course-filing-022,异地就医没提前备案影响结算吗,filing,settlement,0.2127816443440806
+course-filing-023,住院后才发现需要异地备案怎么办,filing,emergency,0.20627533735433945
+course-benefits-010,居民医保异地三级医院支付比例多高,benefits,directory,0.19607540080746896
+course-benefits-012,异地就医报销比例会因医院等级变化吗,benefits,directory,0.24510141058097956
+course-settlement-025,异地就医备案后就一定能结算吗,settlement,filing,0.21951172522462473
+course-settlement-026,长期备案完成后住院能否联网结算,settlement,filing,0.21198271047596043
+course-settlement-027,转诊备案成功可以直接刷卡吗,settlement,filing,0.26688346258616613
+course-settlement-028,异地急诊住院补备案后怎么结算,settlement,emergency,0.4421858287642432
+course-emergency-010,探亲期间急病住院需要哪些证明材料,emergency,filing,0.21478116510073114
+course-other-020,能不能把页面文字调大一点,other,directory,0.24078326132016756
+course-other-025,备案和结算哪个更难懂,other,emergency,0.23697426697705995
+course-other-026,目录急诊备案待遇一起讲讲,other,emergency,0.3375831093642808
+course-other-027,备案比例和结算流程都想知道,other,filing,0.18974392597134687
+course-benefits-038,政策范围内费用和总费用有什么区别,benefits,directory,0.28098006025198563

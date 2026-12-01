@@ -1,0 +1,11 @@
+{
+  "name": "政策加载测试包",
+  "version": "1.0.0",
+  "data_updated_at": "2026-11-29",
+  "source_kind": "fictional_demo",
+  "regions": [
+    "DEMO-A",
+    "DEMO-B"
+  ],
+  "description": "仅供自动化测试使用的虚构演示数据。"
+}

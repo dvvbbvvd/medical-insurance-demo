@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "model_version": "tfidf-logreg-v1",
+  "trained_at": "2026-11-29T16:25:55.133109+00:00",
+  "random_state": 42,
+  "data_sha256": "df38d72d8d5983e886fba6f9cd136c71e73b20d428fe55f18aa37138a33db5b2",
+  "dependency_versions": {
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "pandas": "2.3.3"
+  },
+  "label_order": [
+    "filing",
+    "benefits",
+    "settlement",
+    "directory",
+    "emergency",
+    "other"
+  ],
+  "split_counts": {
+    "train": 148,
+    "validation": 43,
+    "test": 49
+  },
+  "keyword_baseline": {
+    "method": "keyword",
+    "sample_count": 49,
+    "accuracy": 0.7346938775510204,
+    "macro_f1": 0.7010235378656432
+  },
+  "validation": {
+    "candidate": 1.0,
+    "accuracy": 0.7674418604651163,
+    "macro_f1": 0.7737914862914863,
+    "candidates": [
+      {
+        "candidate": 0.1,
+        "accuracy": 0.7441860465116279,
+        "macro_f1": 0.7532915184230974
+      },
+      {
+        "candidate": 1.0,
+        "accuracy": 0.7674418604651163,
+        "macro_f1": 0.7737914862914863
+      },
+      {
+        "candidate": 10.0,
+        "accuracy": 0.7441860465116279,
+        "macro_f1": 0.7555555555555555
+      }
+    ]
+  },
+  "test": {
+    "accuracy": 0.673469387755102,
+    "macro_f1": 0.657070968484012,
+    "sample_count": 49
+  }
+}

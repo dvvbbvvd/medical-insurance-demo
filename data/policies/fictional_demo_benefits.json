@@ -1,0 +1,65 @@
+{
+  "id": "demo-benefits",
+  "title": "虚构演示：异地就医基本医保待遇规则",
+  "document_number": "DEMO-BENEFITS-2026",
+  "issuer": "虚构演示医保政策编写组",
+  "published_at": "2026-01-10",
+  "effective_from": "2026-01-01",
+  "effective_to": "2026-12-31",
+  "region_code": "DEMO-A",
+  "region_name": "演示参保地 A",
+  "region_role": "both",
+  "policy_type": "benefits",
+  "source_url": "",
+  "retrieved_at": "2026-11-29",
+  "version": "1.0.0",
+  "tags": [
+    "虚构演示",
+    "起付线",
+    "支付比例",
+    "年度限额"
+  ],
+  "summary": "用虚构数值演示起付线、基本医保支付比例和年度限额如何参与报销测算。",
+  "sections": [
+    {
+      "heading": "基金支付范围",
+      "text": "演示计算先从医疗总费用中扣除目录外全自费、乙类先自付和起付线，再按配置比例计算。",
+      "anchor": "benefits-scope"
+    },
+    {
+      "heading": "支付比例",
+      "text": "不同保险类型、人员类别、备案类型和医院等级使用不同虚构规则，比例以规则文件为准。",
+      "anchor": "benefits-rate"
+    },
+    {
+      "heading": "年度限额",
+      "text": "演示年度限额只用于解释封顶机制，不代表真实地区的基金最高支付限额。",
+      "anchor": "benefits-cap"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "只有命中地区、险种、人员类别、备案类型和医院等级的规则才参与计算。",
+        "anchor": "benefits-scope"
+      }
+    ],
+    "filing_tips": [],
+    "benefit_points": [
+      {
+        "text": "计算顺序为政策范围内费用、起付线、可支付基数、比例计算和限额修正。",
+        "anchor": "benefits-scope"
+      },
+      {
+        "text": "支付比例来自独立规则，不直接从政策正文推测。",
+        "anchor": "benefits-rate"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "年度限额是虚构演示值，不能当作真实医保待遇。",
+        "anchor": "benefits-cap"
+      }
+    ]
+  }
+}

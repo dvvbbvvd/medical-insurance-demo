@@ -1,0 +1,135 @@
+"""匿名测算历史查看、单条删除和确认后清空页面。"""
+
+# Streamlit 从项目根目录执行页面脚本，因此先补充 src 搜索路径再导入业务模块。
+# ruff: noqa: E402
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+import pandas as pd
+import streamlit as st
+
+import medical_insurance.ui.runtime as runtime
+from medical_insurance.config import DEMO_DISCLAIMER
+from medical_insurance.history import HistoryRepository
+from medical_insurance.ui.formatting import format_fen
+from medical_insurance.ui.runtime import RuntimeUnavailable, get_runtime
+
+st.set_page_config(
+    page_title="测算记录 · 异地就医课程演示",
+    page_icon="🗂️",
+    layout="wide",
+)
+st.title("测算记录")
+st.warning(DEMO_DISCLAIMER)
+
+try:
+    app_runtime = get_runtime()
+except RuntimeUnavailable as exc:
+    st.error(str(exc))
+    st.stop()
+
+st.markdown(
+    """
+本页只在本机 SQLite 数据库中保存匿名测算快照，不记录姓名、身份证号、
+手机号或原始提问。**测算历史与政策库分开管理**：删除历史不会删除政策原文，
+清空政策库也不会自动清空历史。
+"""
+)
+
+history_repository = HistoryRepository(runtime.DEFAULT_DB_PATH)
+records = history_repository.list_records()
+policy_package = app_runtime.repository.get_package_info()
+if policy_package is not None:
+    st.caption(
+        f"当前只读政策库：{policy_package.name} · {policy_package.version}。"
+        "历史记录是当时测算的独立快照。"
+    )
+
+if not records:
+    st.info("还没有测算记录。请先到“报销测算”页面完成一次演示计算。")
+    st.markdown("[前往报销测算](2_报销测算)")
+    st.stop()
+
+st.markdown("### 历史概览")
+st.dataframe(
+    pd.DataFrame(
+        [
+            {
+                "记录 ID": record.record_id,
+                "个人负担合计（元）": format_fen(
+                    record.result.personal_total_fen
+                ),
+                "保存时间（本地）": record.created_at
+                .astimezone()
+                .strftime("%Y-%m-%d %H:%M:%S"),
+                "就医条件": (
+                    f"{record.data.insured_region_code} → "
+                    f"{record.data.treatment_region_code}；"
+                    f"{record.data.person_category.value}；"
+                    f"{record.data.filing_type.value}"
+                ),
+                "医疗总费用（元）": format_fen(record.data.total_cost_fen),
+                "基本医保支付（元）": format_fen(
+                    record.result.basic_payment_fen
+                ),
+                "规则 ID": record.rule_id,
+            }
+            for record in records
+        ]
+    ),
+    hide_index=True,
+    width="stretch",
+)
+
+st.markdown("### 单条删除")
+for record in records:
+    detail_column, action_column = st.columns([5, 1])
+    with detail_column:
+        st.markdown(
+            f"记录 **#{record.record_id}** · "
+            f"{record.data.settlement_date.isoformat()} · "
+            f"{record.data.insured_region_code} → "
+            f"{record.data.treatment_region_code} · "
+            f"{record.data.person_category.value} · "
+            f"{record.data.filing_type.value} · "
+            f"个人负担 **{format_fen(record.result.personal_total_fen)}** · "
+            f"规则 `{record.rule_id}`"
+        )
+    with action_column:
+        if st.button(
+            "删除",
+            key=f"delete_history_{record.record_id}",
+            width="stretch",
+        ):
+            history_repository.delete(record.record_id)
+            st.success(f"记录 #{record.record_id} 已删除。")
+            st.rerun()
+
+st.divider()
+st.markdown("### 全部清空")
+st.caption("全部清空只影响测算历史，不会删除任何政策原文或测算规则。")
+st.checkbox(
+    "我确认删除本机全部匿名测算历史",
+    value=False,
+    key="confirm_clear",
+)
+if st.button("清空全部历史", type="secondary", key="clear_history"):
+    if not st.session_state["confirm_clear"]:
+        st.warning("请先勾选确认，再清空全部历史。")
+    else:
+        history_repository.clear()
+        st.success("全部测算历史已清空，政策库保持不变。")
+        st.rerun()
+
+st.markdown("[返回报销测算](2_报销测算)")
+
+st.info(
+    "免责声明：历史金额来自当时的虚构演示规则快照，"
+    "不能作为后续医保结算或报销依据。"
+)

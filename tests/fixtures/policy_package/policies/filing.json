@@ -1,0 +1,38 @@
+{
+  "id": "demo-filing",
+  "title": "虚构演示：备案测试文档",
+  "document_number": "DEMO-FIXTURE-001",
+  "issuer": "虚构演示测试组",
+  "published_at": "2026-01-10",
+  "effective_from": "2026-01-01",
+  "effective_to": "2026-12-31",
+  "region_code": "DEMO-A",
+  "region_name": "演示参保地 A",
+  "region_role": "insured",
+  "policy_type": "filing",
+  "source_url": "",
+  "retrieved_at": "2026-11-29",
+  "version": "1.0.0",
+  "tags": [
+    "虚构演示"
+  ],
+  "summary": "用于验证引用完整性。",
+  "sections": [
+    {
+      "heading": "备案待遇",
+      "text": "这条虚构测试段落仅用于验证规则 anchor 引用。",
+      "anchor": "demo-filing-anchor"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "示例适用条件。",
+        "anchor": "demo-filing-anchor"
+      }
+    ],
+    "filing_tips": [],
+    "benefit_points": [],
+    "cautions": []
+  }
+}
