@@ -3,17 +3,8 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from medical_insurance.ui import runtime
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SEARCH_PAGE = PROJECT_ROOT / "pages" / "1_政策检索.py"
-
-
-@pytest.fixture(autouse=True)
-def _clear_runtime_cache() -> None:
-    runtime.get_runtime.clear()
-    yield
-    runtime.get_runtime.clear()
 
 
 @pytest.fixture(params=["missing", "corrupt"])

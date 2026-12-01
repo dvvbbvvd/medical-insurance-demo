@@ -22,13 +22,11 @@ def _restore_shared_runtime_config() -> None:
     config.DEFAULT_MODEL_PATH = ORIGINAL_MODEL_PATH
     runtime.DEFAULT_DB_PATH = ORIGINAL_DB_PATH
     runtime.DEFAULT_MODEL_PATH = ORIGINAL_MODEL_PATH
-    runtime.get_runtime.clear()
     yield
     config.DEFAULT_DB_PATH = ORIGINAL_DB_PATH
     config.DEFAULT_MODEL_PATH = ORIGINAL_MODEL_PATH
     runtime.DEFAULT_DB_PATH = ORIGINAL_DB_PATH
     runtime.DEFAULT_MODEL_PATH = ORIGINAL_MODEL_PATH
-    runtime.get_runtime.clear()
 
 
 def _run_search_page_with_paths(
@@ -51,7 +49,6 @@ config.DEFAULT_DB_PATH = db_path
 config.DEFAULT_MODEL_PATH = model_path
 runtime.DEFAULT_DB_PATH = db_path
 runtime.DEFAULT_MODEL_PATH = model_path
-runtime.get_runtime.clear()
 runpy.run_path({str(SEARCH_PAGE)!r}, run_name="__main__")
 """
     return AppTest.from_string(source).run(timeout=10)
@@ -188,7 +185,6 @@ def test_environment_model_override_is_available_to_page_runtime(
 ) -> None:
     selected_model = tmp_path / "environment-model.joblib"
     monkeypatch.setenv("MEDICAL_INSURANCE_MODEL_PATH", str(selected_model))
-    runtime.get_runtime.clear()
 
     app = AppTest.from_file(SEARCH_PAGE).run(timeout=10)
     app.text_input(key="query").set_value("异地住院起付线是多少")

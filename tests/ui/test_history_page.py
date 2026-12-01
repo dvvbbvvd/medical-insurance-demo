@@ -19,10 +19,8 @@ ORIGINAL_DB_PATH = runtime.DEFAULT_DB_PATH
 @pytest.fixture(autouse=True)
 def _restore_runtime_database_path() -> None:
     runtime.DEFAULT_DB_PATH = ORIGINAL_DB_PATH
-    runtime.get_runtime.clear()
     yield
     runtime.DEFAULT_DB_PATH = ORIGINAL_DB_PATH
-    runtime.get_runtime.clear()
 
 
 @pytest.fixture
@@ -52,7 +50,6 @@ import runpy
 import medical_insurance.ui.runtime as runtime
 
 runtime.DEFAULT_DB_PATH = Path({str(db_path)!r})
-runtime.get_runtime.clear()
 runpy.run_path({str(HISTORY_PAGE)!r}, run_name="__main__")
 """
     return AppTest.from_string(source).run(timeout=10)

@@ -6,8 +6,6 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-import streamlit as st
-
 from medical_insurance.config import (
     DEFAULT_DB_PATH,
     DEFAULT_MODEL_PATH,
@@ -50,9 +48,8 @@ def bootstrap_policy_database(
     repository.import_package(package)
 
 
-@st.cache_resource
 def get_runtime() -> ApplicationRuntime:
-    """创建并缓存本地数据访问与业务服务。"""
+    """为当前页面脚本运行创建本地数据访问与业务服务。"""
 
     try:
         if DEFAULT_DB_PATH == AUTO_BOOTSTRAP_DB_PATH:

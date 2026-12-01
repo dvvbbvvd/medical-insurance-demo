@@ -23,11 +23,9 @@ ORIGINAL_HISTORY_SAVE = HistoryRepository.save
 @pytest.fixture(autouse=True)
 def _restore_test_globals() -> None:
     runtime.DEFAULT_DB_PATH = ORIGINAL_DB_PATH
-    runtime.get_runtime.clear()
     HistoryRepository.save = ORIGINAL_HISTORY_SAVE
     yield
     runtime.DEFAULT_DB_PATH = ORIGINAL_DB_PATH
-    runtime.get_runtime.clear()
     HistoryRepository.save = ORIGINAL_HISTORY_SAVE
 
 
@@ -65,7 +63,6 @@ import sqlite3
 import medical_insurance.ui.runtime as runtime
 
 runtime.DEFAULT_DB_PATH = Path({str(db_path)!r})
-runtime.get_runtime.clear()
 {save_patch}
 runpy.run_path({str(CALCULATION_PAGE)!r}, run_name="__main__")
 """
