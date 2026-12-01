@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -13,6 +14,8 @@ from medical_insurance.models import (
     CalculationResult,
     DomainModel,
 )
+
+LOGGER = logging.getLogger(__name__)
 
 
 class HistoryRecord(DomainModel):
@@ -77,6 +80,10 @@ class HistoryRepository:
             connection.commit()
         except Exception:
             connection.rollback()
+            LOGGER.exception(
+                "匿名测算快照保存失败；数据库路径=%s",
+                self.db_path,
+            )
             raise
         finally:
             connection.close()
