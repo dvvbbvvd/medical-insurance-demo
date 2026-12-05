@@ -6,6 +6,8 @@ from streamlit.testing.v1 import AppTest
 import medical_insurance.config as config
 import medical_insurance.ui.runtime as runtime
 from medical_insurance.models import PolicyType
+from medical_insurance.policy_loader import load_policy_package
+from medical_insurance.policy_repository import PolicyRepository
 from medical_insurance.ui.formatting import policy_type_zh
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -52,6 +54,62 @@ runtime.DEFAULT_MODEL_PATH = model_path
 runpy.run_path({str(SEARCH_PAGE)!r}, run_name="__main__")
 """
     return AppTest.from_string(source).run(timeout=10)
+
+
+def _run_search_page_with_fixture_package(tmp_path: Path) -> AppTest:
+    """导入真实的地区层级夹具，并启动独立的检索页。"""
+
+    db_path = tmp_path / "guangdong-search.db"
+    package = load_policy_package(
+        PROJECT_ROOT / "tests" / "fixtures" / "policy_package" / "policies",
+        PROJECT_ROOT / "tests" / "fixtures" / "policy_package" / "rules",
+    )
+    PolicyRepository(db_path).import_package(package)
+    return _run_search_page_with_paths(
+        db_path=db_path,
+        model_path=tmp_path / "missing-model.joblib",
+    )
+
+
+def test_guangdong_search_offers_guangzhou_and_policy_scope(
+    tmp_path: Path,
+) -> None:
+    app = _run_search_page_with_fixture_package(tmp_path)
+    app.selectbox("省级地区").select("广东省").run(timeout=10)
+
+    visible_text = "".join(block.value for block in app.markdown)
+
+    assert not app.exception
+    assert any(option == "广东省" for option in app.selectbox("省级地区").options)
+    assert any(
+        option == "广州市"
+        for option in app.selectbox("城市（可选）").options
+    )
+    assert "省级政策" in visible_text
+    assert "城市政策" in visible_text
+    assert "可测算" in visible_text
+    assert "条件不足" in visible_text
+
+
+def test_guangzhou_city_search_offers_calculation_button(
+    tmp_path: Path,
+) -> None:
+    app = _run_search_page_with_fixture_package(tmp_path)
+    app.selectbox("省级地区").select("广东省").run(timeout=10)
+    app.selectbox("城市（可选）").select("广州市").run(timeout=10)
+
+    assert not app.exception
+    assert "带此政策去测算" in [button.label for button in app.button]
+
+
+def test_province_only_search_has_no_calculation_button(
+    tmp_path: Path,
+) -> None:
+    app = _run_search_page_with_fixture_package(tmp_path)
+    app.selectbox("省级地区").select("广东省").run(timeout=10)
+
+    assert not app.exception
+    assert "带此政策去测算" not in [button.label for button in app.button]
 
 
 def test_search_shows_intent_and_policy_detail() -> None:
@@ -109,16 +167,15 @@ def test_empty_query_lists_recent_policies_and_has_fixed_controls() -> None:
     app = AppTest.from_file(SEARCH_PAGE).run(timeout=10)
 
     visible_text = "\n".join(item.value for item in app.markdown)
-    insured_options = app.selectbox(key="insured_region").options
-    treatment_options = app.selectbox(key="treatment_region").options
+    province_options = app.selectbox("省级地区").options
+    city_options = app.selectbox("城市（可选）").options
     assert not app.exception
     assert app.text_input(key="query").value == ""
-    assert app.selectbox(key="insured_region").value == "全部地区"
-    assert app.selectbox(key="treatment_region").value == "全部地区"
-    assert "110000（北京市）" in insured_options
-    assert "330000（浙江省）" in insured_options
-    assert "110000（北京市）" in treatment_options
-    assert "330000（浙江省）" in treatment_options
+    assert app.selectbox("省级地区").value == "全部省份"
+    assert app.selectbox("城市（可选）").value == "全部城市"
+    assert "北京市" in province_options
+    assert "浙江省" in province_options
+    assert city_options == ["全部城市"]
     assert app.checkbox(key="include_general").value is True
     assert app.button(key="search").label == "搜索政策"
     assert "最近更新" in visible_text
@@ -160,12 +217,12 @@ def test_search_finds_official_real_region_policy(
     assert "当前仅提供官方政策检索，不提供真实金额测算" in visible_text
 
 
-def test_policy_buttons_prepare_calculation_without_amount_fields() -> None:
+def test_default_search_has_no_calculation_button_or_amount_fields() -> None:
     app = AppTest.from_file(SEARCH_PAGE).run(timeout=10)
     button_labels = [item.label for item in app.button]
 
     assert not app.exception
-    assert "带此政策去测算" in button_labels
+    assert "带此政策去测算" not in button_labels
     assert not any("金额" in label or "比例" in label for label in button_labels)
 
 

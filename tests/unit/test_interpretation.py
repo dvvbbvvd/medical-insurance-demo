@@ -1,5 +1,10 @@
 from medical_insurance.interpretation import render_interpretation
-from medical_insurance.models import InterpretationPoint, PolicyInterpretation
+from medical_insurance.models import (
+    InterpretationPoint,
+    PaymentTier,
+    PolicyInterpretation,
+    RuleEvidence,
+)
 
 
 def test_empty_sections_use_exact_missing_copy(make_document) -> None:
@@ -81,3 +86,47 @@ def test_structural_rule_values_are_preserved(make_document, make_rule) -> None:
     assert str(related.reimbursement_rate) == "0.6789"
     assert related.annual_cap_fen == 98_765
     assert related.version == "2.1.0"
+
+
+def test_tiered_rule_without_legacy_rate_is_preserved(
+    make_document, make_rule
+) -> None:
+    document = make_document()
+    tier = PaymentTier(
+        lower_fen=0,
+        upper_fen=None,
+        rate="0.85",
+        label="支付段",
+        evidence_ids=["tier-rate"],
+    )
+    rule = make_rule(
+        reimbursement_rate=None,
+        payment_tiers=[tier],
+        evidence=[
+            RuleEvidence(
+                evidence_id="deductible",
+                document_id=document.id,
+                anchor="filing-long-term",
+                supports=["deductible_fen"],
+                quoted_text="起付线",
+                derivation="原文直接映射",
+                checked_by="A",
+                checked_at="2026-12-05",
+            ),
+            RuleEvidence(
+                evidence_id="tier-rate",
+                document_id=document.id,
+                anchor="filing-long-term",
+                supports=["payment_tiers[0].rate"],
+                quoted_text="支付比例为85%",
+                derivation="原文直接映射",
+                checked_by="A",
+                checked_at="2026-12-05",
+            ),
+        ],
+    )
+
+    related = render_interpretation(document, [rule]).related_rules[0]
+
+    assert related.reimbursement_rate is None
+    assert str(related.payment_tiers[0].rate) == "0.85"

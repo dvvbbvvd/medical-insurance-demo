@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -13,10 +14,15 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 import streamlit as st
 
-from medical_insurance.config import DEMO_DISCLAIMER, POLICY_TYPE_LABELS
+from medical_insurance.config import (
+    DEFAULT_POLICIES_DIR,
+    DEMO_DISCLAIMER,
+    POLICY_TYPE_LABELS,
+)
 from medical_insurance.intent_baseline import classify_keyword
 from medical_insurance.interpretation import render_interpretation
-from medical_insurance.models import PolicyType, RegionRole
+from medical_insurance.models import PolicyType, RegionLevel, RegionRole
+from medical_insurance.regions import RegionCatalog
 from medical_insurance.ui.formatting import format_fen, policy_type_zh
 from medical_insurance.ui.runtime import RuntimeUnavailable, get_runtime
 
@@ -29,6 +35,7 @@ METHOD_LABELS = {
     "manual": "手动纠正",
     "fallback": "安全兜底",
 }
+REGION_CODE_PATTERN = re.compile(r"^\s*(\d{6})")
 
 st.set_page_config(
     page_title="政策检索 · 异地就医课程演示",
@@ -51,22 +58,72 @@ if package is None or not units:
     st.code(IMPORT_COMMAND, language="powershell")
     st.stop()
 
-region_names: dict[str, str] = {}
-for unit in units:
-    region_names.setdefault(unit.region_code, unit.region_name)
-region_labels = [
-    f"{code}（{region_names[code]}）" for code in sorted(region_names)
-]
+try:
+    region_catalog = RegionCatalog.from_file(
+        DEFAULT_POLICIES_DIR.parent / "catalog" / "regions.json"
+    )
+except (OSError, ValueError):
+    region_catalog = RegionCatalog(runtime.repository.list_regions())
+
+all_regions = region_catalog.all()
+provinces = [region for region in all_regions if region.level is RegionLevel.province]
+if not provinces:
+    st.error("地区目录为空，无法初始化政策检索。请检查地区目录文件。")
+    st.stop()
+
+province_names = [region.name for region in provinces]
+province_by_name = {region.name: region for region in provinces}
+cities_by_province = {
+    province.code: [
+        region
+        for region in all_regions
+        if region.level is RegionLevel.city
+        and region.parent_code == province.code
+    ]
+    for province in provinces
+}
+rules = runtime.repository.list_rules()
+rule_gaps = runtime.repository.list_rule_gaps()
 
 query_default = st.query_params.get("query", "")
-insured_default = st.query_params.get("insured_region", "全部地区")
-treatment_default = st.query_params.get("treatment_region", "全部地区")
+insured_default = st.query_params.get("insured_region", "")
+treatment_default = st.query_params.get("treatment_region", "")
 type_default_code = st.query_params.get("manual_policy_type", "")
 type_default = (
     POLICY_TYPE_LABELS.get(type_default_code, "自动识别")
     if type_default_code
     else "自动识别"
 )
+
+
+def _query_region_code(value: str) -> str | None:
+    match = REGION_CODE_PATTERN.match(value)
+    if match is None:
+        return None
+    code = match.group(1)
+    try:
+        region_catalog.get(code)
+    except KeyError:
+        return None
+    return code
+
+
+def _initial_region_selection() -> tuple[str, str]:
+    for query_value in (insured_default, treatment_default):
+        code = _query_region_code(query_value)
+        if code is None:
+            continue
+        region = region_catalog.get(code)
+        if region.level is RegionLevel.city:
+            assert region.parent_code is not None
+            return region.parent_code, region.code
+        if cities_by_province[region.code]:
+            return region.code, "全部城市"
+        return region.code, "全部城市"
+    return "全部省份", "全部城市"
+
+
+initial_province, initial_city = _initial_region_selection()
 
 with st.sidebar:
     st.header("筛选条件")
@@ -76,25 +133,32 @@ with st.sidebar:
         placeholder="例如：异地就医备案要准备什么",
         key="query",
     )
-    insured_choice = st.selectbox(
-        "参保地",
-        ["全部地区", *region_labels],
+    province_choice = st.selectbox(
+        "省级地区",
+        ["全部省份", *province_names],
         index=(
-            ["全部地区", *region_labels].index(insured_default)
-            if insured_default in ["全部地区", *region_labels]
+            ["全部省份", *province_names].index(initial_province)
+            if initial_province in ["全部省份", *province_names]
             else 0
         ),
-        key="insured_region",
+        key="省级地区",
     )
-    treatment_choice = st.selectbox(
-        "就医地",
-        ["全部地区", *region_labels],
+    selected_province = province_by_name.get(province_choice)
+    city_options = (
+        ["全部城市", *[region.name for region in cities_by_province[selected_province.code]]]
+        if selected_province is not None
+        else ["全部城市"]
+    )
+    city_choice = st.selectbox(
+        "城市（可选）",
+        city_options,
         index=(
-            ["全部地区", *region_labels].index(treatment_default)
-            if treatment_default in ["全部地区", *region_labels]
+            city_options.index(initial_city)
+            if initial_city in city_options
             else 0
         ),
-        key="treatment_region",
+        key="城市（可选）",
+        help="只选省级地区时检索省级政策；选择具体城市后可进一步测算。",
     )
     manual_choice = st.selectbox(
         "政策类型",
@@ -114,21 +178,11 @@ with st.sidebar:
     st.caption(f"当前政策包：{package.name} · {package.version}")
 
 
-def _region_code(choice: str) -> str | None:
-    if choice == "全部地区":
-        return None
-    return choice.split("（", maxsplit=1)[0]
-
-
 def _policy_type(choice: str) -> PolicyType | None:
     if choice == "自动识别":
         return None
     reverse_labels = {label: value for value, label in POLICY_TYPE_LABELS.items()}
     return PolicyType(reverse_labels[choice])
-
-
-def _ordered_choices() -> list[str]:
-    return ["全部地区", *region_labels]
 
 
 def _is_official_policy(unit: object) -> bool:
@@ -137,8 +191,113 @@ def _is_official_policy(unit: object) -> bool:
     ).startswith("虚构演示")
 
 
-insured_code = _region_code(insured_choice)
-treatment_code = _region_code(treatment_choice)
+def _rule_region_code(rule: object) -> str:
+    return str(
+        getattr(rule, "region_code", "")
+        or getattr(rule, "insured_region_code", "")
+    )
+
+
+def _has_computable_rule(region_code: str) -> bool:
+    return any(_rule_region_code(rule) == region_code for rule in rules)
+
+
+def _has_rule_gap(region_code: str) -> bool:
+    return any(gap.region_code == region_code for gap in rule_gaps)
+
+
+def _policy_scope_label(unit: object) -> str:
+    if getattr(unit, "region_role", None) is RegionRole.general:
+        return "国家通用政策"
+    code = getattr(unit, "region_code", "")
+    try:
+        region = region_catalog.get(code)
+    except KeyError:
+        return "地区政策"
+    return "城市政策" if region.level is RegionLevel.city else "省级政策"
+
+
+def _document_coverage_labels(unit: object) -> list[str]:
+    if selected_city_code is None:
+        return ["仅可检索"]
+    document_id = str(getattr(unit, "document_id", ""))
+    labels: list[str] = []
+    if any(
+        _rule_region_code(rule) == selected_city_code
+        and rule.source_document_id == document_id
+        for rule in rules
+    ):
+        labels.append("可测算")
+    if any(
+        gap.region_code == selected_city_code
+        and (
+            not gap.policy_document_ids
+            or document_id in gap.policy_document_ids
+        )
+        for gap in rule_gaps
+    ):
+        labels.append("条件不足")
+    return labels or ["仅可检索"]
+
+
+def _format_rate(rate: object) -> str:
+    return f"{rate * 100:.2f}%"
+
+
+def _related_rule_caption(rule: object) -> str:
+    if rule.reimbursement_rate is not None:
+        rate_text = _format_rate(rule.reimbursement_rate)
+    elif rule.payment_tiers:
+        rate_text = "按支付段计算"
+    else:
+        rate_text = "政策原文未说明"
+
+    tier_details = "；".join(
+        (
+            f"{tier.label}：{format_fen(tier.lower_fen)}"
+            f"至{format_fen(tier.upper_fen) if tier.upper_fen is not None else '以上'}，"
+            f"原始比例 {_format_rate(tier.rate)}"
+        )
+        for tier in rule.payment_tiers
+    )
+    adjustment = (
+        f"，比例调整 {rule.rate_adjustment_points:+} 个百分点"
+        if rule.rate_adjustment_points != 0
+        else ""
+    )
+    cap_value = getattr(rule, "annual_limit_fen", None)
+    if cap_value is None:
+        cap_value = getattr(rule, "annual_cap_fen", None)
+    cap = format_fen(cap_value) if cap_value is not None else "未设置"
+    tier_copy = f"；支付段：{tier_details}" if tier_details else ""
+    return (
+        f"相关规则 {rule.rule_id}：起付线 {format_fen(rule.deductible_fen)}，"
+        f"支付比例 {rate_text}{adjustment}，年度限额 {cap}，"
+        f"版本 {rule.version}{tier_copy}。"
+    )
+
+
+city_by_name = (
+    {region.name: region for region in cities_by_province[selected_province.code]}
+    if selected_province is not None
+    else {}
+)
+selected_city = city_by_name.get(city_choice)
+selected_city_code = (
+    selected_city.code
+    if selected_city is not None
+    else (
+        selected_province.code
+        if selected_province is not None
+        and not cities_by_province[selected_province.code]
+        else None
+    )
+)
+selected_region_code = (
+    selected_city_code or selected_province.code
+    if selected_province is not None
+    else None
+)
 manual_type = _policy_type(manual_choice)
 query = st.session_state["query"].strip()
 
@@ -150,8 +309,8 @@ if query:
 
 results = runtime.search_service.search(
     query,
-    insured_region_code=insured_code,
-    treatment_region_code=treatment_code,
+    insured_region_code=selected_region_code,
+    treatment_region_code=selected_region_code,
     manual_policy_type=manual_type,
     intent_preference=prediction,
     include_general=st.session_state["include_general"],
@@ -211,6 +370,25 @@ if query and prediction is not None and baseline is not None:
             "手动选择政策类型后会覆盖模型建议，并执行硬筛选。"
         )
 
+if selected_province is not None:
+    st.markdown("#### 地区政策范围")
+    summary_regions = [
+        selected_province,
+        *cities_by_province[selected_province.code],
+    ]
+    for region in summary_regions:
+        scope = (
+            "城市政策"
+            if region.level is RegionLevel.city
+            else "省级政策"
+        )
+        if _has_computable_rule(region.code):
+            st.markdown(f"- **{region.name}**：{scope} · **可测算**")
+        if _has_rule_gap(region.code):
+            st.markdown(f"- **{region.name}**：{scope} · **条件不足**")
+        if not _has_computable_rule(region.code) and not _has_rule_gap(region.code):
+            st.markdown(f"- **{region.name}**：{scope} · **仅可检索**")
+
 if not query:
     st.markdown("### 最近更新政策")
 elif not results:
@@ -219,11 +397,17 @@ elif not results:
 for rank, result in enumerate(results, start=1):
     unit = result.unit
     source_label = "官方政策" if _is_official_policy(unit) else "虚构演示"
+    policy_scope = _policy_scope_label(unit)
+    coverage_labels = "、".join(_document_coverage_labels(unit))
     st.markdown(
         f"""
 ### {rank}. {unit.document_title}
 
-**{source_label} · {policy_type_zh(unit.policy_type)} · {unit.region_name} · {unit.heading}**
+**{source_label} · {policy_type_zh(unit.policy_type)} · {unit.region_name}**
+
+**{policy_scope} · {unit.heading}**
+
+规则覆盖：**{coverage_labels}**
 
 {result.excerpt}
 
@@ -248,49 +432,38 @@ for rank, result in enumerate(results, start=1):
         st.markdown(f"**原文段落：** {unit.text}")
 
         document = runtime.repository.get_document(unit.document_id)
-        has_related_rules = False
+        matching_city_rules = []
         if document is not None:
+            anchors = {section.anchor for section in document.sections}
             interpretation = render_interpretation(
                 document,
-                runtime.repository.list_rules(),
+                rules,
             )
-            has_related_rules = bool(interpretation.related_rules)
+            matching_city_rules = [
+                rule
+                for rule in rules
+                if selected_city_code is not None
+                and rule.source_document_id == document.id
+                and rule.source_anchor in anchors
+                and _rule_region_code(rule) == selected_city_code
+            ]
             st.markdown("#### 政策解读")
             st.markdown("**适用条件：** " + "；".join(interpretation.applicable_conditions))
             st.markdown("**办理提示：** " + "；".join(interpretation.filing_tips))
             st.markdown("**待遇要点：** " + "；".join(interpretation.benefit_points))
             st.markdown("**注意事项：** " + "；".join(interpretation.cautions))
             for rule in interpretation.related_rules:
-                rate = f"{rule.reimbursement_rate * 100:.2f}%"
-                cap = (
-                    format_fen(rule.annual_cap_fen)
-                    if rule.annual_cap_fen is not None
-                    else "未设置"
-                )
-                st.caption(
-                    f"相关规则 {rule.rule_id}：起付线 {format_fen(rule.deductible_fen)}，"
-                    f"支付比例 {rate}，年度限额 {cap}，版本 {rule.version}。"
-                )
+                st.caption(_related_rule_caption(rule))
 
         if unit.source_url:
             st.markdown(f"[查看官方原文]({unit.source_url})")
 
-        if has_related_rules and st.button(
+        if matching_city_rules and st.button(
             "带此政策去测算",
             key=f"carry-to-calculation-{unit.document_id}-{unit.anchor}",
         ):
-            insured_value = (
-                unit.region_code
-                if unit.region_role in {RegionRole.insured, RegionRole.both}
-                else ""
-            )
-            treatment_value = (
-                unit.region_code
-                if unit.region_role in {RegionRole.treatment, RegionRole.both}
-                else ""
-            )
-            st.query_params["insured_region"] = insured_value
-            st.query_params["treatment_region"] = treatment_value
+            st.query_params["insured_region"] = selected_city_code
+            st.query_params["treatment_region"] = selected_city_code
             st.query_params["manual_policy_type"] = unit.policy_type.value
             target_page = PROJECT_ROOT / "pages" / "2_报销测算.py"
             if target_page.exists():
@@ -299,7 +472,7 @@ for rank, result in enumerate(results, start=1):
                 st.info(
                     "已将地区和政策类型写入查询参数；报销测算页将在后续任务中接入。"
                 )
-        elif not has_related_rules and _is_official_policy(unit):
+        elif not matching_city_rules and _is_official_policy(unit):
             st.caption(
                 f"{unit.region_name}当前仅提供官方政策检索，"
                 "不提供真实金额测算。"

@@ -11,6 +11,7 @@ from pydantic import Field
 from medical_insurance.models import (
     DomainModel,
     InterpretationPoint,
+    PaymentTier,
     PolicyDocument,
     PolicyInterpretation,
     PolicyRule,
@@ -25,7 +26,13 @@ class RelatedRule(DomainModel):
     rule_id: str = Field(min_length=1)
     source_anchor: str = Field(min_length=1)
     deductible_fen: int = Field(ge=0)
-    reimbursement_rate: Decimal = Field(ge=Decimal("0"), le=Decimal("1"))
+    reimbursement_rate: Decimal | None = Field(
+        default=None,
+        ge=Decimal("0"),
+        le=Decimal("1"),
+    )
+    payment_tiers: list[PaymentTier] = Field(default_factory=list)
+    rate_adjustment_points: Decimal = Decimal("0")
     annual_cap_fen: int | None = Field(default=None, ge=0)
     effective_from: date
     effective_to: date | None = None
@@ -62,6 +69,8 @@ def render_interpretation(
             source_anchor=rule.source_anchor,
             deductible_fen=rule.deductible_fen,
             reimbursement_rate=rule.reimbursement_rate,
+            payment_tiers=rule.payment_tiers,
+            rate_adjustment_points=rule.rate_adjustment_points,
             annual_cap_fen=rule.annual_cap_fen,
             effective_from=rule.effective_from,
             effective_to=rule.effective_to,
