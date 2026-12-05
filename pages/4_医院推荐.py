@@ -161,6 +161,7 @@ department_choice = st.selectbox(
     "科室（无法自动判断时可手动选择）",
     department_names,
     key="department_code",
+    on_change=_reset_response,
 )
 
 action_left, action_right = st.columns([1, 1])

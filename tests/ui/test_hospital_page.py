@@ -44,3 +44,18 @@ def test_clear_button_removes_condition_from_session() -> None:
     app.text_area(key="condition_text").set_value("最近胸闷心慌")
     app.button(key="clear_condition").click().run(timeout=10)
     assert app.session_state["condition_text"] == ""
+
+
+def test_changing_department_invalidates_previous_recommendation() -> None:
+    app = hospital_app()
+    app.selectbox(key="city_code").select("北京市")
+    app.text_area(key="condition_text").set_value("最近胸闷心慌")
+    app.button(key="recommend").click().run(timeout=10)
+
+    app.selectbox(key="department_code").select("神经内科")
+    app.run(timeout=10)
+
+    visible = "\n".join(item.value for item in app.markdown)
+    assert "使用说明" in visible
+    assert "科室匹配：心血管内科" not in visible
+    assert "recommendation_response" not in app.session_state
