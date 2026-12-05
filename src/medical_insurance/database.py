@@ -19,6 +19,24 @@ CREATE TABLE IF NOT EXISTS policy_package (
     manifest_json TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS regions (
+    code TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    level TEXT NOT NULL,
+    parent_code TEXT REFERENCES regions(code),
+    aliases_json TEXT NOT NULL,
+    region_json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS policy_package_regions (
+    package_id INTEGER NOT NULL
+        REFERENCES policy_package(id) ON DELETE CASCADE,
+    region_code TEXT NOT NULL
+        REFERENCES regions(code) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    PRIMARY KEY (package_id, region_code)
+);
+
 CREATE TABLE IF NOT EXISTS policy_documents (
     id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
@@ -74,6 +92,15 @@ ON policy_rules(
     hospital_level,
     effective_from,
     effective_to
+);
+
+CREATE TABLE IF NOT EXISTS policy_rule_gaps (
+    region_code TEXT NOT NULL REFERENCES regions(code) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    missing_fields_json TEXT NOT NULL,
+    missing_conditions_json TEXT NOT NULL,
+    gap_json TEXT NOT NULL,
+    PRIMARY KEY (region_code, position)
 );
 
 CREATE TABLE IF NOT EXISTS calculation_history (

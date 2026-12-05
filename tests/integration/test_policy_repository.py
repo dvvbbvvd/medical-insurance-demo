@@ -1,7 +1,18 @@
 from pathlib import Path
 
+import pytest
+
+from medical_insurance.database import connect, initialize_database
 from medical_insurance.policy_loader import load_policy_package
 from medical_insurance.policy_repository import PolicyRepository
+
+
+def load_fixture_package():
+    package_root = Path("tests/fixtures/policy_package")
+    return load_policy_package(
+        package_root / "policies",
+        package_root / "rules",
+    )
 
 
 def test_imported_package_can_be_read_back(tmp_path: Path) -> None:
@@ -31,3 +42,72 @@ def test_second_import_replaces_package_without_losing_sections(tmp_path: Path) 
     )
     assert second_counts == first_counts
     assert repo.get_package_info().version == package.manifest.version
+
+
+def test_reinitialization_keeps_legacy_history(tmp_path: Path) -> None:
+    db_path = tmp_path / "legacy.db"
+    initialize_database(db_path)
+    connection = connect(db_path)
+    connection.execute(
+        "INSERT INTO calculation_history "
+        "(created_at, input_json, result_json, rule_id, policy_version) "
+        "VALUES (?, ?, ?, ?, ?)",
+        (
+            "2026-11-30T10:00:00",
+            '{"legacy_fixture": true}',
+            '{"legacy_fixture": true}',
+            "demo-long-term",
+            "1.0.0",
+        ),
+    )
+    connection.commit()
+    connection.close()
+
+    initialize_database(db_path)
+    connection = connect(db_path)
+    row = connection.execute(
+        "SELECT rule_id FROM calculation_history"
+    ).fetchone()
+    connection.close()
+
+    assert row["rule_id"] == "demo-long-term"
+
+
+def test_repository_lists_imported_regions_and_rule_gaps(tmp_path: Path) -> None:
+    package = load_fixture_package()
+    repository = PolicyRepository(tmp_path / "fixture.db")
+
+    repository.import_package(package)
+
+    assert {region.code for region in repository.list_regions()} == {
+        "440000",
+        "440100",
+    }
+    assert [gap.region_code for gap in repository.list_rule_gaps()] == ["440100"]
+
+
+def test_failed_import_rolls_back_new_policy_data(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    package = load_fixture_package()
+    repository = PolicyRepository(tmp_path / "atomic.db")
+    repository.import_package(package)
+    original_rules = repository.list_rules()
+
+    def fail_insert(*_args: object, **_kwargs: object) -> None:
+        raise RuntimeError("模拟规则写入失败")
+
+    monkeypatch.setattr(
+        PolicyRepository,
+        "_insert_rule",
+        staticmethod(fail_insert),
+    )
+    with pytest.raises(RuntimeError, match="模拟规则写入失败"):
+        repository.import_package(package)
+
+    assert repository.list_rules() == original_rules
+    assert {region.code for region in repository.list_regions()} == {
+        "440000",
+        "440100",
+    }

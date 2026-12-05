@@ -13,6 +13,8 @@ from medical_insurance.models import (
     PolicyPackage,
     PolicyPackageInfo,
     PolicyRule,
+    Region,
+    RuleGap,
     SearchUnit,
 )
 
@@ -24,6 +26,8 @@ class ImportSummary:
     document_count: int
     rule_count: int
     section_count: int
+    region_count: int
+    rule_gap_count: int
 
 
 class PolicyRepository:
@@ -40,10 +44,13 @@ class PolicyRepository:
         connection = connect(self.db_path)
         try:
             connection.execute("BEGIN IMMEDIATE")
+            connection.execute("DELETE FROM policy_rule_gaps")
+            connection.execute("DELETE FROM policy_package_regions")
             connection.execute("DELETE FROM policy_rules")
             connection.execute("DELETE FROM policy_sections")
             connection.execute("DELETE FROM policy_documents")
             connection.execute("DELETE FROM policy_package")
+            connection.execute("DELETE FROM regions")
 
             manifest = package.manifest
             connection.execute(
@@ -65,10 +72,23 @@ class PolicyRepository:
                 ),
             )
 
+            for position, region in enumerate(package.regions):
+                self._insert_region(connection, region)
+                connection.execute(
+                    """
+                    INSERT INTO policy_package_regions (
+                        package_id, region_code, position
+                    )
+                    VALUES (1, ?, ?)
+                    """,
+                    (region.code, position),
+                )
             for document in package.documents:
                 self._insert_document(connection, document)
             for rule in package.rules:
                 self._insert_rule(connection, rule)
+            for position, gap in enumerate(package.rule_gaps):
+                self._insert_rule_gap(connection, gap, position)
 
             connection.commit()
         except Exception:
@@ -81,6 +101,30 @@ class PolicyRepository:
             document_count=len(package.documents),
             rule_count=len(package.rules),
             section_count=section_count,
+            region_count=len(package.regions),
+            rule_gap_count=len(package.rule_gaps),
+        )
+
+    @staticmethod
+    def _insert_region(
+        connection: sqlite3.Connection,
+        region: Region,
+    ) -> None:
+        connection.execute(
+            """
+            INSERT INTO regions (
+                code, name, level, parent_code, aliases_json, region_json
+            )
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                region.code,
+                region.name,
+                region.level.value,
+                region.parent_code,
+                json.dumps(region.aliases, ensure_ascii=False),
+                region.model_dump_json(),
+            ),
         )
 
     @staticmethod
@@ -182,6 +226,29 @@ class PolicyRepository:
             ),
         )
 
+    @staticmethod
+    def _insert_rule_gap(
+        connection: sqlite3.Connection,
+        gap: RuleGap,
+        position: int,
+    ) -> None:
+        connection.execute(
+            """
+            INSERT INTO policy_rule_gaps (
+                region_code, position, missing_fields_json,
+                missing_conditions_json, gap_json
+            )
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                gap.region_code,
+                position,
+                json.dumps(gap.missing_fields, ensure_ascii=False),
+                json.dumps(gap.missing_conditions, ensure_ascii=False),
+                gap.model_dump_json(),
+            ),
+        )
+
     def get_document(self, document_id: str) -> PolicyDocument | None:
         """按稳定 ID 读取完整政策文档。"""
 
@@ -229,6 +296,40 @@ class PolicyRepository:
         finally:
             connection.close()
         return [PolicyRule.model_validate_json(row["rule_json"]) for row in rows]
+
+    def list_regions(self) -> list[Region]:
+        """按政策包中的展示顺序返回地区目录。"""
+
+        connection = connect(self.db_path)
+        try:
+            rows = connection.execute(
+                """
+                SELECT regions.region_json
+                FROM policy_package_regions
+                JOIN regions ON regions.code = policy_package_regions.region_code
+                WHERE policy_package_regions.package_id = 1
+                ORDER BY policy_package_regions.position
+                """
+            ).fetchall()
+        finally:
+            connection.close()
+        return [Region.model_validate_json(row["region_json"]) for row in rows]
+
+    def list_rule_gaps(self) -> list[RuleGap]:
+        """按导入顺序返回不可计算的规则缺口。"""
+
+        connection = connect(self.db_path)
+        try:
+            rows = connection.execute(
+                """
+                SELECT gap_json
+                FROM policy_rule_gaps
+                ORDER BY position, region_code
+                """
+            ).fetchall()
+        finally:
+            connection.close()
+        return [RuleGap.model_validate_json(row["gap_json"]) for row in rows]
 
     def get_package_info(self) -> PolicyPackageInfo | None:
         """读取当前政策包摘要。"""
