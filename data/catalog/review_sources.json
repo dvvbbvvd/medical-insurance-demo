@@ -1,0 +1,7 @@
+{
+  "minimum_review_count": 20,
+  "prior_weight": 20,
+  "prior_mean": 0.7,
+  "half_life_days": 365,
+  "allowed_platforms": ["dianping"]
+}

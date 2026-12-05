@@ -1,0 +1,63 @@
+{
+  "hospitals": [
+    {
+      "hospital_id": "fixture-beijing-a",
+      "name": "测试医院甲",
+      "city_code": "110000",
+      "address": "北京市测试路 1 号",
+      "hospital_level": "tertiary",
+      "emergency_department": true,
+      "official_site_url": "https://example.com/hospital-a",
+      "grade_sources": [
+        {
+          "source_id": "fixture-grade-a",
+          "institution": "测试卫生健康部门",
+          "url": "https://example.com/grade-a",
+          "title": "测试医院等级来源",
+          "published_at": "2025-01-01",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "national_key_specialty",
+          "source": {
+            "source_id": "fixture-specialty-a",
+            "institution": "测试卫生健康部门",
+            "url": "https://example.com/specialty-a",
+            "title": "测试重点专科来源",
+            "published_at": "2025-01-01",
+            "checked_at": "2026-12-01"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "fixture-doctor-a",
+          "name": "测试医生甲",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "冠心病、胸闷和心慌",
+          "official_profile_url": "https://example.com/doctor-a",
+          "source_checked_at": "2026-12-01"
+        }
+      ],
+      "reviews": [
+        {
+          "platform": "dianping",
+          "source_url": "https://example.com/reviews-a",
+          "rating": "4.5",
+          "rating_scale": "5",
+          "review_count": 120,
+          "collected_at": "2026-12-01",
+          "scope": "hospital",
+          "department_code": null
+        }
+      ],
+      "checked_at": "2026-12-01",
+      "next_review_at": "2027-12-01"
+    }
+  ]
+}

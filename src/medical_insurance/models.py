@@ -9,6 +9,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 from typing import Literal
+from urllib.parse import urlparse
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -97,6 +98,18 @@ class HospitalLevel(StrEnum):
     secondary = "secondary"
     tertiary = "tertiary"
     all = "all"
+
+
+class ReviewScope(StrEnum):
+    hospital = "hospital"
+    department = "department"
+
+
+class DesignationKind(StrEnum):
+    national_key_specialty = "national_key_specialty"
+    provincial_key_specialty = "provincial_key_specialty"
+    regional_medical_center = "regional_medical_center"
+    government_recognized = "government_recognized"
 
 
 class SplitName(StrEnum):
@@ -521,4 +534,122 @@ class IntentPrediction(DomainModel):
     evidence: list[str] = Field(default_factory=list)
     tokens: list[str] = Field(default_factory=list)
     probabilities: dict[str, float] = Field(default_factory=dict)
+
+
+def _validate_http_url(value: str) -> str:
+    parsed = urlparse(value)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise ValueError("证据链接必须是 HTTP(S) 地址")
+    return value
+
+
+class SourceEvidence(DomainModel):
+    source_id: str = Field(min_length=1)
+    institution: str = Field(min_length=1)
+    url: str = Field(min_length=1)
+    title: str = Field(min_length=1)
+    published_at: date | None = None
+    checked_at: date
+
+    _validate_url = field_validator("url")(_validate_http_url)
+
+
+class SpecialtyEvidence(DomainModel):
+    department_code: str = Field(min_length=1)
+    department_name: str = Field(min_length=1)
+    designation: DesignationKind
+    source: SourceEvidence
+
+
+class DoctorEvidence(DomainModel):
+    doctor_id: str = Field(min_length=1)
+    name: str = Field(min_length=1)
+    professional_title: str = Field(min_length=1)
+    department_code: str = Field(min_length=1)
+    specialty: str = Field(min_length=1)
+    official_profile_url: str = Field(min_length=1)
+    source_checked_at: date
+
+    _validate_profile_url = field_validator("official_profile_url")(_validate_http_url)
+
+
+class ReviewEvidence(DomainModel):
+    platform: str = Field(min_length=1)
+    source_url: str = Field(min_length=1)
+    rating: Decimal
+    rating_scale: Decimal = Field(gt=Decimal("0"))
+    review_count: int = Field(gt=0)
+    collected_at: date
+    scope: ReviewScope
+    department_code: str | None = None
+
+    _validate_review_url = field_validator("source_url")(_validate_http_url)
+
+    @model_validator(mode="after")
+    def validate_rating_and_scope(self) -> ReviewEvidence:
+        if not self.rating.is_finite() or self.rating < 0:
+            raise ValueError("评价分值必须是有限的非负数")
+        if not self.rating_scale.is_finite():
+            raise ValueError("评分量程必须是有限数值")
+        if self.rating > self.rating_scale:
+            raise ValueError("评价分值不能超过评分量程")
+        if self.scope is ReviewScope.department and not self.department_code:
+            raise ValueError("科室评价必须填写科室代码")
+        if self.scope is ReviewScope.hospital:
+            self.department_code = None
+        return self
+
+
+class HospitalEvidence(DomainModel):
+    hospital_id: str = Field(min_length=1)
+    name: str = Field(min_length=1)
+    city_code: str = Field(pattern=r"^\d{6}$")
+    address: str = Field(min_length=1)
+    hospital_level: HospitalLevel
+    emergency_department: bool
+    official_site_url: str = Field(min_length=1)
+    grade_sources: list[SourceEvidence] = Field(min_length=1)
+    specialties: list[SpecialtyEvidence] = Field(default_factory=list)
+    doctors: list[DoctorEvidence] = Field(default_factory=list)
+    reviews: list[ReviewEvidence] = Field(default_factory=list)
+    checked_at: date
+    next_review_at: date
+
+    _validate_site_url = field_validator("official_site_url")(_validate_http_url)
+
+    @model_validator(mode="after")
+    def validate_evidence_integrity(self) -> HospitalEvidence:
+        if self.hospital_level is HospitalLevel.all:
+            raise ValueError("医院证据必须填写具体医院等级")
+        if self.next_review_at < self.checked_at:
+            raise ValueError("复查日期不能早于核验日期")
+
+        doctor_ids = [doctor.doctor_id for doctor in self.doctors]
+        if len(doctor_ids) != len(set(doctor_ids)):
+            raise ValueError("医生 ID 必须唯一")
+        specialty_codes = [item.department_code for item in self.specialties]
+        if len(specialty_codes) != len(set(specialty_codes)):
+            raise ValueError("重点专科代码必须唯一")
+        source_ids = [
+            *(source.source_id for source in self.grade_sources),
+            *(item.source.source_id for item in self.specialties),
+        ]
+        if len(source_ids) != len(set(source_ids)):
+            raise ValueError("来源 ID 必须唯一")
+
+        review_keys = [
+            (review.platform, review.scope, review.department_code)
+            for review in self.reviews
+        ]
+        if len(review_keys) != len(set(review_keys)):
+            raise ValueError("同一平台和评价范围只能有一条评价记录")
+        return self
+
+
+class ReviewSourceConfig(DomainModel):
+    minimum_review_count: int = Field(ge=1)
+    prior_weight: Decimal = Field(gt=Decimal("0"))
+    prior_mean: Decimal = Field(ge=Decimal("0"), le=Decimal("1"))
+    half_life_days: int = Field(gt=0)
+    allowed_platforms: list[str] = Field(min_length=1)
 
