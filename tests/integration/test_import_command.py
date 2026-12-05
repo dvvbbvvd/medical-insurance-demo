@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -9,6 +10,8 @@ FIXTURE_ROOT = PROJECT_ROOT / "tests" / "fixtures" / "policy_package"
 
 
 def test_import_command_reports_coverage_and_check_date(tmp_path: Path) -> None:
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "utf-8"
     completed = subprocess.run(
         [
             sys.executable,
@@ -22,10 +25,12 @@ def test_import_command_reports_coverage_and_check_date(tmp_path: Path) -> None:
         ],
         cwd=PROJECT_ROOT,
         capture_output=True,
+        encoding="utf-8",
+        env=env,
         check=False,
     )
 
-    stdout = completed.stdout.decode("gbk")
+    stdout = completed.stdout
     assert completed.returncode == 0, completed.stderr
     assert "官方文档：1 份" in stdout
     assert "地区：2 个" in stdout
