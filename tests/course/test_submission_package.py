@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+import re
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -26,6 +28,109 @@ def test_streamlit_config_is_ready_for_public_deployment() -> None:
 
     assert "headless = true" in config
     assert "gatherUsageStats = false" in config
+
+
+def test_readme_explains_hospital_evidence_and_privacy() -> None:
+    text = Path("README.md").read_text(encoding="utf-8")
+
+    assert "20 条评价" in text
+    assert "不提供诊断与治疗建议" in text
+    assert "病情原文" in text
+    assert "请立即拨打 120 或前往最近的急诊科" in text
+
+
+def test_demo_script_heading_matches_case_count() -> None:
+    text = Path("docs/demo-script.md").read_text(encoding="utf-8")
+
+    case_count = len(re.findall(r"^### 案例", text, flags=re.MULTILINE))
+    assert case_count == 5
+    assert "## 现场可展示的五个案例" in text
+
+
+def test_verification_checklist_names_all_nine_cities_with_evidence() -> None:
+    text = Path("docs/data-verification.md").read_text(encoding="utf-8")
+
+    for city in (
+        "北京市",
+        "天津市",
+        "上海市",
+        "重庆市",
+        "广州市",
+        "南京市",
+        "哈尔滨市",
+        "西安市",
+        "杭州市",
+    ):
+        assert city in text
+
+    for evidence_field in (
+        "来源 URL",
+        "发布机构",
+        "标题",
+        "核验日期",
+        "核验人",
+        "下次复核",
+        "证据缺口",
+    ):
+        assert evidence_field in text
+
+
+def test_verification_log_preserves_per_row_policy_dates() -> None:
+    text = Path("docs/data-verification.md").read_text(encoding="utf-8")
+
+    assert "医院资料统一核验日期" in text
+    assert "政策与规则以各行注明的日期为准" in text
+
+
+def test_each_city_explicitly_records_all_three_coverage_decisions() -> None:
+    coverage = json.loads(
+        Path("data/catalog/coverage.json").read_text(encoding="utf-8")
+    )
+    city_codes = {
+        "110000",
+        "120000",
+        "310000",
+        "500000",
+        "440100",
+        "320100",
+        "230100",
+        "610100",
+        "330100",
+    }
+    by_code = {
+        region["region_code"]: region for region in coverage["regions"]
+    }
+
+    assert city_codes <= by_code.keys()
+    for city_code in city_codes:
+        city = by_code[city_code]
+        assert isinstance(city["policy_searchable"], bool)
+        assert city["rule_status"] in {"computable", "gap", "policy_only"}
+        assert city["hospital_status"] in {
+            "recommendable",
+            "gap",
+            "missing",
+        }
+
+
+def test_public_documentation_contains_no_credentials_or_personal_email() -> None:
+    public_docs = [
+        "README.md",
+        "docs/demo-script.md",
+        "docs/course-checklist.md",
+    ]
+    credential_pattern = re.compile(
+        r"(?i)\b(?:password|passwd|api[_-]?key|access[_-]?token|secret)\b"
+        r"\s*[:=]\s*\S+"
+    )
+    email_pattern = re.compile(
+        r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b"
+    )
+
+    for relative_path in public_docs:
+        text = Path(relative_path).read_text(encoding="utf-8")
+        assert credential_pattern.search(text) is None
+        assert email_pattern.search(text) is None
 
 
 def make_submission_source(root: Path) -> Path:

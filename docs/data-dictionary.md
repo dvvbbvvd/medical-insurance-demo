@@ -151,7 +151,49 @@
 filing, benefits, settlement, directory, emergency, other
 ```
 
-## 6. 匿名历史记录
+## 6. 医院推荐证据包
+
+文件：`data/hospitals/<city_code>.json`，每个文件保存一个城市的医院证据数组。医院、专科、医生和评价汇总都必须来自可核验的公开页面，不能用虚构机构或模拟患者评论填充。
+
+`HospitalEvidence` 主要字段：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `hospital_id` | 字符串 | 稳定唯一医院 ID |
+| `name` | 字符串 | 医院名称 |
+| `city_code` | 六位字符串 | 只允许推荐该城市内的医院 |
+| `address` | 字符串 | 官方页面披露的地址 |
+| `hospital_level` | 枚举 | `tertiary` 等医院等级 |
+| `emergency_department` | 布尔 | 官方页面是否明确披露急诊能力 |
+| `official_site_url` | HTTPS URL | 医院官方网站 |
+| `grade_sources` | 非空数组 | 医院等级来源 |
+| `specialties` | 非空数组 | 科室和重点专科证据 |
+| `doctors` | 非空数组 | 与科室匹配的医生官方简介 |
+| `reviews` | 数组 | 可核验评价汇总；缺失时为空数组 |
+| `checked_at` | ISO 日期 | 本字段包核验日期 |
+| `next_review_at` | ISO 日期 | 下次复核日期 |
+
+`SourceEvidence` 字段：`source_id`、`institution`、`url`、`title`、`published_at`、`checked_at`。`published_at` 只有页面明确给出时才填写；无法确认发布日期时留空，不能猜测。
+
+`SpecialtyEvidence` 字段：`department_code`、`department_name`、`designation`、`source`。`designation` 只能使用模型声明的国家/省级重点专科或政府认可类别。
+
+`DoctorEvidence` 字段：`doctor_id`、`name`、`professional_title`、`department_code`、`specialty`、`official_profile_url`、`source_checked_at`。医生资料超过 365 天未核验时，不得进入当前推荐排序。
+
+`ReviewEvidence` 字段：`platform`、`source_url`、`rating`、`rating_scale`、`review_count`、`collected_at`、`scope`、`department_code`。当前只保存评价总数等聚合数字，不保存患者评论和个人信息。
+
+评价规则配置文件是 `data/catalog/review_sources.json`：
+
+| 字段 | 当前值 | 含义 |
+|---|---:|---|
+| `minimum_review_count` | 20 | 少于该数量显示“证据不足” |
+| `prior_weight` | 20 | 贝叶斯平滑的先验权重 |
+| `prior_mean` | 0.7 | 贝叶斯平滑的先验均值 |
+| `half_life_days` | 365 | 评价时间衰减半衰期 |
+| `allowed_platforms` | `dianping`、`haodf` | 允许作为证据的公开平台白名单 |
+
+推荐服务先把病情文本在本地映射为科室；映射不唯一或无法判断时要求用户手动确认科室。急症关键词优先于普通推荐。评分只用于同一城市、同一科室内的透明比较，并分别展示医院等级、重点专科、医生匹配和评价证据，不生成诊断或治疗建议。
+
+## 7. 匿名历史记录
 
 SQLite 表 `calculation_history` 保存：
 
@@ -160,19 +202,22 @@ SQLite 表 `calculation_history` 保存：
 - 测算输入与结果快照 JSON。
 - 规则 ID 和政策版本。
 
-该表不保存检索问题正文、姓名、身份证号、手机号或病历。数据库文件 `demo.db` 是本机运行产物，不进入提交包。
+该表不保存病情原文、检索问题正文、姓名、身份证号、手机号或病历。公开部署默认使用 Streamlit `session_state`，不把历史写入服务器共享 SQLite。数据库文件 `demo.db` 是本机运行产物，不进入提交包。
 
-## 7. 虚构演示数据边界
+## 8. 当前真实数据边界
 
 当前政策包：
 
 - 名称：异地就医政策检索与演示测算包。
-- 版本：`1.1.0`。
-- 地区：`DEMO-A`、`DEMO-B`、`110000`（北京市）、`330000`（浙江省）。
-- 数据性质：`mixed`，即官方政策正文与虚构演示测算规则混合。
+- 版本：`1.2.0`。
+- 地区：4 个直辖市、5 个省级地区及其首批城市，共 14 个行政区划代码。
+- 政策：9 份带官方来源的政策正文摘录。
+- 金额规则：0 条完整可计算规则；9 个城市/直辖市均有明确 `RuleGap`。
+- 医院：9 个城市的 18 家已核验医院；评价汇总只出现在有公开聚合数字的医院。
+- 数据性质：`official`；产品目录中不再包含虚构地区、虚构政策和虚构金额规则。
 
-北京、浙江文档摘录医保部门公开政策，必须保留 `source_url`、文号、发布日期和生效日期。这两份文档当前没有关联 `PolicyRule`，只用于检索和展示，不得据正文补写真实起付线、支付比例或限额。
+所有政策文档必须保留 `source_url`、发布机构、文号（有则填）、发布日期和生效日期。上海、重庆等页面未明确给出正式施行日期时，`effective_date_status` 保持 `pending_verification`，不能猜测日期。
 
-`DEMO-A`、`DEMO-B` 的政策正文、地区和全部可计算规则均为虚构演示数据。即使检索问题包含“北京”或“浙江”，测算页也只允许选择已配置虚构规则的地区。
+省级政策用于检索和解释，不能自动当作全省统一金额规则。广东、江苏、黑龙江、陕西和浙江的省级条目只负责政策检索；首批城市分别为广州、南京、哈尔滨、西安和杭州，金额测算必须在对应城市证据完整后另行开放。
 
-替换或新增真实地区时，应逐项核对官方来源、适用范围、人员类别、医院等级、备案类型、年度限额和有效期；只有完成结构化规则审核和回归测试后，才能开放该地区的金额测算。
+新增或更新真实地区时，应逐项核对官方来源、适用范围、人员类别、医院等级、备案类型、年度限额和有效期；只有完成结构化规则审核和回归测试后，才能开放该地区的金额测算。医院推荐和金额测算是两个独立状态：医院可推荐不代表金额可计算。
