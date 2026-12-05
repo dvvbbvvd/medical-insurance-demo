@@ -438,20 +438,37 @@ class CalculationStep(DomainModel):
     formula: str
     output_fen: int | None = None
     rule_id: str
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class TierCalculation(DomainModel):
+    label: str
+    lower_fen: int = Field(ge=0)
+    upper_fen: int | None = Field(default=None, ge=0)
+    amount_fen: int = Field(ge=0)
+    original_rate: Decimal = Field(ge=Decimal("0"), le=Decimal("1"))
+    rate_adjustment_points: Decimal
+    effective_rate: Decimal = Field(ge=Decimal("0"), le=Decimal("1"))
+    payment_fen: int = Field(ge=0)
+    evidence_ids: list[str] = Field(default_factory=list)
 
 
 class CalculationResult(DomainModel):
     policy_scope_fen: int
+    pre_fund_self_pay_fen: int = 0
     deductible_applied_fen: int
     payable_base_fen: int
     uncapped_payment_fen: int
     basic_payment_fen: int
     cap_limited_fen: int
+    annual_limit_applied_fen: int = 0
     full_self_pay_fen: int
     partial_first_self_pay_fen: int
     coinsurance_fen: int
     personal_total_fen: int
     steps: list[CalculationStep]
+    tier_breakdown: list[TierCalculation] = Field(default_factory=list)
+    effective_rate_notes: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
 
 
