@@ -424,7 +424,11 @@ for rank, result in enumerate(results, start=1):
 - 文号：{unit.document_number or "未注明"}
 - 发布机构：{unit.issuer}
 - 发布日期：{unit.published_at.isoformat()}
-- 生效日期：{unit.effective_from.isoformat()}
+                - 生效日期：{
+                    unit.effective_from.isoformat()
+                    if unit.effective_from is not None
+                    else "生效日期待核验"
+                }
 - 失效日期：{unit.effective_to.isoformat() if unit.effective_to else "未注明"}
 - 政策版本：{unit.version}
 """

@@ -355,16 +355,20 @@ def test_history_save_failure_keeps_current_result(
     assert "excel_bytes" in app.session_state
 
 
-def test_policy_only_region_is_labeled_and_hides_result(app: AppTest) -> None:
+def test_policy_gap_region_is_labeled_and_hides_result(app: AppTest) -> None:
     app.selectbox(key="insured_region_code").select("110000（北京市）")
     app.selectbox(key="treatment_region_code").select("110000（北京市）")
     app.button(key="calculate").click().run(timeout=10)
 
-    info_text = "\n".join(item.value for item in app.info)
+    warning_text = "\n".join(item.value for item in app.warning)
+    visible_text = "\n".join(block.value for block in app.markdown)
 
     assert not app.exception
-    assert "仅可检索" in info_text
-    assert "北京" in info_text
+    assert "条件不足" in warning_text
+    assert "deductible_fen" in visible_text
+    assert "payment_tiers" in visible_text
+    assert "annual_limit_fen" in visible_text
+    assert "基本医保基金估算支付" not in visible_text
     assert "calculation_result" not in app.session_state
     assert not app.get("download_button")
 

@@ -84,3 +84,29 @@ def test_policy_sheet_contains_source_and_conditions(make_result_bundle) -> None
     assert "异地长期居住人员适用。" in values
     assert rule.version in values
     assert "课程演示" in sheet["A1"].value
+
+
+def test_policy_sheet_marks_pending_effective_date(
+    make_result_bundle,
+) -> None:
+    data, result, rule, document = make_result_bundle()
+    pending_document = document.model_copy(
+        update={
+            "effective_date_status": "pending_verification",
+            "effective_from": None,
+            "effective_to": None,
+        }
+    )
+
+    workbook = load_workbook(
+        BytesIO(
+            build_calculation_workbook(
+                data,
+                result,
+                rule,
+                pending_document,
+            )
+        )
+    )
+
+    assert workbook["政策依据"]["B6"].value == "生效日期待核验"

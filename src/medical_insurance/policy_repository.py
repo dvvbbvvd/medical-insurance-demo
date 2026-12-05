@@ -145,7 +145,11 @@ class PolicyRepository:
                 document.title,
                 document.region_code,
                 document.policy_type.value,
-                document.effective_from.isoformat(),
+                (
+                    document.effective_from.isoformat()
+                    if document.effective_from is not None
+                    else ""
+                ),
                 document.effective_to.isoformat() if document.effective_to else None,
                 document.model_dump_json(),
             ),
@@ -160,6 +164,7 @@ class PolicyRepository:
                 published_at=document.published_at,
                 effective_from=document.effective_from,
                 effective_to=document.effective_to,
+                effective_date_status=document.effective_date_status,
                 region_code=document.region_code,
                 region_name=document.region_name,
                 region_codes=document.region_codes,
@@ -192,7 +197,11 @@ class PolicyRepository:
                     document.region_role.value,
                     document.policy_type.value,
                     document.published_at.isoformat(),
-                    document.effective_from.isoformat(),
+                    (
+                        document.effective_from.isoformat()
+                        if document.effective_from is not None
+                        else ""
+                    ),
                     document.effective_to.isoformat() if document.effective_to else None,
                     search_unit.model_dump_json(),
                 ),

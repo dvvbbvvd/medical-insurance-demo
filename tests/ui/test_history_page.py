@@ -80,16 +80,21 @@ def test_confirmed_clear_removes_history_but_keeps_policies(
     history_db: Path,
 ) -> None:
     app = _run_history_page(history_db)
+    with sqlite3.connect(history_db) as connection:
+        policy_count_before = connection.execute(
+            "SELECT COUNT(*) FROM policy_documents"
+        ).fetchone()[0]
 
     app.checkbox(key="confirm_clear").check().run(timeout=10)
     app.button(key="clear_history").click().run(timeout=10)
 
     assert HistoryRepository(history_db).list_records() == []
     with sqlite3.connect(history_db) as connection:
-        policy_count = connection.execute(
+        policy_count_after = connection.execute(
             "SELECT COUNT(*) FROM policy_documents"
         ).fetchone()[0]
-    assert policy_count == 5
+    assert policy_count_before > 0
+    assert policy_count_after == policy_count_before
 
 
 def test_page_lists_anonymous_history_and_explains_storage(

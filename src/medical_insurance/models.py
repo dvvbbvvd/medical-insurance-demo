@@ -13,6 +13,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 SourceKind = Literal["fictional_demo", "official", "mixed"]
+EffectiveDateStatus = Literal["verified", "pending_verification"]
 
 
 class DomainModel(BaseModel):
@@ -128,8 +129,9 @@ class PolicyDocument(DomainModel):
     document_number: str = ""
     issuer: str = Field(min_length=1)
     published_at: date
-    effective_from: date
+    effective_from: date | None = None
     effective_to: date | None = None
+    effective_date_status: EffectiveDateStatus = "verified"
     region_code: str = Field(min_length=1)
     region_name: str = Field(min_length=1)
     region_codes: list[str] = Field(default_factory=list)
@@ -150,6 +152,13 @@ class PolicyDocument(DomainModel):
 
     @model_validator(mode="after")
     def validate_document_dates_and_anchors(self) -> PolicyDocument:
+        if self.effective_date_status == "pending_verification":
+            if self.effective_from is not None:
+                raise ValueError("生效日期待核验的政策不能填写生效日期")
+            if self.effective_to is not None:
+                raise ValueError("生效日期待核验的政策不能填写失效日期")
+        elif self.effective_from is None:
+            raise ValueError("生效日期已核验的政策必须填写生效日期")
         if self.effective_to is not None and self.effective_to < self.effective_from:
             raise ValueError("失效日期不能早于生效日期")
         if self.evidence_checksum and (
@@ -388,8 +397,9 @@ class SearchUnit(DomainModel):
     document_number: str = ""
     issuer: str
     published_at: date
-    effective_from: date
+    effective_from: date | None = None
     effective_to: date | None = None
+    effective_date_status: EffectiveDateStatus = "verified"
     region_code: str
     region_name: str
     region_codes: list[str] = Field(default_factory=list)
@@ -405,6 +415,13 @@ class SearchUnit(DomainModel):
 
     @model_validator(mode="after")
     def include_own_region(self) -> SearchUnit:
+        if self.effective_date_status == "pending_verification":
+            if self.effective_from is not None:
+                raise ValueError("生效日期待核验的检索单元不能填写生效日期")
+            if self.effective_to is not None:
+                raise ValueError("生效日期待核验的检索单元不能填写失效日期")
+        elif self.effective_from is None:
+            raise ValueError("生效日期已核验的检索单元必须填写生效日期")
         if not self.region_codes:
             self.region_codes = [self.region_code]
         elif self.region_code not in self.region_codes:

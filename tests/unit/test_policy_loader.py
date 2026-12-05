@@ -44,7 +44,13 @@ def test_demo_package_loads_official_and_fictional_sources() -> None:
         for document in package.documents
         if not document.issuer.startswith("虚构演示")
     }
-    assert official_document_ids == {beijing.id, zhejiang.id}
+    assert official_document_ids == {
+        beijing.id,
+        "chongqing-ybj-2022-26",
+        "shanghai-ybj-2022-cross-province",
+        "tianjin-ybj-2022-5",
+        zhejiang.id,
+    }
     assert not {
         rule.source_document_id for rule in package.rules
     } & official_document_ids
@@ -177,3 +183,21 @@ def test_loader_loads_regions_and_rule_gaps(tmp_path: Path) -> None:
     assert {region.code for region in loaded.regions} == {"440000", "440100"}
     assert len(loaded.rule_gaps) == 1
     assert loaded.rule_gaps[0].region_code == "440100"
+
+
+def test_loader_rejects_rule_backed_by_pending_effective_date(
+    tmp_path: Path,
+) -> None:
+    package = copy_package(tmp_path)
+    policy_path = package / "policies" / "filing.json"
+    policy_data = load_json(policy_path)
+    policy_data["effective_from"] = None
+    policy_data["effective_to"] = None
+    policy_data["effective_date_status"] = "pending_verification"
+    save_json(policy_path, policy_data)
+
+    with pytest.raises(
+        ValueError,
+        match="规则 .*不能以待核验生效日期的政策为依据",
+    ):
+        load_policy_package(package / "policies", package / "rules")

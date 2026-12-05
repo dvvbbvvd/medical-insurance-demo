@@ -1,0 +1,86 @@
+{
+  "id": "tianjin-ybj-2022-5",
+  "title": "市医保局关于印发《天津市基本医疗保险参保人员异地就医结算管理办法》的通知",
+  "document_number": "津医保规字〔2022〕5号",
+  "issuer": "天津市医疗保障局",
+  "published_at": "2023-01-16",
+  "effective_from": "2023-01-01",
+  "effective_to": null,
+  "effective_date_status": "verified",
+  "region_code": "120000",
+  "region_name": "天津市",
+  "region_role": "both",
+  "policy_type": "settlement",
+  "source_url": "https://ylbz.tj.gov.cn/xxgk/zcfg/ybjwj/202301/t20230119_6085348.html",
+  "source_domain": "ylbz.tj.gov.cn",
+  "source_checked_at": "2026-12-05",
+  "source_status": "official_gov",
+  "retrieved_at": "2026-12-05",
+  "version": "官方原文-2022.5",
+  "tags": [
+    "天津",
+    "天津市",
+    "跨省异地就医",
+    "异地备案",
+    "直接结算",
+    "双向待遇"
+  ],
+  "summary": "天津市参保人员异地就医备案、双向待遇、直接结算支付政策及未备案就医调整规则的官方政策摘录。",
+  "sections": [
+    {
+      "heading": "备案后双向享受待遇",
+      "text": "本市参保人员按规定办理跨省异地长期居住或跨省临时外出就医人员备案手续后，可以在备案地和参保地双向享受医保待遇。",
+      "anchor": "tianjin-dual-benefit"
+    },
+    {
+      "heading": "直接结算支付政策",
+      "text": "两类异地就医人员按规定办理异地就医备案手续后，在备案地异地就医直接结算发生的住院、普通门诊和门诊慢特病医疗费用，原则上执行就医地规定的支付范围及有关规定(基本医疗保险药品、医疗服务项目和医用耗材等支付范围)，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+      "anchor": "tianjin-payment-policy"
+    },
+    {
+      "heading": "长期居住与转诊待遇",
+      "text": "跨省异地长期居住人员发生的合规的门诊（含门诊特殊病）和住院医疗费用纳入医保报销，报销比例按本市有关规定执行。异地转诊就医人员在转入医疗机构就医发生的合规的普通门诊和住院医疗费用纳入医保报销，个人自负比例提高5个百分点；在与转入医疗机构开展医疗联合体或分级诊疗的定点医疗机构就医的，个人自负比例按照转入医疗机构执行；转往京津冀互认的定点医疗机构就医的，按照本市有关规定执行。",
+      "anchor": "tianjin-long-term-and-referral"
+    },
+    {
+      "heading": "未办理转外就医手续",
+      "text": "未办理转外就医手续，自行到异地二级或三级定点医疗机构就医发生的合规的普通门诊和住院医疗费用纳入医保报销，个人自负比例提高10个百分点；自行到其他医疗机构就医的，医保基金不予报销。",
+      "anchor": "tianjin-unfiled-adjustment"
+    },
+    {
+      "heading": "施行日期",
+      "text": "本办法自2023年1月1日起施行，有效期五年。",
+      "anchor": "tianjin-effective-date"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "本办法适用于按规定办理跨省异地长期居住或跨省临时外出就医备案的天津市参保人员。",
+        "anchor": "tianjin-dual-benefit"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "办理相应备案手续后，参保人员可以在备案地和参保地双向享受医保待遇。",
+        "anchor": "tianjin-dual-benefit"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "异地转诊人员个人自负比例提高5个百分点；未办理转外就医手续、自行到二级或三级定点医疗机构就医的，个人自负比例提高10个百分点。",
+        "anchor": "tianjin-unfiled-adjustment"
+      },
+      {
+        "text": "直接结算原则上执行就医地支付范围，以及参保地起付标准、支付比例和最高支付限额等待遇政策。",
+        "anchor": "tianjin-payment-policy"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "官方摘录未给出可直接组合计算的险种、人员类别、医院等级起付线、基础分段比例和年度限额，本系统不据此生成金额。",
+        "anchor": "tianjin-payment-policy"
+      }
+    ]
+  }
+}

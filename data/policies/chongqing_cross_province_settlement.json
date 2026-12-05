@@ -1,0 +1,76 @@
+{
+  "id": "chongqing-ybj-2022-26",
+  "title": "重庆市医疗保障局 重庆市财政局关于转发国家医保局 财政部关于进一步做好基本医疗保险跨省异地就医直接结算工作通知的通知",
+  "document_number": "渝医保发〔2022〕26号",
+  "issuer": "重庆市医疗保障局、重庆市财政局",
+  "published_at": "2022-12-19",
+  "effective_from": null,
+  "effective_to": null,
+  "effective_date_status": "pending_verification",
+  "region_code": "500000",
+  "region_name": "重庆市",
+  "region_role": "both",
+  "policy_type": "settlement",
+  "source_url": "https://ylbzj.cq.gov.cn/zwgk_535/zfxxgkml/zcwj_291934/qtwj222/202212/t20221219_11402023.html",
+  "source_domain": "ylbzj.cq.gov.cn",
+  "source_checked_at": "2026-12-05",
+  "source_status": "official_gov",
+  "retrieved_at": "2026-12-05",
+  "version": "官方原文-2022.26",
+  "tags": [
+    "重庆",
+    "重庆市",
+    "跨省异地就医",
+    "异地备案",
+    "直接结算",
+    "双向待遇"
+  ],
+  "summary": "重庆市跨省异地就医备案渠道、备案有效期、长期居住人员双向待遇及待遇标准的官方政策摘录。",
+  "sections": [
+    {
+      "heading": "备案办理渠道",
+      "text": "参保人员跨省异地就医前，可通过国家医保服务平台App、国家异地就医备案小程序、国务院客户端小程序、重庆医保App、重庆市医保局微信公众号、渝快办或参保地经办机构窗口等线上线下途径办理异地就医备案手续。",
+      "anchor": "chongqing-filing-channels"
+    },
+    {
+      "heading": "备案有效期限",
+      "text": "跨省异地长期居住人员办理登记备案后，备案长期有效。跨省临时外出就医人员备案有效期为1年，有效期内可在就医地多次就诊并享受跨省异地就医直接结算服务。",
+      "anchor": "chongqing-filing-validity"
+    },
+    {
+      "heading": "人员范围、双向待遇与支付标准",
+      "text": "支持跨省异地长期居住人员可以在备案地和参保地双向享受医保待遇。跨省异地长期居住人员在备案地就医结算时，基本医疗保险基金的起付标准、支付比例、最高支付限额原则上执行参保地规定的本地就医时的标准；备案有效期内确需回参保地就医的，可以在参保地享受医保结算服务，原则上不低于参保地跨省转诊转院待遇水平。",
+      "anchor": "chongqing-person-scope-and-dual-benefit"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "政策区分跨省异地长期居住人员和跨省临时外出就医人员进行备案管理。",
+        "anchor": "chongqing-filing-validity"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "可通过国家医保服务平台、重庆医保App、渝快办或参保地经办机构窗口等渠道办理备案。",
+        "anchor": "chongqing-filing-channels"
+      },
+      {
+        "text": "跨省异地长期居住备案长期有效；跨省临时外出就医备案有效期为1年，有效期内可在就医地多次就诊。",
+        "anchor": "chongqing-filing-validity"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "跨省异地长期居住人员在备案地就医时，起付标准、支付比例和最高支付限额原则上执行参保地规定的本地就医标准。",
+        "anchor": "chongqing-person-scope-and-dual-benefit"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "当前核对的官方正文未提供明确施行条款，生效日期待进一步核验；本级政策摘录也未给出可组合的金额规则，因此不生成测算金额。",
+        "anchor": "chongqing-person-scope-and-dual-benefit"
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from medical_insurance.models import CalculationInput, PolicyRule
+from medical_insurance.models import CalculationInput, PolicyDocument, PolicyRule
 
 
 def test_calculation_input_rejects_negative_and_inconsistent_amounts() -> None:
@@ -145,3 +145,49 @@ def test_rule_requires_evidence_for_each_unique_id() -> None:
     payload["evidence"] = []
     with pytest.raises(ValidationError, match="规则必须包含证据"):
         PolicyRule.model_validate(payload)
+
+
+def valid_policy_document() -> dict[str, object]:
+    return {
+        "id": "shanghai-pending-date",
+        "title": "上海市异地就医直接结算通知",
+        "issuer": "上海市医疗保障局",
+        "published_at": "2022-12-30",
+        "region_code": "310000",
+        "region_name": "上海市",
+        "region_role": "insured",
+        "policy_type": "settlement",
+        "source_url": "https://ybj.sh.gov.cn/example",
+        "retrieved_at": "2026-12-05",
+        "version": "官方原文",
+        "sections": [
+            {
+                "heading": "适用范围",
+                "text": "异地就医直接结算执行参保地待遇政策。",
+                "anchor": "scope",
+            }
+        ],
+    }
+
+
+def test_pending_policy_effective_date_is_explicit_and_not_invented() -> None:
+    document = PolicyDocument.model_validate(
+        {
+            **valid_policy_document(),
+            "effective_date_status": "pending_verification",
+        }
+    )
+
+    assert document.effective_from is None
+    assert document.effective_date_status == "pending_verification"
+
+
+def test_pending_policy_cannot_carry_a_placeholder_effective_date() -> None:
+    with pytest.raises(ValidationError, match="待核验.*不能填写生效日期"):
+        PolicyDocument.model_validate(
+            {
+                **valid_policy_document(),
+                "effective_from": "2022-12-30",
+                "effective_date_status": "pending_verification",
+            }
+        )

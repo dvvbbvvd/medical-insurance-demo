@@ -170,7 +170,13 @@ def _write_policy_sheet(
         ("规则 ID", rule.id, None),
         ("政策标题", document.title, None),
         ("政策文号", document.document_number or "未注明", None),
-        ("政策生效日期", document.effective_from.isoformat(), None),
+        (
+            "政策生效日期",
+            document.effective_from.isoformat()
+            if document.effective_from is not None
+            else "生效日期待核验",
+            None,
+        ),
         (
             "规则生效日期",
             rule.effective_from.isoformat(),

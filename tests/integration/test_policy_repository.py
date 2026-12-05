@@ -86,6 +86,37 @@ def test_repository_lists_imported_regions_and_rule_gaps(tmp_path: Path) -> None
     assert [gap.region_code for gap in repository.list_rule_gaps()] == ["440100"]
 
 
+def test_pending_effective_date_survives_repository_round_trip(
+    tmp_path: Path,
+    make_document,
+) -> None:
+    package = load_fixture_package()
+    document = make_document(
+        id="pending-date-document",
+        effective_date_status="pending_verification",
+        effective_from=None,
+        effective_to=None,
+    )
+    package = package.model_copy(
+        update={
+            "documents": [document],
+            "rules": [],
+            "rule_gaps": [],
+        }
+    )
+    repository = PolicyRepository(tmp_path / "pending-date.db")
+
+    repository.import_package(package)
+
+    saved_document = repository.get_document(document.id)
+    assert saved_document is not None
+    assert saved_document.effective_from is None
+    assert saved_document.effective_date_status == "pending_verification"
+    search_unit = repository.list_search_units()[0]
+    assert search_unit.effective_from is None
+    assert search_unit.effective_date_status == "pending_verification"
+
+
 def test_failed_import_rolls_back_new_policy_data(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

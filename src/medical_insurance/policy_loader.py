@@ -228,6 +228,10 @@ def _validate_policy_package(
                     "的 quoted_text 不是引用段落的子串"
                 )
 
+        if document.effective_from is None:
+            raise ValueError(
+                f"{context}规则 {rule.id} 不能以待核验生效日期的政策为依据"
+            )
         if rule.effective_from < document.effective_from:
             raise ValueError(f"{context}规则 {rule.id} 的生效日期早于来源政策")
         if (

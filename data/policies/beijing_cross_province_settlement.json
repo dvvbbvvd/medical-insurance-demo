@@ -11,6 +11,9 @@
   "region_role": "insured",
   "policy_type": "filing",
   "source_url": "https://ybj.beijing.gov.cn/zwgk/2024zcwj/202406/t20240619_3720622.html",
+  "source_domain": "ybj.beijing.gov.cn",
+  "source_checked_at": "2026-12-05",
+  "source_status": "official_gov",
   "retrieved_at": "2026-11-30",
   "version": "官方原文-2022.41",
   "tags": [

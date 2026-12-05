@@ -1,0 +1,72 @@
+{
+  "id": "shanghai-ybj-2022-cross-province",
+  "title": "关于贯彻落实《国家医保局 财政部关于进一步做好基本医疗保险跨省异地就医直接结算工作的通知》的通知",
+  "document_number": "",
+  "issuer": "上海市医疗保障局、上海市财政局",
+  "published_at": "2022-12-30",
+  "effective_from": null,
+  "effective_to": null,
+  "effective_date_status": "pending_verification",
+  "region_code": "310000",
+  "region_name": "上海市",
+  "region_role": "both",
+  "policy_type": "settlement",
+  "source_url": "https://ybj.sh.gov.cn/qtwj/20230117/8d897a7323044f85aaaffa16cbd08054.html",
+  "source_domain": "ybj.sh.gov.cn",
+  "source_checked_at": "2026-12-05",
+  "source_status": "official_gov",
+  "retrieved_at": "2026-12-05",
+  "version": "官方原文-2022跨省通知",
+  "tags": [
+    "上海",
+    "上海市",
+    "跨省异地就医",
+    "直接结算",
+    "双向待遇",
+    "补办备案"
+  ],
+  "summary": "上海市跨省异地就医直接结算待遇、备案后双向待遇及自费结算后补办备案的官方政策摘录。",
+  "sections": [
+    {
+      "heading": "直接结算支付政策",
+      "text": "异地就医直接结算的住院、门诊和门诊慢特病医疗费用，原则上执行就医地规定的支付范围及有关规定（基本医疗保险药品、医疗服务项目和医用耗材等支付范围），执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。本市参保人员在异地就医直接结算与在本地同级医疗机构报销水平一致。",
+      "anchor": "shanghai-payment-policy"
+    },
+    {
+      "heading": "备案后双向享受待遇",
+      "text": "本市参保人员按规定办理异地就医备案手续后，可以在备案地和本市双向享受医保待遇。在备案有效期内确需回本市就医的，可以在本市享受医保结算服务，待遇水平按本市相关规定执行。",
+      "anchor": "shanghai-dual-benefit"
+    },
+    {
+      "heading": "自费结算后补办备案",
+      "text": "本市参保人员异地就医自费结算后按规定补办备案手续的，可以按本市相关规定申请零星报销。",
+      "anchor": "shanghai-supplementary-filing"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "政策适用于上海市参保人员按规定办理异地就医备案后的直接结算和双向待遇。",
+        "anchor": "shanghai-dual-benefit"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "按规定办理备案后，可以在备案地和上海市双向享受医保待遇；自费结算后可以按规定补办备案并申请零星报销。",
+        "anchor": "shanghai-supplementary-filing"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "上海市参保人员在异地直接结算与在本地同级医疗机构报销水平一致，但仍须执行就医地支付范围和参保地待遇政策。",
+        "anchor": "shanghai-payment-policy"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "当前核对的官方正文未提供明确施行条款，生效日期待进一步核验；本级政策摘录也未给出可组合的金额规则，因此不生成测算金额。",
+        "anchor": "shanghai-payment-policy"
+      }
+    ]
+  }
+}

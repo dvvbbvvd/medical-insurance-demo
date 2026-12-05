@@ -1,0 +1,121 @@
+{
+  "data_checked_at": "2026-12-05",
+  "regions": [
+    {
+      "region_code": "110000",
+      "status": "gap",
+      "policy_searchable": true,
+      "rule_status": "gap",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "120000",
+      "status": "gap",
+      "policy_searchable": true,
+      "rule_status": "gap",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "310000",
+      "status": "gap",
+      "policy_searchable": true,
+      "rule_status": "gap",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "500000",
+      "status": "gap",
+      "policy_searchable": true,
+      "rule_status": "gap",
+      "hospital_status": "missing"
+    }
+  ],
+  "rule_gaps": [
+    {
+      "region_code": "110000",
+      "policy_document_ids": [
+        "beijing-ybj-2022-41"
+      ],
+      "missing_fields": [
+        "insurance_type",
+        "person_category",
+        "hospital_level",
+        "deductible_fen",
+        "payment_tiers",
+        "annual_limit_fen"
+      ],
+      "missing_conditions": [
+        "险种、人员类别、医院等级与待遇组合",
+        "起付标准",
+        "基础支付比例与分段比例",
+        "年度最高支付限额及其计算范围"
+      ],
+      "explanation": "北京官方文书已明确异地就医结算原则和备案规则，但尚未核验可形成完整金额计算的险种、人员、医院等级、起付线、基础分段比例及限额。"
+    },
+    {
+      "region_code": "120000",
+      "policy_document_ids": [
+        "tianjin-ybj-2022-5"
+      ],
+      "missing_fields": [
+        "insurance_type",
+        "person_category",
+        "hospital_level",
+        "deductible_fen",
+        "payment_tiers",
+        "annual_limit_fen"
+      ],
+      "missing_conditions": [
+        "险种、人员类别、医院等级与待遇组合",
+        "起付标准",
+        "基础支付比例与分段比例",
+        "年度最高支付限额及其计算范围"
+      ],
+      "explanation": "天津官方文书已明确结算原则和部分比例调整，但尚未核验可形成完整金额计算的险种、人员、医院等级、起付线、基础分段比例及限额。"
+    },
+    {
+      "region_code": "310000",
+      "policy_document_ids": [
+        "shanghai-ybj-2022-cross-province"
+      ],
+      "missing_fields": [
+        "insurance_type",
+        "person_category",
+        "hospital_level",
+        "deductible_fen",
+        "payment_tiers",
+        "annual_limit_fen"
+      ],
+      "missing_conditions": [
+        "正式施行的有效日期",
+        "险种、人员类别、医院等级与待遇组合",
+        "起付标准",
+        "基础支付比例与分段比例",
+        "年度最高支付限额及其计算范围"
+      ],
+      "explanation": "上海官方文书已明确结算原则和双向待遇，但当前摘录未提供明确施行日期，也未给出可形成完整金额计算的起付线、基础分段比例及限额。"
+    },
+    {
+      "region_code": "500000",
+      "policy_document_ids": [
+        "chongqing-ybj-2022-26"
+      ],
+      "missing_fields": [
+        "insurance_type",
+        "person_category",
+        "hospital_level",
+        "deductible_fen",
+        "payment_tiers",
+        "annual_limit_fen"
+      ],
+      "missing_conditions": [
+        "正式施行的有效日期",
+        "险种、人员类别、医院等级与待遇组合",
+        "起付标准",
+        "基础支付比例与分段比例",
+        "年度最高支付限额及其计算范围"
+      ],
+      "explanation": "重庆官方文书已明确备案管理和长期居住人员待遇原则，但当前摘录未提供明确施行日期，也未给出可形成完整金额计算的起付线、基础分段比例及限额。"
+    }
+  ]
+}

@@ -71,6 +71,38 @@ def _run_search_page_with_fixture_package(tmp_path: Path) -> AppTest:
     )
 
 
+def test_search_shows_pending_effective_date_without_crashing(
+    tmp_path: Path,
+) -> None:
+    db_path = tmp_path / "pending-date-search.db"
+    package = load_policy_package(
+        PROJECT_ROOT / "tests" / "fixtures" / "policy_package" / "policies",
+        PROJECT_ROOT / "tests" / "fixtures" / "policy_package" / "rules",
+    )
+    document = package.documents[0].model_copy(
+        update={
+            "effective_date_status": "pending_verification",
+            "effective_from": None,
+            "effective_to": None,
+        }
+    )
+    PolicyRepository(db_path).import_package(
+        package.model_copy(update={"documents": [document]})
+    )
+
+    app = _run_search_page_with_paths(
+        db_path=db_path,
+        model_path=tmp_path / "missing-model.joblib",
+    )
+
+    visible_text = "\n".join(
+        [item.value for item in app.markdown]
+        + [item.value for item in app.caption]
+    )
+    assert not app.exception
+    assert "生效日期待核验" in visible_text
+
+
 def test_guangdong_search_offers_guangzhou_and_policy_scope(
     tmp_path: Path,
 ) -> None:
