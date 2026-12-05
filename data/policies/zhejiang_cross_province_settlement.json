@@ -8,9 +8,16 @@
   "effective_to": null,
   "region_code": "330000",
   "region_name": "浙江省",
+  "region_codes": [
+    "330000",
+    "330100"
+  ],
   "region_role": "both",
   "policy_type": "settlement",
   "source_url": "https://ybj.zj.gov.cn/art/2022/11/30/art_1229225623_2449058.html",
+  "source_domain": "ybj.zj.gov.cn",
+  "source_checked_at": "2026-12-05",
+  "source_status": "official_gov",
   "retrieved_at": "2026-11-30",
   "version": "官方原文-2022.17",
   "tags": [

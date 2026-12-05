@@ -1,0 +1,78 @@
+{
+  "id": "jiangsu-ybj-2024-56",
+  "title": "江苏省医疗保障局 江苏省财政厅关于进一步做好异地就医直接结算管理服务的通知",
+  "document_number": "苏医保发〔2024〕56号",
+  "issuer": "江苏省医疗保障局、江苏省财政厅",
+  "published_at": "2024-12-02",
+  "effective_from": null,
+  "effective_to": null,
+  "effective_date_status": "pending_verification",
+  "region_code": "320000",
+  "region_name": "江苏省",
+  "region_codes": [
+    "320000",
+    "320100"
+  ],
+  "region_role": "both",
+  "policy_type": "settlement",
+  "source_url": "http://ybj.jiangsu.gov.cn/art/2024/12/2/art_76383_11448095.html",
+  "source_domain": "ybj.jiangsu.gov.cn",
+  "source_checked_at": "2026-12-05",
+  "source_status": "official_gov",
+  "retrieved_at": "2026-12-05",
+  "version": "官方原文-2024.56",
+  "tags": [
+    "江苏",
+    "江苏省",
+    "南京",
+    "南京市",
+    "异地就医",
+    "直接结算",
+    "双向待遇",
+    "临时外出就医"
+  ],
+  "summary": "江苏省长期异地居住人员双向待遇、临时外出就医比例调整原则及备案到期办理要求的官方政策摘录。",
+  "sections": [
+    {
+      "heading": "长期异地居住人员待遇",
+      "text": "长期异地居住人员在备案地直接结算时，门诊、住院的基金支付比例不降低，可以在备案地和参保地双向享受医保待遇。",
+      "anchor": "jiangsu-long-term-benefit"
+    },
+    {
+      "heading": "临时外出就医比例调整",
+      "text": "原则上，异地转诊人员和异地急诊抢救人员门诊、住院的基金支付比例降幅在10个百分点左右，非急诊且未转诊的其他临时外出就医人员门诊、住院的基金支付比例降幅在20个百分点左右。",
+      "anchor": "jiangsu-temporary-treatment"
+    },
+    {
+      "heading": "备案到期办理",
+      "text": "备案到期后，参保人须按照新政策重新办理备案。",
+      "anchor": "jiangsu-filing-expiry"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "长期异地居住人员在备案地直接结算时按参保地同级别医疗机构待遇执行，并可在备案地和参保地双向享受待遇。",
+        "anchor": "jiangsu-long-term-benefit"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "备案到期后，应按新政策重新办理备案。",
+        "anchor": "jiangsu-filing-expiry"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "异地转诊和异地急诊抢救人员的支付比例降幅原则上约10个百分点；未转诊的非急诊临时外出就医人员降幅原则上约20个百分点。",
+        "anchor": "jiangsu-temporary-treatment"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "页面只对备案管理章节中的部分政策标注了执行日期，不能据此认定整份文件已经生效；南京市完整金额规则仍待官方资料核验。",
+        "anchor": "jiangsu-temporary-treatment"
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "heilongjiang-ybj-2023-self-referral",
+  "title": "黑龙江省自行转诊异地就医直接结算政策解读",
+  "document_number": "",
+  "issuer": "黑龙江省医疗保障局",
+  "published_at": "2023-04-13",
+  "effective_from": null,
+  "effective_to": null,
+  "effective_date_status": "pending_verification",
+  "region_code": "230000",
+  "region_name": "黑龙江省",
+  "region_codes": [
+    "230000",
+    "230100"
+  ],
+  "region_role": "both",
+  "policy_type": "settlement",
+  "source_url": "https://ybj.hlj.gov.cn/ybj/c105387/202304/c00_31567116.shtml",
+  "source_domain": "ybj.hlj.gov.cn",
+  "source_checked_at": "2026-12-05",
+  "source_status": "official_gov",
+  "retrieved_at": "2026-12-05",
+  "version": "官方政策解读-2023自行转诊",
+  "tags": [
+    "黑龙江",
+    "黑龙江省",
+    "哈尔滨",
+    "哈尔滨市",
+    "自行转诊",
+    "异地就医",
+    "直接结算"
+  ],
+  "summary": "黑龙江省自行转诊备案、支付比例下调上限、就医目录和参保地待遇政策的官方解读摘录。",
+  "sections": [
+    {
+      "heading": "自行转诊住院支付比例",
+      "text": "住院费用按照在我省住院支付比例基础上下调不超过20个百分点（执行参保地规定）的规定进行异地直接结算。",
+      "anchor": "heilongjiang-self-referral-rate"
+    },
+    {
+      "heading": "目录与待遇归属",
+      "text": "参保人员异地就医时，执行就医地规定的医保目录范围及有关规定（包括药品目录、诊疗项目及耗材和医疗服务设施标准），基本医疗保险的起付线、报销比例和最高支付限额执行参保地政策。",
+      "anchor": "heilongjiang-payment-policy"
+    },
+    {
+      "heading": "手机办理自行转诊备案",
+      "text": "参保人员直接在手机端即可办理异地就医备案。关注“龙江医保”微信公众号，点击“服务大厅”-“异地备案”-“临时外出就医”进行备案提交即可完成。",
+      "anchor": "heilongjiang-filing-channel"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "符合自行转诊备案条件并完成备案的参保人员，可在备案地已开通联网结算的定点医疗机构直接结算住院费用。",
+        "anchor": "heilongjiang-self-referral-rate"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "可通过“龙江医保”微信公众号的“服务大厅”-“异地备案”-“临时外出就医”办理自行转诊备案。",
+        "anchor": "heilongjiang-filing-channel"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "住院支付比例在黑龙江省住院支付比例基础上下调不超过20个百分点，具体下调幅度仍执行参保地规定。",
+        "anchor": "heilongjiang-self-referral-rate"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "该页面是政策解读且未给出明确施行日期；哈尔滨的险种、人员类别、医院等级和完整金额规则仍需由官方资料确认。",
+        "anchor": "heilongjiang-payment-policy"
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "shaanxi-nhsa-2022-22",
+  "title": "国家医保局 财政部关于进一步做好基本医疗保险跨省异地就医直接结算工作的通知",
+  "document_number": "医保发〔2022〕22号",
+  "issuer": "国家医保局、财政部",
+  "published_at": "2022-07-26",
+  "effective_from": "2023-01-01",
+  "effective_to": null,
+  "effective_date_status": "verified",
+  "region_code": "610000",
+  "region_name": "陕西省",
+  "region_codes": [
+    "610000",
+    "610100"
+  ],
+  "region_role": "both",
+  "policy_type": "settlement",
+  "source_url": "https://ybj.shaanxi.gov.cn/zfxxgk/fdzdgknr/zcwj/202207/t20220726_2372907.html",
+  "source_domain": "ybj.shaanxi.gov.cn",
+  "source_checked_at": "2026-12-05",
+  "source_status": "official_gov",
+  "coverage_note": "陕西省医疗保障局官网政府信息公开栏目转载的国家医保局、财政部文件，用于陕西地区和西安地区的官方政策检索与溯源；本页不代表西安市已经公布可测算的城市待遇金额规则。",
+  "retrieved_at": "2026-12-05",
+  "version": "陕西省医保局官网转载-2022.22",
+  "tags": [
+    "陕西",
+    "陕西省",
+    "西安",
+    "西安市",
+    "跨省异地就医",
+    "直接结算",
+    "备案",
+    "双向待遇"
+  ],
+  "summary": "陕西省医保局官网转载的国家跨省异地就医直接结算支付政策、人员范围、备案有效期和双向待遇官方正文摘录。",
+  "sections": [
+    {
+      "heading": "跨省直接结算支付政策",
+      "text": "跨省异地就医直接结算的住院、普通门诊和门诊慢特病医疗费用，原则上执行就医地规定的支付范围及有关规定（基本医疗保险药品、医疗服务项目和医用耗材等支付范围），执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+      "anchor": "shaanxi-payment-policy"
+    },
+    {
+      "heading": "备案人员范围",
+      "text": "跨省异地长期居住或跨省临时外出就医的参保人员办理异地就医备案后可以享受跨省异地就医直接结算服务。其中跨省异地长期居住人员包括异地安置退休人员、异地长期居住人员、常驻异地工作人员等长期在参保省、自治区、直辖市（以下统称省）以外工作、居住、生活的人员；跨省临时外出就医人员包括异地转诊就医人员，因工作、旅游等原因异地急诊抢救人员以及其他跨省临时外出就医人员。",
+      "anchor": "shaanxi-person-categories"
+    },
+    {
+      "heading": "备案有效期限",
+      "text": "跨省异地长期居住人员办理登记备案后，备案长期有效；参保地可设置变更或取消备案的时限，原则上不超过6个月。跨省临时外出就医人员备案有效期原则上不少于6个月，有效期内可在就医地多次就诊并享受跨省异地就医直接结算服务。",
+      "anchor": "shaanxi-filing-validity"
+    },
+    {
+      "heading": "长期居住人员双向待遇",
+      "text": "跨省异地长期居住人员在备案地就医结算时，基本医疗保险基金的起付标准、支付比例、最高支付限额原则上执行参保地规定的本地就医时的标准；备案有效期内确需回参保地就医的，可以在参保地享受医保结算服务，原则上不低于参保地跨省转诊转院待遇水平。",
+      "anchor": "shaanxi-dual-benefit"
+    },
+    {
+      "heading": "施行日期",
+      "text": "本规程自2023年1月1日起实施。",
+      "anchor": "shaanxi-effective-date"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "跨省异地长期居住或临时外出就医的参保人员办理备案后，可以按规定享受跨省异地就医直接结算服务。",
+        "anchor": "shaanxi-person-categories"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "长期居住备案长期有效；临时外出就医备案有效期原则上不少于6个月，有效期内可多次就诊并直接结算。",
+        "anchor": "shaanxi-filing-validity"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "跨省直接结算执行就医地支付范围，并执行参保地规定的起付标准、支付比例和最高支付限额等待遇政策。",
+        "anchor": "shaanxi-payment-policy"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "当前使用的是陕西省医保局官网转载的国家文件，并非西安市本地金额规则；页面不据此生成西安真实报销金额。",
+        "anchor": "shaanxi-payment-policy"
+      }
+    ]
+  }
+}

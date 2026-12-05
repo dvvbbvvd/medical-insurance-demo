@@ -47,6 +47,10 @@ def test_demo_package_loads_official_and_fictional_sources() -> None:
     assert official_document_ids == {
         beijing.id,
         "chongqing-ybj-2022-26",
+        "guangdong-hsa-2024-10",
+        "heilongjiang-ybj-2023-self-referral",
+        "jiangsu-ybj-2024-56",
+        "shaanxi-nhsa-2022-22",
         "shanghai-ybj-2022-cross-province",
         "tianjin-ybj-2022-5",
         zhejiang.id,

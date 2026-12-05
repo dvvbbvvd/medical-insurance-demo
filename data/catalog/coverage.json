@@ -28,6 +28,76 @@
       "policy_searchable": true,
       "rule_status": "gap",
       "hospital_status": "missing"
+    },
+    {
+      "region_code": "440000",
+      "status": "policy_only",
+      "policy_searchable": true,
+      "rule_status": "policy_only",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "440100",
+      "status": "gap",
+      "policy_searchable": true,
+      "rule_status": "gap",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "320000",
+      "status": "policy_only",
+      "policy_searchable": true,
+      "rule_status": "policy_only",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "320100",
+      "status": "gap",
+      "policy_searchable": true,
+      "rule_status": "gap",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "230000",
+      "status": "policy_only",
+      "policy_searchable": true,
+      "rule_status": "policy_only",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "230100",
+      "status": "gap",
+      "policy_searchable": true,
+      "rule_status": "gap",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "610000",
+      "status": "policy_only",
+      "policy_searchable": true,
+      "rule_status": "policy_only",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "610100",
+      "status": "gap",
+      "policy_searchable": true,
+      "rule_status": "gap",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "330000",
+      "status": "policy_only",
+      "policy_searchable": true,
+      "rule_status": "policy_only",
+      "hospital_status": "missing"
+    },
+    {
+      "region_code": "330100",
+      "status": "gap",
+      "policy_searchable": true,
+      "rule_status": "gap",
+      "hospital_status": "missing"
     }
   ],
   "rule_gaps": [
@@ -116,6 +186,114 @@
         "年度最高支付限额及其计算范围"
       ],
       "explanation": "重庆官方文书已明确备案管理和长期居住人员待遇原则，但当前摘录未提供明确施行日期，也未给出可形成完整金额计算的起付线、基础分段比例及限额。"
+    },
+    {
+      "region_code": "440100",
+      "policy_document_ids": [
+        "guangdong-hsa-2024-10"
+      ],
+      "missing_fields": [
+        "insurance_type",
+        "person_category",
+        "hospital_level",
+        "deductible_fen",
+        "payment_tiers",
+        "annual_limit_fen"
+      ],
+      "missing_conditions": [
+        "险种、人员类别、医院等级与待遇组合",
+        "广州市起付标准",
+        "广州市基础支付比例与分段比例",
+        "广州市年度最高支付限额及其计算范围"
+      ],
+      "explanation": "广东省级规程明确目录由全省统一、待遇执行参保市政策，但未提供广州市按险种、人员类别和医院等级组合的完整金额规则。"
+    },
+    {
+      "region_code": "320100",
+      "policy_document_ids": [
+        "jiangsu-ybj-2024-56"
+      ],
+      "missing_fields": [
+        "insurance_type",
+        "person_category",
+        "hospital_level",
+        "deductible_fen",
+        "payment_tiers",
+        "annual_limit_fen"
+      ],
+      "missing_conditions": [
+        "正式施行的有效日期",
+        "险种、人员类别、医院等级与待遇组合",
+        "南京市起付标准",
+        "南京市基础支付比例与分段比例",
+        "南京市年度最高支付限额及其计算范围"
+      ],
+      "explanation": "江苏省级通知给出了长期居住和临时外出就医的比例调整原则，但当前官方摘录不足以形成南京市完整金额规则。"
+    },
+    {
+      "region_code": "230100",
+      "policy_document_ids": [
+        "heilongjiang-ybj-2023-self-referral"
+      ],
+      "missing_fields": [
+        "insurance_type",
+        "person_category",
+        "hospital_level",
+        "deductible_fen",
+        "payment_tiers",
+        "annual_limit_fen"
+      ],
+      "missing_conditions": [
+        "正式施行的有效日期",
+        "险种、人员类别、医院等级与待遇组合",
+        "哈尔滨市起付标准",
+        "哈尔滨市住院基础支付比例与分段比例",
+        "哈尔滨市年度最高支付限额及其计算范围"
+      ],
+      "explanation": "黑龙江官方政策解读只给出住院支付比例下调不超过20个百分点的上限，并要求执行参保地规定，尚未提供哈尔滨完整金额证据。"
+    },
+    {
+      "region_code": "610100",
+      "policy_document_ids": [
+        "shaanxi-nhsa-2022-22"
+      ],
+      "missing_fields": [
+        "insurance_type",
+        "person_category",
+        "hospital_level",
+        "deductible_fen",
+        "payment_tiers",
+        "annual_limit_fen"
+      ],
+      "missing_conditions": [
+        "陕西省本地实施方案公开正文",
+        "险种、人员类别、医院等级与待遇组合",
+        "西安市起付标准",
+        "西安市基础支付比例与分段比例",
+        "西安市年度最高支付限额及其计算范围"
+      ],
+      "explanation": "当前可追溯正文是陕西省医保局官网转载的国家文件；国家文件明确结算原则，但不能替代西安市具体待遇金额规则。"
+    },
+    {
+      "region_code": "330100",
+      "policy_document_ids": [
+        "zhejiang-ybj-2022-17"
+      ],
+      "missing_fields": [
+        "insurance_type",
+        "person_category",
+        "hospital_level",
+        "deductible_fen",
+        "payment_tiers",
+        "annual_limit_fen"
+      ],
+      "missing_conditions": [
+        "险种、人员类别、医院等级与待遇组合",
+        "杭州市起付标准",
+        "杭州市基础支付比例与分段比例",
+        "杭州市年度最高支付限额及其计算范围"
+      ],
+      "explanation": "浙江省级通知明确结算原则和临时外出就医比例降幅上限，但具体起付线、基础支付段和限额仍按参保地规定执行，尚未提供杭州完整金额规则。"
     }
   ]
 }

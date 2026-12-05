@@ -6,6 +6,13 @@ import pytest
 from medical_insurance.policy_loader import load_policy_package
 
 MUNICIPALITY_CODES = ("110000", "120000", "310000", "500000")
+PROVINCE_CITY_CODES = (
+    ("440000", "440100"),
+    ("320000", "320100"),
+    ("230000", "230100"),
+    ("610000", "610100"),
+    ("330000", "330100"),
+)
 
 
 @pytest.mark.parametrize("region_code", MUNICIPALITY_CODES)
@@ -94,3 +101,21 @@ def test_municipality_effective_dates_only_use_explicit_official_dates() -> None
         )
         assert documents[region_code].effective_from is None
         assert documents[region_code].effective_to is None
+
+
+@pytest.mark.parametrize(
+    ("province_code", "city_code"),
+    PROVINCE_CITY_CODES,
+)
+def test_city_inherits_searchable_province_policy(
+    province_code: str, city_code: str
+) -> None:
+    package = load_policy_package("data/policies", "data/rules")
+
+    assert any(
+        province_code in document.region_codes
+        for document in package.documents
+    )
+    assert any(
+        rule.region_code == city_code for rule in package.rules
+    ) or any(gap.region_code == city_code for gap in package.rule_gaps)

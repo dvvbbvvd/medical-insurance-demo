@@ -1,0 +1,82 @@
+{
+  "id": "guangdong-hsa-2024-10",
+  "title": "广东省医疗保障局关于印发《广东省基本医疗保障省内跨市就医医疗费用直接结算经办规程》的通知",
+  "document_number": "粤医保规〔2024〕10号",
+  "issuer": "广东省医疗保障局",
+  "published_at": "2024-12-30",
+  "effective_from": "2025-01-01",
+  "effective_to": null,
+  "effective_date_status": "verified",
+  "region_code": "440000",
+  "region_name": "广东省",
+  "region_codes": [
+    "440000",
+    "440100"
+  ],
+  "region_role": "both",
+  "policy_type": "settlement",
+  "source_url": "https://hsa.gd.gov.cn/zwgk/content/post_4642148.html",
+  "source_domain": "hsa.gd.gov.cn",
+  "source_checked_at": "2026-12-05",
+  "source_status": "official_gov",
+  "retrieved_at": "2026-12-05",
+  "version": "官方原文-2024.10",
+  "tags": [
+    "广东",
+    "广东省",
+    "广州",
+    "广州市",
+    "省内跨市就医",
+    "直接结算",
+    "双向待遇"
+  ],
+  "summary": "广东省省内跨市就医直接结算支付范围、待遇归属、长期居住人员双向待遇和施行日期的官方政策摘录。",
+  "sections": [
+    {
+      "heading": "省内跨市结算支付政策",
+      "text": "参保人员省内跨市就医直接结算执行全省统一的基本医疗保险药品目录、诊疗项目目录、医用耗材目录及支付标准等有关规定；医疗保险的起付标准、支付比例和最高支付限额以及生育保险待遇等执行参保市政策。",
+      "anchor": "guangdong-payment-policy"
+    },
+    {
+      "heading": "长期居住人员双向待遇",
+      "text": "异地长期居住人员可以在备案市和参保市双向享受医保待遇。异地长期居住人员在备案市就医结算时，基本医疗保险基金的起付标准、支付比例、最高支付限额原则上执行参保市规定的本地就医时的标准。",
+      "anchor": "guangdong-dual-benefit"
+    },
+    {
+      "heading": "结算金额计算",
+      "text": "参保人员省内跨市就医医疗费用直接结算时，国家医疗保障信息平台按照参保市政策规定计算出参保人员个人负担以及各项医保基金支付的金额，并将结果回传至就医市定点医药机构。参保人员个人负担的医疗费用可使用个人账户支付。",
+      "anchor": "guangdong-calculation"
+    },
+    {
+      "heading": "施行日期",
+      "text": "本规程自2025年1月1日起实施，有效期5年。",
+      "anchor": "guangdong-effective-date"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "本规程适用于广东省参保人员按规定在省内跨市定点医药机构就医并直接结算医疗费用。",
+        "anchor": "guangdong-payment-policy"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "异地长期居住人员在备案市和参保市双向享受待遇，具体备案仍需按参保市经办要求办理。",
+        "anchor": "guangdong-dual-benefit"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "广东实行全省统一的目录和支付标准，但起付标准、支付比例和最高支付限额执行参保市政策。",
+        "anchor": "guangdong-payment-policy"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "本页摘录的是省级经办规程，未提供广州市具体险种、人员类别和医院等级对应的完整金额规则，因此广州当前只登记规则缺口。",
+        "anchor": "guangdong-calculation"
+      }
+    ]
+  }
+}

@@ -64,10 +64,21 @@ def calculation_db(tmp_path: Path) -> Path:
     )
     package = package.model_copy(
         update={
-            "documents": [*package.documents, fixture_document],
+            "documents": [
+                *[
+                    document
+                    for document in package.documents
+                    if document.region_code != "120000"
+                ],
+                fixture_document,
+            ],
             "rules": [*package.rules, *fixture_rules],
             "rule_gaps": [
-                *package.rule_gaps,
+                *[
+                    gap
+                    for gap in package.rule_gaps
+                    if gap.region_code not in {"120000", "320100"}
+                ],
                 RuleGap(
                     region_code="320100",
                     policy_document_ids=[],
@@ -376,7 +387,7 @@ def test_policy_gap_region_is_labeled_and_hides_result(app: AppTest) -> None:
 def test_region_without_policy_or_rule_is_labeled_unavailable(
     app: AppTest,
 ) -> None:
-    app.selectbox(key="insured_region_code").select("230100（哈尔滨市）")
+    app.selectbox(key="insured_region_code").select("120000（天津市）")
     app.selectbox(key="treatment_region_code").select("110000（北京市）")
     app.button(key="calculate").click().run(timeout=10)
 
