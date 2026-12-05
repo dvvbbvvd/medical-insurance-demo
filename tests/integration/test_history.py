@@ -1,7 +1,12 @@
 from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
-from medical_insurance.history import HistoryRepository
+from medical_insurance.history import (
+    HistoryRepository,
+    SessionHistoryRepository,
+    SQLiteHistoryRepository,
+    create_history_repository,
+)
 from medical_insurance.policy_loader import load_policy_package
 from medical_insurance.policy_repository import PolicyRepository
 
@@ -96,3 +101,116 @@ def test_saved_snapshots_keep_inputs_and_trace_metadata(
     assert record.result == result
     assert record.rule_id == rule.id
     assert record.policy_version == "policy-version-7"
+
+
+def test_session_history_is_isolated_between_namespaces(
+    make_input,
+    make_result,
+    make_rule,
+    make_document,
+) -> None:
+    alice = {}
+    bob = {}
+
+    SessionHistoryRepository(alice).save(
+        make_input(),
+        make_result(),
+        make_rule(),
+        make_document(),
+    )
+
+    assert len(SessionHistoryRepository(alice).list_records()) == 1
+    assert SessionHistoryRepository(bob).list_records() == []
+
+
+def test_history_keeps_rule_and_document_snapshot(
+    tmp_path,
+    make_input,
+    make_result,
+    make_rule,
+    make_document,
+) -> None:
+    from medical_insurance.history import SQLiteHistoryRepository
+
+    repository = SQLiteHistoryRepository(tmp_path / "history.db")
+    repository.save(
+        make_input(),
+        make_result(),
+        make_rule(),
+        make_document(),
+    )
+
+    record = repository.list_records()[0]
+    assert record.rule_snapshot is not None
+    assert record.rule_snapshot.id == make_rule().id
+    assert record.document_snapshot is not None
+    assert record.document_snapshot.id == make_document().id
+
+
+def test_history_repository_defaults_to_isolated_session(tmp_path: Path) -> None:
+    repository = create_history_repository(
+        "default",
+        db_path=tmp_path / "history.db",
+        session_namespace={},
+    )
+
+    assert isinstance(repository, SessionHistoryRepository)
+
+
+def test_history_repository_can_explicitly_use_local_sqlite(tmp_path: Path) -> None:
+    repository = create_history_repository(
+        "local",
+        tmp_path / "history.db",
+        {},
+    )
+
+    assert isinstance(repository, SQLiteHistoryRepository)
+
+
+def test_legacy_history_migration_keeps_records_and_marks_demo(
+    tmp_path: Path,
+    make_input,
+    make_result,
+) -> None:
+    import sqlite3
+
+    db_path = tmp_path / "legacy.db"
+    data = make_input()
+    result = make_result()
+    with sqlite3.connect(db_path) as connection:
+        connection.execute(
+            """
+            CREATE TABLE calculation_history (
+                record_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                input_json TEXT NOT NULL,
+                result_json TEXT NOT NULL,
+                rule_id TEXT NOT NULL,
+                policy_version TEXT NOT NULL
+            )
+            """
+        )
+        connection.execute(
+            """
+            INSERT INTO calculation_history (
+                created_at, input_json, result_json, rule_id, policy_version
+            )
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                "2026-11-30T10:00:00",
+                data.model_dump_json(),
+                result.model_dump_json(),
+                "demo-long-term",
+                "1.0.0",
+            ),
+        )
+
+    records = SQLiteHistoryRepository(db_path).list_records()
+
+    assert len(records) == 1
+    assert records[0].data == data
+    assert records[0].result == result
+    assert records[0].legacy_demo is True
+    assert records[0].rule_snapshot is None
+    assert records[0].document_snapshot is None

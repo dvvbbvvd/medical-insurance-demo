@@ -109,7 +109,11 @@ CREATE TABLE IF NOT EXISTS calculation_history (
     input_json TEXT NOT NULL,
     result_json TEXT NOT NULL,
     rule_id TEXT NOT NULL,
-    policy_version TEXT NOT NULL
+    policy_version TEXT NOT NULL,
+    rule_snapshot_json TEXT NOT NULL DEFAULT '',
+    document_snapshot_json TEXT NOT NULL DEFAULT '',
+    evidence_summary_json TEXT NOT NULL DEFAULT '',
+    legacy_demo INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE INDEX IF NOT EXISTS idx_history_created_at
@@ -135,6 +139,23 @@ def initialize_database(db_path: Path = DEFAULT_DB_PATH) -> None:
     connection = connect(db_path)
     try:
         connection.executescript(SCHEMA_SQL)
+        columns = {
+            row["name"]
+            for row in connection.execute(
+                "PRAGMA table_info(calculation_history)"
+            ).fetchall()
+        }
+        additions = {
+            "rule_snapshot_json": "TEXT NOT NULL DEFAULT ''",
+            "document_snapshot_json": "TEXT NOT NULL DEFAULT ''",
+            "evidence_summary_json": "TEXT NOT NULL DEFAULT ''",
+            "legacy_demo": "INTEGER NOT NULL DEFAULT 0",
+        }
+        for name, declaration in additions.items():
+            if name not in columns:
+                connection.execute(
+                    f"ALTER TABLE calculation_history ADD COLUMN {name} {declaration}"
+                )
         connection.commit()
     finally:
         connection.close()

@@ -325,6 +325,17 @@ def make_result_bundle(
 
 
 @pytest.fixture
+def make_result(
+    make_input: Callable[..., CalculationInput],
+    make_rule: Callable[..., PolicyRule],
+):
+    def factory(**overrides: object):
+        return calculate_reimbursement(make_input(), make_rule(**overrides))
+
+    return factory
+
+
+@pytest.fixture
 def make_search_units() -> Callable[[], list[SearchUnit]]:
     def factory() -> list[SearchUnit]:
         common = {
