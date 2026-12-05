@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS policy_package (
     name TEXT NOT NULL,
     version TEXT NOT NULL,
     data_updated_at TEXT NOT NULL,
+    data_checked_at TEXT,
     source_kind TEXT NOT NULL,
     regions_json TEXT NOT NULL,
     description TEXT NOT NULL,
@@ -156,6 +157,16 @@ def initialize_database(db_path: Path = DEFAULT_DB_PATH) -> None:
                 connection.execute(
                     f"ALTER TABLE calculation_history ADD COLUMN {name} {declaration}"
                 )
+        package_columns = {
+            row["name"]
+            for row in connection.execute(
+                "PRAGMA table_info(policy_package)"
+            ).fetchall()
+        }
+        if "data_checked_at" not in package_columns:
+            connection.execute(
+                "ALTER TABLE policy_package ADD COLUMN data_checked_at TEXT"
+            )
         connection.commit()
     finally:
         connection.close()

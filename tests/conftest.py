@@ -451,6 +451,7 @@ class RuntimeServices:
     search: PolicySearchService
     classifier: IntentClassifierService
     calculation_input: CalculationInput
+    regions: RegionCatalog
 
 
 @pytest.fixture
@@ -458,21 +459,31 @@ def runtime_services(
     tmp_path: Path,
     make_input: Callable[..., CalculationInput],
 ) -> RuntimeServices:
-    """装配临时政策库、关键词回退分类器和默认测算输入。"""
+    """装配测试夹具政策库、关键词回退分类器和默认测算输入。"""
 
     db_path = tmp_path / "runtime-services.db"
+    package_root = Path("tests/fixtures/policy_package")
     package = load_policy_package(
-        Path("data/policies"),
-        Path("data/rules"),
+        package_root / "policies",
+        package_root / "rules",
     )
     repository = PolicyRepository(db_path)
     repository.import_package(package)
+    regions = RegionCatalog.from_file(Path("data/catalog/regions.json"))
     return RuntimeServices(
         repository=repository,
         search=PolicySearchService(
             repository.list_search_units(),
-            RegionCatalog.from_file(Path("data/catalog/regions.json")),
+            regions,
         ),
         classifier=IntentClassifierService(tmp_path / "missing-model.joblib"),
-        calculation_input=make_input(total_cost_fen=1_000_000),
+        calculation_input=make_input(
+            insured_region_code="440100",
+            treatment_region_code="320100",
+            filing_type="referral",
+            hospital_level="tertiary",
+            settlement_date="2026-12-05",
+            total_cost_fen=1_000_000,
+        ),
+        regions=regions,
     )

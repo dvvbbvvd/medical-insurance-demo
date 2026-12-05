@@ -23,6 +23,7 @@ def test_imported_package_can_be_read_back(tmp_path: Path) -> None:
     assert summary.rule_count == len(package.rules)
     assert len(repo.list_search_units()) >= len(package.documents)
     assert repo.get_package_info().version == package.manifest.version
+    assert repo.get_package_info().data_checked_at == package.data_checked_at
 
 
 def test_second_import_replaces_package_without_losing_sections(tmp_path: Path) -> None:

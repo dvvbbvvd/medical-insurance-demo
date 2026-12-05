@@ -9,6 +9,7 @@ from medical_insurance.calculator import calculate_reimbursement
 from medical_insurance.history import HistoryRepository
 from medical_insurance.policy_loader import load_policy_package
 from medical_insurance.policy_repository import PolicyRepository
+from medical_insurance.regions import RegionCatalog
 from medical_insurance.rules import match_policy_rule
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -26,14 +27,24 @@ def _restore_runtime_database_path() -> None:
 @pytest.fixture
 def history_db(tmp_path: Path, make_input) -> Path:
     db_path = tmp_path / "history-page.db"
-    package = load_policy_package(
-        PROJECT_ROOT / "data" / "policies",
-        PROJECT_ROOT / "data" / "rules",
-    )
+    package_root = PROJECT_ROOT / "tests" / "fixtures" / "policy_package"
+    package = load_policy_package(package_root / "policies", package_root / "rules")
     policy_repository = PolicyRepository(db_path)
     policy_repository.import_package(package)
-    data = make_input(total_cost_fen=1_000_000)
-    match = match_policy_rule(data, policy_repository.list_rules())
+    data = make_input(
+        insured_region_code="440100",
+        treatment_region_code="320100",
+        filing_type="referral",
+        hospital_level="tertiary",
+        settlement_date="2026-12-05",
+        total_cost_fen=1_000_000,
+    )
+    match = match_policy_rule(
+        data,
+        policy_repository.list_rules(),
+        policy_repository.list_rule_gaps(),
+        RegionCatalog.from_file(PROJECT_ROOT / "data" / "catalog" / "regions.json"),
+    )
     assert match.rule is not None
     result = calculate_reimbursement(data, match.rule)
     history_repository = HistoryRepository(db_path)
@@ -107,5 +118,5 @@ def test_page_lists_anonymous_history_and_explains_storage(
 
     assert "测算历史与政策库分开" in markdown_text
     assert "匿名" in markdown_text
-    assert "demo-long-term-employee-secondary" in dataframe_text
+    assert "guangzhou-referral-tertiary-fixture" in dataframe_text
     assert "个人负担合计" in dataframe_text

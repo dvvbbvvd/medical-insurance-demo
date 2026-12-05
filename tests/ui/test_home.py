@@ -14,14 +14,17 @@ def test_home_shows_package_and_disclaimer() -> None:
 
     assert not app.exception
     assert "课程演示" in visible_markdown
-    assert "异地就医政策检索与演示测算包" in visible_markdown
-    assert "1.1.0" in visible_markdown
-    assert "2026-11-30" in visible_markdown
-    assert "DEMO-A" in visible_markdown
-    assert "110000" in visible_markdown
-    assert "330000" in visible_markdown
-    assert "官方政策正文 + 虚构演示测算规则" in visible_markdown
-    assert "北京、浙江" in visible_markdown
+    assert "异地就医医保政策检索与报销测算包" in visible_markdown
+    assert "1.2.0" in visible_markdown
+    assert "2026-12-05" in visible_markdown
+    assert "14 个地区" in visible_markdown
+    assert "数据核验日期" in visible_markdown
+    assert "北京市" in visible_markdown
+    assert "广东省" in visible_markdown
+    assert "浙江省" in visible_markdown
+    assert "已登记来源的官方政策正文" in visible_markdown
+    assert "政策可检索但完整金额规则存在缺口" in visible_markdown
+    assert "DEMO-A" not in visible_markdown
 
 
 def test_money_is_formatted_without_floating_point_conversion() -> None:

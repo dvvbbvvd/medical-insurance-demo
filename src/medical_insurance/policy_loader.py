@@ -287,8 +287,6 @@ def load_policy_package(policy_dir: Path, rules_dir: Path) -> PolicyPackage:
     rule_paths = sorted(rules_dir.glob("*.json"))
     if not policy_paths:
         raise ValueError(f"政策目录中没有政策 JSON：{policy_dir}")
-    if not rule_paths:
-        raise ValueError(f"规则目录中没有规则 JSON：{rules_dir}")
 
     documents = [_load_model(path, PolicyDocument) for path in policy_paths]
     rules: list[PolicyRule] = []
@@ -316,9 +314,11 @@ def load_policy_package(policy_dir: Path, rules_dir: Path) -> PolicyPackage:
     if not coverage_path.is_file():
         coverage_path = package_root / "catalog" / "coverage.json"
     rule_gaps = []
+    data_checked_at = None
     if coverage_path.is_file():
         coverage = _load_model(coverage_path, PolicyCoverage)
         rule_gaps = coverage.rule_gaps
+        data_checked_at = coverage.data_checked_at
 
     package = PolicyPackage(
         manifest=manifest,
@@ -326,6 +326,7 @@ def load_policy_package(policy_dir: Path, rules_dir: Path) -> PolicyPackage:
         rules=rules,
         regions=regions,
         rule_gaps=rule_gaps,
+        data_checked_at=data_checked_at,
     )
     _validate_policy_package(package, rule_files)
     return package

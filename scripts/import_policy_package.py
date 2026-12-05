@@ -41,12 +41,16 @@ def main() -> int:
 
     print(f"政策包：{package_info.name}")
     print(f"版本：{package_info.version}")
-    print(
-        "导入数量："
-        f"{summary.document_count} 份文档，"
-        f"{summary.section_count} 个段落，"
-        f"{summary.rule_count} 条规则"
+    print(f"官方文档：{summary.document_count} 份")
+    print(f"地区：{summary.region_count} 个")
+    print(f"完整规则：{summary.rule_count} 条")
+    print(f"规则缺口：{summary.rule_gap_count} 个")
+    checked_at = (
+        package.data_checked_at.isoformat()
+        if package.data_checked_at is not None
+        else "未提供"
     )
+    print(f"数据核验日期：{checked_at}")
     print(f"数据库：{args.db.resolve()}")
     return 0
 

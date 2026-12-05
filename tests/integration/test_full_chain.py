@@ -9,11 +9,22 @@ from medical_insurance.report_excel import build_calculation_workbook
 from medical_insurance.rules import match_policy_rule
 
 
+def test_product_data_contains_no_fictional_regions_or_issuers() -> None:
+    contents = "\n".join(
+        path.read_text(encoding="utf-8")
+        for path in Path("data").rglob("*.json")
+        if "tests" not in path.parts
+    )
+    assert "DEMO-A" not in contents
+    assert "DEMO-B" not in contents
+    assert "虚构演示" not in contents
+
+
 def test_full_chain_search_calculate_export_and_history(
     tmp_path: Path,
     runtime_services,
 ) -> None:
-    question = "异地就医备案要准备什么"
+    question = "异地转诊直接结算怎么办理"
     prediction = runtime_services.classifier.classify(question)
     results = runtime_services.search.search(
         question,
@@ -21,10 +32,15 @@ def test_full_chain_search_calculate_export_and_history(
     )
 
     assert prediction.method == "keyword"
-    assert any(result.policy_type.value == "filing" for result in results)
+    assert any(result.policy_type.value == "settlement" for result in results)
 
     data = runtime_services.calculation_input
-    matched = match_policy_rule(data, runtime_services.repository.list_rules())
+    matched = match_policy_rule(
+        data,
+        runtime_services.repository.list_rules(),
+        runtime_services.repository.list_rule_gaps(),
+        runtime_services.regions,
+    )
     assert matched.rule is not None
     result = calculate_reimbursement(data, matched.rule)
     document = runtime_services.repository.get_document(

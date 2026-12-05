@@ -31,11 +31,12 @@ st.markdown(
 ### 系统能做什么
 
 - **政策检索：** 用自然语言查找备案、待遇、结算、目录和急诊政策。
-- **报销测算：** 按参保地、就医地、备案类型和医院等级匹配演示规则。
-- **测算记录：** 在本机保存匿名结果，便于复盘，不收集姓名或身份证号。
+- **报销测算：** 按参保城市、就医范围、备案类型和医院等级匹配已核验规则。
+- **测算记录：** 按部署模式保存匿名结果，便于复盘，不收集姓名或身份证号。
 
 系统展示中文分词、BM25 检索、TF-IDF 与逻辑回归分类、Pydantic 数据校验、
 SQLite 数据管理和整数分值测算。模型只帮助识别问题类型，不参与报销金额计算。
+政策可检索但完整金额规则存在缺口的地区会明确说明原因，不借用其他城市参数。
 """
 )
 
@@ -53,10 +54,15 @@ else:
         )
     else:
         nature = {
-            "fictional_demo": "虚构演示（非真实政策）",
             "official": "已登记来源的官方政策正文",
-            "mixed": "官方政策正文 + 虚构演示测算规则",
         }[package.source_kind]
+        regions = runtime.repository.list_regions()
+        region_names = "、".join(region.name for region in regions)
+        data_checked_at = (
+            package.data_checked_at.isoformat()
+            if package.data_checked_at is not None
+            else "尚未记录"
+        )
         st.markdown(
             f"""
 ### 内置政策包
@@ -65,7 +71,8 @@ else:
 |---|---|
 | 政策包名称 | {package.name} |
 | 数据更新时间 | {package.data_updated_at.isoformat()} |
-| 覆盖地区 | {", ".join(package.regions)} |
+| 数据核验日期 | {data_checked_at} |
+| 覆盖地区 | {len(regions)} 个地区：{region_names} |
 | 数据版本 | {package.version} |
 | 数据性质 | {nature} |
 
@@ -79,8 +86,8 @@ st.markdown(
 
 本项目按用途分层展示数据：
 
-- 北京、浙江条目摘录医保部门公开政策正文，保留发布日期、文号和官方原文链接，供课程检索与溯源。
-- `DEMO-A`、`DEMO-B` 以及报销测算中的全部金额、比例和规则均为虚构演示数据。
-- 页面中的金额是“按虚构规则估算”，不是北京、浙江的真实待遇，也不是医保部门的正式核定结论。
+- 四个直辖市，以及广东、江苏、黑龙江、陕西、浙江的条目均保留官方来源、文号和原文链接。
+- 金额测算只在参保城市存在可逐项追溯的完整规则时开放；规则条件不足时展示具体缺口。
+- 测算结果仅为课程演示下的估算，不代表最终结算结果或医保部门正式核定结论。
 """
 )

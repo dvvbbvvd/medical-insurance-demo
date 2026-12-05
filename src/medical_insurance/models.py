@@ -380,12 +380,14 @@ class PolicyPackage(DomainModel):
     rules: list[PolicyRule]
     regions: list[Region] = Field(default_factory=list)
     rule_gaps: list[RuleGap] = Field(default_factory=list)
+    data_checked_at: date | None = None
 
 
 class PolicyPackageInfo(DomainModel):
     name: str
     version: str
     data_updated_at: date
+    data_checked_at: date | None = None
     source_kind: SourceKind
     regions: list[str]
     description: str = ""

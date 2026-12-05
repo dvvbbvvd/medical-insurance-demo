@@ -56,15 +56,20 @@ class PolicyRepository:
             connection.execute(
                 """
                 INSERT INTO policy_package (
-                    id, name, version, data_updated_at, source_kind,
+                    id, name, version, data_updated_at, data_checked_at, source_kind,
                     regions_json, description, manifest_json
                 )
-                VALUES (1, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     manifest.name,
                     manifest.version,
                     manifest.data_updated_at.isoformat(),
+                    (
+                        package.data_checked_at.isoformat()
+                        if package.data_checked_at is not None
+                        else None
+                    ),
                     manifest.source_kind,
                     json.dumps(manifest.regions, ensure_ascii=False),
                     manifest.description,
@@ -348,7 +353,7 @@ class PolicyRepository:
         try:
             row = connection.execute(
                 """
-                SELECT name, version, data_updated_at, source_kind,
+                SELECT name, version, data_updated_at, data_checked_at, source_kind,
                        regions_json, description
                 FROM policy_package
                 WHERE id = 1
@@ -364,6 +369,7 @@ class PolicyRepository:
                 "name": row["name"],
                 "version": row["version"],
                 "data_updated_at": row["data_updated_at"],
+                "data_checked_at": row["data_checked_at"],
                 "source_kind": row["source_kind"],
                 "regions": json.loads(row["regions_json"]),
                 "description": row["description"],
