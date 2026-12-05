@@ -27,6 +27,14 @@ def test_home_shows_package_and_disclaimer() -> None:
     assert "DEMO-A" not in visible_markdown
 
 
+def test_home_has_four_function_entries() -> None:
+    app = AppTest.from_file(PROJECT_ROOT / "app.py").run(timeout=10)
+    visible = "\n".join(item.value for item in app.markdown)
+
+    for label in ("政策检索", "报销测算", "医院推荐", "测算记录"):
+        assert label in visible
+
+
 def test_money_is_formatted_without_floating_point_conversion() -> None:
     assert format_fen(0) == "¥0.00"
     assert format_fen(123_456) == "¥1,234.56"
