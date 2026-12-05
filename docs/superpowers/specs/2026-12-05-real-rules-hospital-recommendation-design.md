@@ -1,6 +1,6 @@
 # 真实医保规则与医院推荐改造设计
 
-> 状态：待用户批准  
+> 状态：已批准
 > 日期：2026-12-05  
 > 取代：`docs/superpowers/specs/2026-11-29-medical-insurance-demo-design.md`  
 > 项目规模：完整课程项目改造，不是小修补  
