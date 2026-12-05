@@ -10,6 +10,24 @@ from scripts.package_submission import SubmissionPackageError, package_submissio
 TITLE = "异地就医医保政策解读、检索与报销测算系统"
 
 
+def test_readme_explains_history_and_rule_gap_boundaries() -> None:
+    text = Path("README.md").read_text(encoding="utf-8")
+
+    assert "MEDICAL_INSURANCE_HISTORY_MODE=session" in text
+    assert "条件不足" in text
+    assert "不代表最终结算结果" in text
+    assert "当前没有完整可计算规则" in text
+    assert "DEMO-A" not in text
+    assert "DEMO-B" not in text
+
+
+def test_streamlit_config_is_ready_for_public_deployment() -> None:
+    config = Path(".streamlit/config.toml").read_text(encoding="utf-8")
+
+    assert "headless = true" in config
+    assert "gatherUsageStats = false" in config
+
+
 def make_submission_source(root: Path) -> Path:
     (root / "deliverables" / "research-report").mkdir(parents=True)
     (root / "deliverables" / "presentation").mkdir(parents=True)
