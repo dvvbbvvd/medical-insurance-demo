@@ -1,0 +1,18 @@
+{
+  "regions": [
+    {
+      "code": "440000",
+      "name": "广东省",
+      "level": "province",
+      "parent_code": null,
+      "aliases": ["广东"]
+    },
+    {
+      "code": "440100",
+      "name": "广州市",
+      "level": "city",
+      "parent_code": "440000",
+      "aliases": ["广州"]
+    }
+  ]
+}

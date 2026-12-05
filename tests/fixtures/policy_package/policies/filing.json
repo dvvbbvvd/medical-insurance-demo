@@ -1,34 +1,48 @@
 {
-  "id": "demo-filing",
-  "title": "虚构演示：备案测试文档",
-  "document_number": "DEMO-FIXTURE-001",
-  "issuer": "虚构演示测试组",
+  "id": "guangdong-cross-province-fixture",
+  "title": "广东省跨省异地就医直接结算测试政策",
+  "document_number": "测试夹具〔2026〕1号",
+  "issuer": "广东省医疗保障局（测试夹具）",
   "published_at": "2026-01-10",
   "effective_from": "2026-01-01",
   "effective_to": "2026-12-31",
-  "region_code": "DEMO-A",
-  "region_name": "演示参保地 A",
+  "region_code": "440000",
+  "region_name": "广东省",
+  "region_codes": ["440000", "440100"],
   "region_role": "insured",
-  "policy_type": "filing",
-  "source_url": "",
-  "retrieved_at": "2026-11-29",
+  "policy_type": "settlement",
+  "source_url": "https://example.gov.cn/guangdong-cross-province-fixture",
+  "source_domain": "example.gov.cn",
+  "source_checked_at": "2026-12-05",
+  "source_status": "official_gov",
+  "evidence_checksum": "285c1e061aa95cb5fb72b61765552e168ec150136ea49bc9570d1c97a001d159",
+  "coverage_note": "测试夹具，不用于产品数据。",
+  "retrieved_at": "2026-12-05",
   "version": "1.0.0",
-  "tags": [
-    "虚构演示"
-  ],
-  "summary": "用于验证引用完整性。",
+  "tags": ["异地就医", "住院", "测试夹具"],
+  "summary": "用于验证政策正文、字段证据和规则缺口之间的引用完整性。",
   "sections": [
     {
-      "heading": "备案待遇",
-      "text": "这条虚构测试段落仅用于验证规则 anchor 引用。",
-      "anchor": "demo-filing-anchor"
+      "heading": "起付标准",
+      "text": "跨省异地转诊住院起付标准为1000元。",
+      "anchor": "deductible"
+    },
+    {
+      "heading": "支付比例",
+      "text": "起付标准以上至30万元的政策范围内费用，统筹基金支付比例为80%；30万元以上部分支付比例为85%。",
+      "anchor": "payment-rates"
+    },
+    {
+      "heading": "备案调整",
+      "text": "办理转诊备案后，支付比例降低10个百分点。",
+      "anchor": "rate-adjustment"
     }
   ],
   "interpretation": {
     "applicable_conditions": [
       {
-        "text": "示例适用条件。",
-        "anchor": "demo-filing-anchor"
+        "text": "测试夹具仅用于自动化测试。",
+        "anchor": "deductible"
       }
     ],
     "filing_tips": [],

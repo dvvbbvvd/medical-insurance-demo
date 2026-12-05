@@ -1,0 +1,28 @@
+{
+  "data_checked_at": "2026-12-05",
+  "regions": [
+    {
+      "region_code": "440000",
+      "status": "policy_only",
+      "policy_searchable": true,
+      "rule_status": "policy_only",
+      "hospital_status": "gap"
+    },
+    {
+      "region_code": "440100",
+      "status": "computable",
+      "policy_searchable": true,
+      "rule_status": "computable",
+      "hospital_status": "gap"
+    }
+  ],
+  "rule_gaps": [
+    {
+      "region_code": "440100",
+      "policy_document_ids": ["guangdong-cross-province-fixture"],
+      "missing_fields": ["outpatient_payment_tiers[0].rate"],
+      "missing_conditions": ["门诊异地就医待遇"],
+      "explanation": "测试夹具只核验了住院规则，门诊比例尚未核验。"
+    }
+  ]
+}

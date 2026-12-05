@@ -1,20 +1,90 @@
 [
   {
-    "id": "fixture-valid-rule",
-    "source_document_id": "demo-filing",
-    "source_anchor": "demo-filing-anchor",
-    "insured_region_code": "DEMO-A",
-    "treatment_region_code": "DEMO-B",
+    "id": "guangzhou-referral-tertiary-fixture",
+    "source_document_id": "guangdong-cross-province-fixture",
+    "source_anchor": "payment-rates",
+    "insured_region_code": "440100",
+    "treatment_region_code": "440100",
+    "region_code": "440100",
     "insurance_type": "employee",
     "person_category": "active_employee",
-    "filing_type": "long_term",
-    "hospital_level": "secondary",
-    "deductible_fen": 50000,
-    "reimbursement_rate": "0.7",
+    "filing_type": "referral",
+    "filing_scenario": "referral",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 300000,
+        "rate": "0.80",
+        "label": "起付标准以上至30万元",
+        "evidence_ids": ["rate-tier-1"]
+      },
+      {
+        "lower_fen": 300000,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "30万元以上",
+        "evidence_ids": ["rate-tier-2"]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangdong-cross-province-fixture",
+        "anchor": "deductible",
+        "supports": ["deductible_fen"],
+        "quoted_text": "跨省异地转诊住院起付标准为1000元。",
+        "derivation": "原文1000元直接映射为100000分。",
+        "checked_by": "A",
+        "checked_at": "2026-12-05"
+      },
+      {
+        "evidence_id": "rate-tier-1",
+        "document_id": "guangdong-cross-province-fixture",
+        "anchor": "payment-rates",
+        "supports": ["payment_tiers[0].rate"],
+        "quoted_text": "起付标准以上至30万元的政策范围内费用，统筹基金支付比例为80%",
+        "derivation": "原文80%直接映射为0.80。",
+        "checked_by": "A",
+        "checked_at": "2026-12-05"
+      },
+      {
+        "evidence_id": "rate-tier-2",
+        "document_id": "guangdong-cross-province-fixture",
+        "anchor": "payment-rates",
+        "supports": ["payment_tiers[1].rate"],
+        "quoted_text": "30万元以上部分支付比例为85%",
+        "derivation": "原文85%直接映射为0.85。",
+        "checked_by": "A",
+        "checked_at": "2026-12-05"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangdong-cross-province-fixture",
+        "anchor": "rate-adjustment",
+        "supports": ["rate_adjustment_points"],
+        "quoted_text": "支付比例降低10个百分点",
+        "derivation": "原文降低10个百分点映射为-10。",
+        "checked_by": "A",
+        "checked_at": "2026-12-05"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
     "annual_cap_fen": null,
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
     "version": "1.0.0",
-    "notes": "测试有效规则"
+    "notes": "测试夹具中的完整城市规则。"
   }
 ]

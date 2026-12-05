@@ -132,9 +132,15 @@ class PolicyDocument(DomainModel):
     effective_to: date | None = None
     region_code: str = Field(min_length=1)
     region_name: str = Field(min_length=1)
+    region_codes: list[str] = Field(default_factory=list)
     region_role: RegionRole
     policy_type: PolicyType
     source_url: str = ""
+    source_domain: str = ""
+    source_checked_at: date | None = None
+    source_status: Literal["official_gov", "official_public_institution"] | None = None
+    evidence_checksum: str = ""
+    coverage_note: str = ""
     retrieved_at: date
     version: str = Field(min_length=1)
     tags: list[str] = Field(default_factory=list)
@@ -146,6 +152,15 @@ class PolicyDocument(DomainModel):
     def validate_document_dates_and_anchors(self) -> PolicyDocument:
         if self.effective_to is not None and self.effective_to < self.effective_from:
             raise ValueError("失效日期不能早于生效日期")
+        if self.evidence_checksum and (
+            len(self.evidence_checksum) != 64
+            or any(character not in "0123456789abcdef" for character in self.evidence_checksum)
+        ):
+            raise ValueError("evidence_checksum 必须是 64 位小写十六进制 SHA-256")
+        if not self.region_codes:
+            self.region_codes = [self.region_code]
+        elif self.region_code not in self.region_codes:
+            self.region_codes.insert(0, self.region_code)
         anchors = [section.anchor for section in self.sections]
         if len(anchors) != len(set(anchors)):
             raise ValueError("同一政策中的段落 anchor 必须唯一")
@@ -201,6 +216,20 @@ class RuleGap(DomainModel):
     missing_fields: list[str] = Field(default_factory=list)
     missing_conditions: list[str] = Field(default_factory=list)
     explanation: str = Field(min_length=1)
+
+
+class CoverageRegion(DomainModel):
+    region_code: str = Field(pattern=r"^\d{6}$")
+    status: Literal["computable", "gap", "policy_only"]
+    policy_searchable: bool
+    rule_status: Literal["computable", "gap", "policy_only"]
+    hospital_status: Literal["recommendable", "gap", "missing"]
+
+
+class PolicyCoverage(DomainModel):
+    data_checked_at: date
+    regions: list[CoverageRegion]
+    rule_gaps: list[RuleGap] = Field(default_factory=list)
 
 
 class PolicyRule(DomainModel):
@@ -340,6 +369,8 @@ class PolicyPackage(DomainModel):
     manifest: PolicyPackageManifest
     documents: list[PolicyDocument]
     rules: list[PolicyRule]
+    regions: list[Region] = Field(default_factory=list)
+    rule_gaps: list[RuleGap] = Field(default_factory=list)
 
 
 class PolicyPackageInfo(DomainModel):

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from collections import Counter
 from pathlib import Path
 from typing import TypeVar
@@ -9,11 +10,13 @@ from typing import TypeVar
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
 from medical_insurance.models import (
+    PolicyCoverage,
     PolicyDocument,
     PolicyPackage,
     PolicyPackageManifest,
     PolicyRule,
 )
+from medical_insurance.regions import RegionCatalog
 
 ModelT = TypeVar("ModelT", bound=BaseModel)
 
@@ -48,6 +51,17 @@ def _validate_unique(
         raise ValueError(f"{label}必须唯一，发现重复值：{', '.join(duplicates)}")
 
 
+def _evidence_checksum(document: PolicyDocument, cited_anchors: set[str]) -> str:
+    """按文档顺序拼接被引用段落，再计算稳定的 UTF-8 SHA-256。"""
+
+    text = "\n".join(
+        section.text
+        for section in document.sections
+        if section.anchor in cited_anchors
+    )
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def _validate_policy_package(
     package: PolicyPackage,
     rule_files: dict[str, str] | None = None,
@@ -60,6 +74,29 @@ def _validate_policy_package(
 
     _validate_unique([document.id for document in package.documents], label="政策文档 ID")
     _validate_unique([rule.id for rule in package.rules], label="规则 ID")
+    _validate_unique([region.code for region in package.regions], label="地区代码")
+
+    region_catalog: RegionCatalog | None = None
+    if package.regions:
+        region_catalog = RegionCatalog(package.regions)
+        missing_manifest_regions = {
+            code
+            for code in manifest_regions - set(region.code for region in package.regions)
+            if code.isdigit()
+        }
+        if missing_manifest_regions:
+            raise ValueError(
+                "manifest.regions 引用了地区目录中不存在的代码："
+                + "、".join(sorted(missing_manifest_regions))
+            )
+
+    cited_anchors_by_document: dict[str, set[str]] = {}
+    for rule in package.rules:
+        for evidence in rule.evidence:
+            cited_anchors_by_document.setdefault(
+                evidence.document_id,
+                set(),
+            ).add(evidence.anchor)
 
     documents_by_id: dict[str, PolicyDocument] = {}
     for document in package.documents:
@@ -68,6 +105,18 @@ def _validate_policy_package(
             raise ValueError(
                 f"政策文档 {document.id} 的地域 {document.region_code} 未列在 manifest.regions"
             )
+        if region_catalog is not None:
+            unknown_document_regions = {
+                code
+                for code in set(document.region_codes)
+                - set(region.code for region in package.regions)
+                if code.isdigit()
+            }
+            if unknown_document_regions:
+                raise ValueError(
+                    f"政策文档 {document.id} 引用了地区目录中不存在的代码："
+                    + "、".join(sorted(unknown_document_regions))
+                )
 
         section_anchors = {section.anchor for section in document.sections}
         _validate_unique([section.anchor for section in document.sections], label="段落 anchor")
@@ -107,7 +156,8 @@ def _validate_policy_package(
             and not document.source_url.startswith(("https://", "http://"))
         ):
             raise ValueError(
-                f"政策文档 {document.id} 属于官方政策，必须提供 http(s) 官方来源链接"
+                f"政策文档 {document.id} 属于官方政策，source_url 必须提供 "
+                "http(s) 官方来源链接"
             )
 
     for rule in package.rules:
@@ -124,6 +174,23 @@ def _validate_policy_package(
                 f"{context}规则 {rule.id} 的就医地 {rule.treatment_region_code} "
                 "未列在 manifest.regions"
             )
+        if rule.payment_tiers and not rule.region_code:
+            raise ValueError(
+                f"{context}规则 {rule.id} 使用分层证据规则时必须填写 region_code"
+            )
+        if region_catalog is not None and rule.payment_tiers:
+            if rule.region_code not in manifest_regions:
+                raise ValueError(
+                    f"{context}规则 {rule.id} 的参保城市 {rule.region_code} "
+                    "未列在 manifest.regions"
+                )
+            region = region_catalog.get(rule.region_code)
+            child_codes = region_catalog.search_codes(region.code) - {region.code}
+            if region.level.value == "province" and child_codes:
+                raise ValueError(
+                    f"{context}规则 {rule.id} 的金额规则必须归属具体城市，"
+                    f"不能使用省级代码 {region.code} 代替城市"
+                )
 
         document = documents_by_id.get(rule.source_document_id)
         if document is None:
@@ -139,6 +206,28 @@ def _validate_policy_package(
                 f"{rule.source_anchor}"
             )
 
+        for evidence in rule.evidence:
+            evidence_document = documents_by_id.get(evidence.document_id)
+            if evidence_document is None:
+                raise ValueError(
+                    f"{context}规则 {rule.id} 的证据 {evidence.evidence_id} "
+                    f"引用了不存在的政策文档 {evidence.document_id}"
+                )
+            sections_by_anchor = {
+                section.anchor: section for section in evidence_document.sections
+            }
+            cited_section = sections_by_anchor.get(evidence.anchor)
+            if cited_section is None:
+                raise ValueError(
+                    f"{context}规则 {rule.id} 的证据 {evidence.evidence_id} "
+                    f"引用了不存在的 anchor {evidence.anchor}"
+                )
+            if evidence.quoted_text not in cited_section.text:
+                raise ValueError(
+                    f"{context}规则 {rule.id} 的证据 {evidence.evidence_id} "
+                    "的 quoted_text 不是引用段落的子串"
+                )
+
         if rule.effective_from < document.effective_from:
             raise ValueError(f"{context}规则 {rule.id} 的生效日期早于来源政策")
         if (
@@ -149,6 +238,25 @@ def _validate_policy_package(
             )
         ):
             raise ValueError(f"{context}规则 {rule.id} 的失效日期晚于来源政策")
+
+    for document in package.documents:
+        cited_anchors = cited_anchors_by_document.get(document.id, set())
+        if document.evidence_checksum and cited_anchors:
+            actual_checksum = _evidence_checksum(document, cited_anchors)
+            if actual_checksum != document.evidence_checksum:
+                raise ValueError(
+                    f"政策文档 {document.id} 的 evidence_checksum 与引用正文不一致"
+                )
+
+    for gap in package.rule_gaps:
+        if region_catalog is not None:
+            region_catalog.get(gap.region_code)
+        missing_documents = set(gap.policy_document_ids) - set(documents_by_id)
+        if missing_documents:
+            raise ValueError(
+                f"规则缺口 {gap.region_code} 引用了不存在的政策文档："
+                + "、".join(sorted(missing_documents))
+            )
 
 
 def validate_policy_package(package: PolicyPackage) -> None:
@@ -190,6 +298,30 @@ def load_policy_package(policy_dir: Path, rules_dir: Path) -> PolicyPackage:
             rules.append(rule)
             rule_files[rule.id] = path.name
 
-    package = PolicyPackage(manifest=manifest, documents=documents, rules=rules)
+    package_root = policy_dir.parent
+    region_path = package_root / "regions.json"
+    if not region_path.is_file():
+        region_path = package_root / "catalog" / "regions.json"
+    regions = (
+        RegionCatalog.from_file(region_path).all()
+        if region_path.is_file()
+        else []
+    )
+
+    coverage_path = package_root / "coverage.json"
+    if not coverage_path.is_file():
+        coverage_path = package_root / "catalog" / "coverage.json"
+    rule_gaps = []
+    if coverage_path.is_file():
+        coverage = _load_model(coverage_path, PolicyCoverage)
+        rule_gaps = coverage.rule_gaps
+
+    package = PolicyPackage(
+        manifest=manifest,
+        documents=documents,
+        rules=rules,
+        regions=regions,
+        rule_gaps=rule_gaps,
+    )
     _validate_policy_package(package, rule_files)
     return package
