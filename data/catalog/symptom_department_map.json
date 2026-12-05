@@ -1,0 +1,64 @@
+{
+  "departments": [
+    {
+      "code": "cardiology",
+      "label": "心血管内科",
+      "terms": ["胸闷", "心慌", "心悸", "胸痛", "高血压", "冠心病"]
+    },
+    {
+      "code": "respiratory",
+      "label": "呼吸内科",
+      "terms": ["咳嗽", "咳痰", "气喘", "呼吸困难", "肺炎", "哮喘"]
+    },
+    {
+      "code": "neurology",
+      "label": "神经内科",
+      "terms": ["头晕", "头痛", "眩晕", "麻木", "抽搐", "口角歪斜", "意识不清"]
+    },
+    {
+      "code": "gastroenterology",
+      "label": "消化内科",
+      "terms": ["腹痛", "胃痛", "恶心", "呕吐", "腹泻", "反酸"]
+    },
+    {
+      "code": "pediatrics",
+      "label": "儿科",
+      "terms": ["儿童发热", "孩子发热", "婴儿", "幼儿", "小儿"]
+    },
+    {
+      "code": "obstetrics_gynecology",
+      "label": "妇产科",
+      "terms": ["怀孕", "孕产", "产检", "月经", "阴道出血"]
+    },
+    {
+      "code": "orthopedics",
+      "label": "骨科",
+      "terms": ["关节痛", "腰痛", "颈椎", "骨折", "扭伤", "腿痛"]
+    },
+    {
+      "code": "dermatology",
+      "label": "皮肤科",
+      "terms": ["皮疹", "瘙痒", "湿疹", "痤疮", "荨麻疹"]
+    },
+    {
+      "code": "ophthalmology",
+      "label": "眼科",
+      "terms": ["视力下降", "眼痛", "眼红", "眼睛干涩", "白内障"]
+    },
+    {
+      "code": "otolaryngology",
+      "label": "耳鼻咽喉科",
+      "terms": ["头晕", "耳鸣", "鼻塞", "咽喉痛", "流鼻血", "听力下降"]
+    },
+    {
+      "code": "psychiatry",
+      "label": "精神心理科",
+      "terms": ["焦虑", "抑郁", "失眠", "情绪低落", "恐慌"]
+    },
+    {
+      "code": "general_internal_medicine",
+      "label": "普通内科",
+      "terms": ["发热", "乏力", "体检咨询"]
+    }
+  ]
+}
