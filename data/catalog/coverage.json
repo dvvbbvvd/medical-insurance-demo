@@ -6,28 +6,28 @@
       "status": "gap",
       "policy_searchable": true,
       "rule_status": "gap",
-      "hospital_status": "missing"
+      "hospital_status": "recommendable"
     },
     {
       "region_code": "120000",
       "status": "gap",
       "policy_searchable": true,
       "rule_status": "gap",
-      "hospital_status": "missing"
+      "hospital_status": "recommendable"
     },
     {
       "region_code": "310000",
       "status": "gap",
       "policy_searchable": true,
       "rule_status": "gap",
-      "hospital_status": "missing"
+      "hospital_status": "recommendable"
     },
     {
       "region_code": "500000",
       "status": "gap",
       "policy_searchable": true,
       "rule_status": "gap",
-      "hospital_status": "missing"
+      "hospital_status": "recommendable"
     },
     {
       "region_code": "440000",
@@ -41,7 +41,7 @@
       "status": "gap",
       "policy_searchable": true,
       "rule_status": "gap",
-      "hospital_status": "missing"
+      "hospital_status": "recommendable"
     },
     {
       "region_code": "320000",
@@ -55,7 +55,7 @@
       "status": "gap",
       "policy_searchable": true,
       "rule_status": "gap",
-      "hospital_status": "missing"
+      "hospital_status": "recommendable"
     },
     {
       "region_code": "230000",
@@ -69,7 +69,7 @@
       "status": "gap",
       "policy_searchable": true,
       "rule_status": "gap",
-      "hospital_status": "missing"
+      "hospital_status": "recommendable"
     },
     {
       "region_code": "610000",
@@ -83,7 +83,7 @@
       "status": "gap",
       "policy_searchable": true,
       "rule_status": "gap",
-      "hospital_status": "missing"
+      "hospital_status": "recommendable"
     },
     {
       "region_code": "330000",
@@ -97,7 +97,7 @@
       "status": "gap",
       "policy_searchable": true,
       "rule_status": "gap",
-      "hospital_status": "missing"
+      "hospital_status": "recommendable"
     }
   ],
   "rule_gaps": [

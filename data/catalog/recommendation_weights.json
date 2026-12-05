@@ -24,6 +24,7 @@
   "review_max_age_days": 365,
   "doctor_evidence_max_age_days": 365,
   "allowed_platforms": [
-    "dianping"
+    "dianping",
+    "haodf"
   ]
 }

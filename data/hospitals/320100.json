@@ -1,0 +1,100 @@
+{
+  "hospitals": [
+    {
+      "hospital_id": "nj-gulou",
+      "name": "南京鼓楼医院",
+      "city_code": "320100",
+      "address": "南京市中山路321号",
+      "hospital_level": "tertiary",
+      "emergency_department": true,
+      "official_site_url": "https://www.njglyy.com/",
+      "grade_sources": [
+        {
+          "source_id": "nj-gulou-grade",
+          "institution": "南京鼓楼医院",
+          "url": "https://www.njglyy.com/yygk/yygk.aspx",
+          "title": "南京鼓楼医院医院概况",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "national_key_specialty",
+          "source": {
+            "source_id": "nj-gulou-cardiology",
+            "institution": "南京鼓楼医院",
+            "url": "https://www.njglyy.com/ksdh/ksdh.aspx?id=26",
+            "title": "心血管内科科室介绍",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "nj-gulou-doctor-xu-biao",
+          "name": "徐标",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科与冠心病介入诊疗",
+          "official_profile_url": "https://www.njglyy.com/ksdh/zj_detail.aspx?id=261&mtt=26",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    },
+    {
+      "hospital_id": "nj-first",
+      "name": "南京市第一医院",
+      "city_code": "320100",
+      "address": "南京市秦淮区长乐路68号",
+      "hospital_level": "tertiary",
+      "emergency_department": true,
+      "official_site_url": "https://www.njsdyyy.com.cn/",
+      "grade_sources": [
+        {
+          "source_id": "nj-first-grade",
+          "institution": "南京市第一医院",
+          "url": "https://www.njsdyyy.com.cn/yiyuangaikuang/yiyuanjianjie/2018-07-22/14.html",
+          "title": "南京市第一医院医院简介",
+          "published_at": "2018-07-22",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "government_recognized",
+          "source": {
+            "source_id": "nj-first-cardiology",
+            "institution": "南京市第一医院",
+            "url": "https://www.njsdyyy.com.cn/linchuangkeshi/neike/xinneike",
+            "title": "心血管内科科室介绍",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "nj-first-doctor-chen-shaoliang",
+          "name": "陈绍良",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科与冠心病介入诊疗",
+          "official_profile_url": "https://www.njsdyyy.com.cn/linchuangkeshi/neike/xinneike/zhuanjiajieshao/2018-07-25/447.html",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    }
+  ]
+}

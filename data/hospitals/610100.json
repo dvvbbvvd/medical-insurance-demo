@@ -1,0 +1,100 @@
+{
+  "hospitals": [
+    {
+      "hospital_id": "xa-spph",
+      "name": "陕西省人民医院",
+      "city_code": "610100",
+      "address": "西安市友谊西路256号",
+      "hospital_level": "tertiary",
+      "emergency_department": true,
+      "official_site_url": "https://www.spph-sx.com/",
+      "grade_sources": [
+        {
+          "source_id": "xa-spph-grade",
+          "institution": "陕西省人民医院",
+          "url": "https://www.spph-sx.com/",
+          "title": "陕西省人民医院官方网站医院信息",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "national_key_specialty",
+          "source": {
+            "source_id": "xa-spph-cardiology",
+            "institution": "陕西省人民医院",
+            "url": "https://www.spph-sx.com/ksdh1/zyq/nk/xxgnyk.htm",
+            "title": "心血管内科科室介绍",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "xa-spph-doctor-wang-junkui",
+          "name": "王军奎",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科与冠心病诊疗",
+          "official_profile_url": "https://www.spph-sx.com/info/3042/52978.htm",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    },
+    {
+      "hospital_id": "xa-xjtu1",
+      "name": "西安交通大学第一附属医院",
+      "city_code": "610100",
+      "address": "西安市雁塔西路277号",
+      "hospital_level": "tertiary",
+      "emergency_department": true,
+      "official_site_url": "https://www.dyyy.xjtu.edu.cn/",
+      "grade_sources": [
+        {
+          "source_id": "xa-xjtu1-grade",
+          "institution": "西安交通大学第一附属医院",
+          "url": "https://www.dyyy.xjtu.edu.cn/gzbsy/yygk/yyjj.htm?column=1031",
+          "title": "西安交通大学第一附属医院医院简介",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "government_recognized",
+          "source": {
+            "source_id": "xa-xjtu1-cardiology",
+            "institution": "西安交通大学第一附属医院",
+            "url": "https://www.dyyy.xjtu.edu.cn/gzbsy/ksdh/nkxt/xxgnk.htm",
+            "title": "心血管内科科室介绍",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "xa-xjtu1-doctor-yuan-zuyi",
+          "name": "袁祖贻",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科与冠心病诊疗",
+          "official_profile_url": "https://www.dyyy.xjtu.edu.cn/zjjs/nkxt/xxgnk/yzy.htm",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    }
+  ]
+}

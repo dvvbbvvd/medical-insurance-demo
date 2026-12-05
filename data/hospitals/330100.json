@@ -1,0 +1,111 @@
+{
+  "hospitals": [
+    {
+      "hospital_id": "hz-srrsh",
+      "name": "浙江大学医学院附属邵逸夫医院",
+      "city_code": "330100",
+      "address": "杭州市上城区庆春东路3号",
+      "hospital_level": "tertiary",
+      "emergency_department": false,
+      "official_site_url": "https://www.srrsh.com/",
+      "grade_sources": [
+        {
+          "source_id": "hz-srrsh-grade",
+          "institution": "浙江大学医学院附属邵逸夫医院",
+          "url": "https://www.srrsh.com/abouts",
+          "title": "浙江大学医学院附属邵逸夫医院医院介绍",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "provincial_key_specialty",
+          "source": {
+            "source_id": "hz-srrsh-cardiology",
+            "institution": "浙江大学医学院附属邵逸夫医院",
+            "url": "https://www.srrsh.com/departmentInfo/16",
+            "title": "心血管内科科室介绍",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "hz-srrsh-doctor-fu-guosheng",
+          "name": "傅国胜",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科与冠心病介入诊疗",
+          "official_profile_url": "https://www.srrsh.com/expertInfo/281",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    },
+    {
+      "hospital_id": "hz-z2hospital",
+      "name": "浙江大学医学院附属第二医院",
+      "city_code": "330100",
+      "address": "杭州市上城区解放路88号",
+      "hospital_level": "tertiary",
+      "emergency_department": false,
+      "official_site_url": "https://www.z2hospital.com/",
+      "grade_sources": [
+        {
+          "source_id": "hz-z2-grade",
+          "institution": "浙江大学医学院附属第二医院",
+          "url": "https://www.z2hospital.com/channels/7.html",
+          "title": "浙江大学医学院附属第二医院医院介绍",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "national_key_specialty",
+          "source": {
+            "source_id": "hz-z2-cardiology",
+            "institution": "浙江大学医学院附属第二医院",
+            "url": "https://www.z2hospital.com/channels/295.html",
+            "title": "心血管内科科室介绍",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "hz-z2-doctor-wang-jianan",
+          "name": "王建安",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科与冠心病介入诊疗",
+          "official_profile_url": "https://www.z2hospital.com/contents/302/19068.html",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [
+        {
+          "platform": "haodf",
+          "source_url": "https://www.haodf.com/hospital/500/pingjia.html",
+          "rating": "3740",
+          "rating_scale": "3789",
+          "review_count": 3789,
+          "collected_at": "2026-12-05",
+          "scope": "hospital",
+          "department_code": null
+        }
+      ],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    }
+  ]
+}

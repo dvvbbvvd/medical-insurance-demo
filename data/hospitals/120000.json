@@ -1,0 +1,100 @@
+{
+  "hospitals": [
+    {
+      "hospital_id": "tj-tjmugh",
+      "name": "天津医科大学总医院",
+      "city_code": "120000",
+      "address": "天津市和平区鞍山道154号",
+      "hospital_level": "tertiary",
+      "emergency_department": false,
+      "official_site_url": "https://www.tjmugh.com.cn/",
+      "grade_sources": [
+        {
+          "source_id": "tj-tjmugh-grade",
+          "institution": "天津医科大学总医院",
+          "url": "https://www.tjmugh.com.cn/yygk/index.shtml",
+          "title": "天津医科大学总医院医院概况",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "government_recognized",
+          "source": {
+            "source_id": "tj-tjmugh-cardiology",
+            "institution": "天津医科大学总医院",
+            "url": "https://www.tjmugh.com.cn/system/2019/02/27/020011570.shtml",
+            "title": "杨清医生简介",
+            "published_at": "2019-02-27",
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "tj-tjmugh-doctor-yang-qing",
+          "name": "杨清",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科临床及介入诊疗",
+          "official_profile_url": "https://www.tjmugh.com.cn/system/2019/02/27/020011570.shtml",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    },
+    {
+      "hospital_id": "tj-chest-hospital",
+      "name": "天津市胸科医院",
+      "city_code": "120000",
+      "address": "天津市津南区台儿庄南路261号",
+      "hospital_level": "tertiary",
+      "emergency_department": true,
+      "official_site_url": "https://www.chesthospital.com/",
+      "grade_sources": [
+        {
+          "source_id": "tj-chest-grade",
+          "institution": "天津市胸科医院",
+          "url": "https://www.chesthospital.com/yygkn/yyjj/index.shtml",
+          "title": "天津市胸科医院医院简介",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "government_recognized",
+          "source": {
+            "source_id": "tj-chest-cardiology",
+            "institution": "天津市胸科医院",
+            "url": "https://www.chesthospital.com/system/2024/03/19/030068901.shtml",
+            "title": "付乃宽医生简介",
+            "published_at": "2024-03-19",
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "tj-chest-doctor-fu-naikuan",
+          "name": "付乃宽",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "冠心病介入治疗与心血管疾病诊治",
+          "official_profile_url": "https://www.chesthospital.com/system/2024/03/19/030068901.shtml",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    }
+  ]
+}

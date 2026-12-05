@@ -1,0 +1,111 @@
+{
+  "hospitals": [
+    {
+      "hospital_id": "bj-pumch",
+      "name": "北京协和医院",
+      "city_code": "110000",
+      "address": "北京市东城区帅府园一号",
+      "hospital_level": "tertiary",
+      "emergency_department": false,
+      "official_site_url": "https://www.pumch.cn/",
+      "grade_sources": [
+        {
+          "source_id": "bj-pumch-grade",
+          "institution": "北京协和医院",
+          "url": "https://www.pumch.cn/Public/static/themes/common1/introduction.html",
+          "title": "北京协和医院医院简介",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "government_recognized",
+          "source": {
+            "source_id": "bj-pumch-cardiology",
+            "institution": "北京协和医院",
+            "url": "https://www.pumch.cn/detail/29187.html",
+            "title": "张抒扬医生简介",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "bj-pumch-doctor-zhang-shuyang",
+          "name": "张抒扬",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科临床与心血管疾病诊治",
+          "official_profile_url": "https://www.pumch.cn/detail/29187.html",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [
+        {
+          "platform": "haodf",
+          "source_url": "https://www.haodf.com/hospital/1/pingjia.html",
+          "rating": "5522",
+          "rating_scale": "5642",
+          "review_count": 5642,
+          "collected_at": "2026-12-05",
+          "scope": "hospital",
+          "department_code": null
+        }
+      ],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    },
+    {
+      "hospital_id": "bj-pkufh",
+      "name": "北京大学第一医院",
+      "city_code": "110000",
+      "address": "北京市西城区西什库大街8号",
+      "hospital_level": "tertiary",
+      "emergency_department": false,
+      "official_site_url": "https://www.pkufh.com/",
+      "grade_sources": [
+        {
+          "source_id": "bj-pkufh-grade",
+          "institution": "北京大学第一医院",
+          "url": "https://www.pkufh.com/Html/Hospitals/Main/Description.html",
+          "title": "北京大学第一医院医院介绍",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "national_key_specialty",
+          "source": {
+            "source_id": "bj-pkufh-cardiology",
+            "institution": "北京大学第一医院",
+            "url": "https://www.pkufh.com/Html/Doctors/Main/Index_542.html",
+            "title": "李建平医生简介及心血管内科国家重点专科信息",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "bj-pkufh-doctor-li-jianping",
+          "name": "李建平",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科与冠心病介入诊疗",
+          "official_profile_url": "https://www.pkufh.com/Html/Doctors/Main/Index_542.html",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    }
+  ]
+}

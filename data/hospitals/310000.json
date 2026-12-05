@@ -1,0 +1,100 @@
+{
+  "hospitals": [
+    {
+      "hospital_id": "sh-zs-hospital",
+      "name": "复旦大学附属中山医院",
+      "city_code": "310000",
+      "address": "上海市徐汇区枫林路180号",
+      "hospital_level": "tertiary",
+      "emergency_department": false,
+      "official_site_url": "https://www.zs-hospital.sh.cn/",
+      "grade_sources": [
+        {
+          "source_id": "sh-zs-grade",
+          "institution": "复旦大学附属中山医院",
+          "url": "https://www.zs-hospital.sh.cn/jiuyi/",
+          "title": "复旦大学附属中山医院就医信息",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "government_recognized",
+          "source": {
+            "source_id": "sh-zs-cardiology",
+            "institution": "复旦大学附属中山医院",
+            "url": "https://www.zs-hospital.sh.cn/zhuanye/keshi/detail/200.html",
+            "title": "心血管内科科室介绍",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "sh-zs-doctor-ge-junbo",
+          "name": "葛均波",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科与冠心病介入诊疗",
+          "official_profile_url": "https://www.zs-hospital.sh.cn/zhuanye/yisheng/doctmp/8715.html",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    },
+    {
+      "hospital_id": "sh-changhai",
+      "name": "上海长海医院",
+      "city_code": "310000",
+      "address": "上海市杨浦区长海路168号",
+      "hospital_level": "tertiary",
+      "emergency_department": false,
+      "official_site_url": "https://www.chhospital.com.cn/",
+      "grade_sources": [
+        {
+          "source_id": "sh-changhai-grade",
+          "institution": "上海长海医院",
+          "url": "https://www.chhospital.com.cn/gzb/zjzh/yyjj.htm",
+          "title": "上海长海医院医院简介",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "government_recognized",
+          "source": {
+            "source_id": "sh-changhai-cardiology",
+            "institution": "上海长海医院",
+            "url": "https://www.chhospital.com.cn/gzb/ksjs/lcks/xxgnk/ksjj.htm",
+            "title": "心血管内科科室简介",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "sh-changhai-doctor-guo-zhifu",
+          "name": "郭志福",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科与心律失常诊疗",
+          "official_profile_url": "https://www.chhospital.com.cn/info/1085/1093.htm",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    }
+  ]
+}

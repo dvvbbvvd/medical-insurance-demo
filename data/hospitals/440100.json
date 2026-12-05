@@ -1,0 +1,100 @@
+{
+  "hospitals": [
+    {
+      "hospital_id": "gz-gdph",
+      "name": "广东省人民医院",
+      "city_code": "440100",
+      "address": "广州市中山二路106号",
+      "hospital_level": "tertiary",
+      "emergency_department": false,
+      "official_site_url": "https://www.gdghospital.org.cn/",
+      "grade_sources": [
+        {
+          "source_id": "gz-gdph-grade",
+          "institution": "广东省人民医院",
+          "url": "https://www.gdghospital.org.cn/introductiontothehospital/index.html",
+          "title": "广东省人民医院医院介绍",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "national_key_specialty",
+          "source": {
+            "source_id": "gz-gdph-cardiology",
+            "institution": "广东省人民医院",
+            "url": "https://www.gdghospital.org.cn/Specialistthree/index_subjectid_79.html",
+            "title": "心血管内科专科介绍",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "gz-gdph-doctor-lin-zhanyi",
+          "name": "林展翼",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科临床与高血压诊疗",
+          "official_profile_url": "https://www.gdghospital.org.cn/Expertlistt/info_itemid_25506_subjectid_79.html",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    },
+    {
+      "hospital_id": "gz-nanfang",
+      "name": "南方医科大学南方医院",
+      "city_code": "440100",
+      "address": "广州市广州大道北1838号",
+      "hospital_level": "tertiary",
+      "emergency_department": false,
+      "official_site_url": "https://www.nfyy.com/",
+      "grade_sources": [
+        {
+          "source_id": "gz-nanfang-grade",
+          "institution": "南方医科大学南方医院",
+          "url": "https://www.nfyy.com/aboutus/index.html",
+          "title": "南方医科大学南方医院医院概况",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "national_key_specialty",
+          "source": {
+            "source_id": "gz-nanfang-cardiology",
+            "institution": "南方医科大学南方医院",
+            "url": "https://www.nfyy.com/ks/nk/xxgnk",
+            "title": "心血管内科科室介绍与国家临床重点专科建设项目信息",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "gz-nanfang-doctor-bin-jianping",
+          "name": "宾建平",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科与冠心病诊疗",
+          "official_profile_url": "https://www.nfyy.com/ks/nk/xxgnk/doctor_5663.html",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    }
+  ]
+}

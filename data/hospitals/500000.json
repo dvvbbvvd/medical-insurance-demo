@@ -1,0 +1,100 @@
+{
+  "hospitals": [
+    {
+      "hospital_id": "cq-xinqiao",
+      "name": "陆军军医大学第二附属医院",
+      "city_code": "500000",
+      "address": "重庆市沙坪坝区新桥正街83号",
+      "hospital_level": "tertiary",
+      "emergency_department": false,
+      "official_site_url": "https://www.xqhospital.com.cn/",
+      "grade_sources": [
+        {
+          "source_id": "cq-xinqiao-grade",
+          "institution": "陆军军医大学第二附属医院",
+          "url": "https://www.xqhospital.com.cn/yyjj/yyjj.htm",
+          "title": "陆军军医大学第二附属医院医院简介",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "government_recognized",
+          "source": {
+            "source_id": "cq-xinqiao-cardiology",
+            "institution": "陆军军医大学第二附属医院",
+            "url": "https://www.xqhospital.com.cn/info/1073/5400.htm",
+            "title": "晋军医生简介",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "cq-xinqiao-doctor-jin-jun",
+          "name": "晋军",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科临床与心血管疾病诊治",
+          "official_profile_url": "https://www.xqhospital.com.cn/info/1073/5400.htm",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    },
+    {
+      "hospital_id": "cq-fahcqmu",
+      "name": "重庆医科大学附属第一医院",
+      "city_code": "500000",
+      "address": "重庆市渝中区袁家岗友谊路1号",
+      "hospital_level": "tertiary",
+      "emergency_department": false,
+      "official_site_url": "https://www.fahcqmu.cn/",
+      "grade_sources": [
+        {
+          "source_id": "cq-fahcqmu-grade",
+          "institution": "重庆医科大学附属第一医院",
+          "url": "https://www.fahcqmu.cn/gw_yygk_yyjj",
+          "title": "重庆医科大学附属第一医院医院简介",
+          "published_at": null,
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "specialties": [
+        {
+          "department_code": "cardiology",
+          "department_name": "心血管内科",
+          "designation": "government_recognized",
+          "source": {
+            "source_id": "cq-fahcqmu-cardiology",
+            "institution": "重庆医科大学附属第一医院",
+            "url": "https://www.fahcqmu.cn/gw_ksjs_xxgnk_xxgnk",
+            "title": "心血管内科科室介绍",
+            "published_at": null,
+            "checked_at": "2026-12-05"
+          }
+        }
+      ],
+      "doctors": [
+        {
+          "doctor_id": "cq-fahcqmu-doctor-luo-suxin",
+          "name": "罗素新",
+          "professional_title": "主任医师",
+          "department_code": "cardiology",
+          "specialty": "心血管内科与心力衰竭诊疗",
+          "official_profile_url": "https://www.fahcqmu.cn/gw_ksjs_xxgnk_ysjs/020017500003588.html",
+          "source_checked_at": "2026-12-05"
+        }
+      ],
+      "reviews": [],
+      "checked_at": "2026-12-05",
+      "next_review_at": "2027-12-05"
+    }
+  ]
+}
