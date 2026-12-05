@@ -162,6 +162,7 @@ class PolicyRepository:
                 effective_to=document.effective_to,
                 region_code=document.region_code,
                 region_name=document.region_name,
+                region_codes=document.region_codes,
                 region_role=document.region_role,
                 policy_type=document.policy_type,
                 source_url=document.source_url,

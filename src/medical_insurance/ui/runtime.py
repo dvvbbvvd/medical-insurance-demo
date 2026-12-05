@@ -15,6 +15,7 @@ from medical_insurance.config import (
 from medical_insurance.intent_classifier import IntentClassifierService
 from medical_insurance.policy_loader import load_policy_package
 from medical_insurance.policy_repository import PolicyRepository
+from medical_insurance.regions import RegionCatalog
 from medical_insurance.search import PolicySearchService
 
 # 仅部署默认数据库会按需导入；测试或运维显式替换路径时保留空库提示。
@@ -59,7 +60,13 @@ def get_runtime() -> ApplicationRuntime:
                 DEFAULT_RULES_DIR,
             )
         repository = PolicyRepository(DEFAULT_DB_PATH)
-        search_service = PolicySearchService(repository.list_search_units())
+        regions = RegionCatalog.from_file(
+            DEFAULT_POLICIES_DIR.parent / "catalog" / "regions.json"
+        )
+        search_service = PolicySearchService(
+            repository.list_search_units(),
+            regions,
+        )
         model_path = Path(
             os.environ.get("MEDICAL_INSURANCE_MODEL_PATH", DEFAULT_MODEL_PATH)
         )

@@ -14,6 +14,7 @@ from medical_insurance.models import (
     RegionRole,
     SearchUnit,
 )
+from medical_insurance.regions import RegionCatalog
 from medical_insurance.text_processing import tokenize
 
 
@@ -49,8 +50,13 @@ class SearchResult(BaseModel):
 class PolicySearchService:
     """在内存政策段落上执行硬过滤、BM25 排序和解释。"""
 
-    def __init__(self, units: Sequence[SearchUnit]) -> None:
+    def __init__(
+        self,
+        units: Sequence[SearchUnit],
+        regions: RegionCatalog | None = None,
+    ) -> None:
         self._units = list(units)
+        self._regions = regions
         self._field_tokens = [
             tokenize(
                 " ".join(
@@ -96,6 +102,7 @@ class PolicySearchService:
                 unit,
                 insured_region_code=insured_region_code,
                 treatment_region_code=treatment_region_code,
+                regions=self._regions,
                 manual_policy_type=manual_policy_type,
                 include_general=include_general,
                 published_from=published_from,
@@ -214,6 +221,7 @@ class PolicySearchService:
         *,
         insured_region_code: str | None,
         treatment_region_code: str | None,
+        regions: RegionCatalog | None,
         manual_policy_type: PolicyType | None,
         include_general: bool,
         published_from: date | None,
@@ -231,17 +239,34 @@ class PolicySearchService:
         if unit.region_role == RegionRole.general:
             return include_general
 
+        insured_codes = PolicySearchService._selected_codes(
+            insured_region_code,
+            regions,
+        )
+        treatment_codes = PolicySearchService._selected_codes(
+            treatment_region_code,
+            regions,
+        )
         insured_match = (
-            insured_region_code is not None
-            and unit.region_code == insured_region_code
+            bool(insured_codes.intersection(unit.region_codes))
             and unit.region_role in {RegionRole.insured, RegionRole.both}
         )
         treatment_match = (
-            treatment_region_code is not None
-            and unit.region_code == treatment_region_code
+            bool(treatment_codes.intersection(unit.region_codes))
             and unit.region_role in {RegionRole.treatment, RegionRole.both}
         )
         return insured_match or treatment_match
+
+    @staticmethod
+    def _selected_codes(
+        selected_code: str | None,
+        regions: RegionCatalog | None,
+    ) -> set[str]:
+        if selected_code is None:
+            return set()
+        if regions is None:
+            return {selected_code}
+        return set(regions.search_codes(selected_code))
 
     @classmethod
     def _make_result(

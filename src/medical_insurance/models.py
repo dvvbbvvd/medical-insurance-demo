@@ -392,6 +392,7 @@ class SearchUnit(DomainModel):
     effective_to: date | None = None
     region_code: str
     region_name: str
+    region_codes: list[str] = Field(default_factory=list)
     region_role: RegionRole
     policy_type: PolicyType
     source_url: str = ""
@@ -401,6 +402,14 @@ class SearchUnit(DomainModel):
     heading: str
     text: str
     anchor: str
+
+    @model_validator(mode="after")
+    def include_own_region(self) -> SearchUnit:
+        if not self.region_codes:
+            self.region_codes = [self.region_code]
+        elif self.region_code not in self.region_codes:
+            self.region_codes.insert(0, self.region_code)
+        return self
 
 
 class CalculationInput(DomainModel):

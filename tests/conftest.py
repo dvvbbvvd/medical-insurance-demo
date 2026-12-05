@@ -403,6 +403,35 @@ def make_search_units() -> Callable[[], list[SearchUnit]]:
     return factory
 
 
+@pytest.fixture
+def make_search_unit() -> Callable[..., SearchUnit]:
+    def factory(**overrides: object) -> SearchUnit:
+        values: dict[str, object] = {
+            "document_id": "hierarchy-policy",
+            "document_title": "异地就医政策",
+            "document_number": "测试〔2026〕1号",
+            "issuer": "测试医保部门",
+            "published_at": "2026-01-10",
+            "effective_from": "2026-01-01",
+            "effective_to": None,
+            "region_code": "440100",
+            "region_name": "广州市",
+            "region_role": "insured",
+            "policy_type": "filing",
+            "source_url": "https://example.invalid/hierarchy-policy",
+            "version": "1.0.0",
+            "tags": ["异地就医"],
+            "summary": "层级检索测试政策。",
+            "heading": "适用范围",
+            "text": "异地就医政策按地区适用范围执行。",
+            "anchor": "applicable-region",
+        }
+        values.update(overrides)
+        return SearchUnit.model_validate(values)
+
+    return factory
+
+
 @dataclass(frozen=True, slots=True)
 class RuntimeServices:
     """端到端测试使用的真实业务服务组合。"""
@@ -429,7 +458,10 @@ def runtime_services(
     repository.import_package(package)
     return RuntimeServices(
         repository=repository,
-        search=PolicySearchService(repository.list_search_units()),
+        search=PolicySearchService(
+            repository.list_search_units(),
+            RegionCatalog.from_file(Path("data/catalog/regions.json")),
+        ),
         classifier=IntentClassifierService(tmp_path / "missing-model.joblib"),
         calculation_input=make_input(total_cost_fen=1_000_000),
     )
