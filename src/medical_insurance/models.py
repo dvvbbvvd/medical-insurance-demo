@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 from typing import Literal
 
@@ -83,10 +83,19 @@ class FilingType(StrEnum):
     none = "none"
 
 
+class FilingScenario(StrEnum):
+    long_term = "long_term"
+    referral = "referral"
+    emergency = "emergency"
+    other_temporary = "other_temporary"
+    unfiled = "unfiled"
+
+
 class HospitalLevel(StrEnum):
     primary = "primary"
     secondary = "secondary"
     tertiary = "tertiary"
+    all = "all"
 
 
 class SplitName(StrEnum):
@@ -143,35 +152,178 @@ class PolicyDocument(DomainModel):
         return self
 
 
+def _validated_rate(value: object) -> object:
+    if value is None:
+        return None
+    if isinstance(value, float) and not value == value:
+        raise ValueError("支付比例必须是有限数值")
+    if isinstance(value, Decimal) and not value.is_finite():
+        raise ValueError("支付比例必须是有限数值")
+    try:
+        decimal_value = Decimal(str(value))
+    except (InvalidOperation, ValueError) as exc:
+        raise ValueError("支付比例必须是有限数值") from exc
+    if not decimal_value.is_finite():
+        raise ValueError("支付比例必须是有限数值")
+    return value
+
+
+class PaymentTier(DomainModel):
+    lower_fen: int = Field(ge=0)
+    upper_fen: int | None = Field(default=None, ge=0)
+    rate: Decimal = Field(ge=Decimal("0"), le=Decimal("1"))
+    label: str = Field(min_length=1)
+    evidence_ids: list[str] = Field(default_factory=list)
+
+    _validate_rate = field_validator("rate", mode="before")(_validated_rate)
+
+    @model_validator(mode="after")
+    def validate_bounds(self) -> PaymentTier:
+        if self.upper_fen is not None and self.upper_fen <= self.lower_fen:
+            raise ValueError("支付段上限必须大于下限")
+        return self
+
+
+class RuleEvidence(DomainModel):
+    evidence_id: str = Field(min_length=1)
+    document_id: str = Field(min_length=1)
+    anchor: str = Field(min_length=1)
+    supports: list[str] = Field(min_length=1)
+    quoted_text: str = Field(min_length=1)
+    derivation: str = Field(min_length=1)
+    checked_by: Literal["A", "B", "C", "D"]
+    checked_at: date
+
+
+class RuleGap(DomainModel):
+    region_code: str = Field(pattern=r"^\d{6}$")
+    policy_document_ids: list[str] = Field(default_factory=list)
+    missing_fields: list[str] = Field(default_factory=list)
+    missing_conditions: list[str] = Field(default_factory=list)
+    explanation: str = Field(min_length=1)
+
+
 class PolicyRule(DomainModel):
+    """Evidence-backed reimbursement rule with the legacy v1 fields retained.
+
+    The legacy fields keep existing fixtures and imports readable while later
+    worker tasks migrate all callsites. New product rules use the canonical
+    fields and are required to carry field-level evidence.
+    """
+
     id: str = Field(min_length=1)
-    source_document_id: str = Field(min_length=1)
-    source_anchor: str = Field(min_length=1)
-    insured_region_code: str = Field(min_length=1)
-    treatment_region_code: str = Field(min_length=1)
     insurance_type: InsuranceType
     person_category: PersonCategory
-    filing_type: FilingType
     hospital_level: HospitalLevel
     deductible_fen: int = Field(ge=0)
-    reimbursement_rate: Decimal = Field(ge=Decimal("0"), le=Decimal("1"))
-    annual_cap_fen: int | None = Field(default=None, ge=0)
     effective_from: date
     effective_to: date | None = None
     version: str = Field(min_length=1)
     notes: str = ""
 
-    @field_validator("reimbursement_rate", mode="before")
-    @classmethod
-    def reject_non_finite_rate(cls, value: object) -> object:
-        if isinstance(value, float) and not value == value:
-            raise ValueError("支付比例必须是有限数值")
-        return value
+    region_code: str = ""
+    treatment_scope: TreatmentScope = TreatmentScope.cross_province
+    filing_scenario: FilingScenario | None = None
+    pre_fund_self_pay_rate: Decimal | None = Field(
+        default=None,
+        ge=Decimal("0"),
+        le=Decimal("1"),
+    )
+    rate_adjustment_points: Decimal = Decimal("0")
+    payment_tiers: list[PaymentTier] = Field(default_factory=list)
+    annual_limit_fen: int | None = Field(default=None, ge=0)
+    annual_limit_scope: str | None = None
+    calculation_component: str = "basic_fund"
+    evidence: list[RuleEvidence] = Field(default_factory=list)
+    required_inputs: list[str] = Field(default_factory=list)
+
+    # Transitional fields for files imported before the v2 schema.
+    source_document_id: str = ""
+    source_anchor: str = ""
+    insured_region_code: str = ""
+    treatment_region_code: str = ""
+    filing_type: FilingType | None = None
+    reimbursement_rate: Decimal | None = Field(
+        default=None,
+        ge=Decimal("0"),
+        le=Decimal("1"),
+    )
+    annual_cap_fen: int | None = Field(default=None, ge=0)
+
+    _validate_pre_fund_rate = field_validator(
+        "pre_fund_self_pay_rate",
+        mode="before",
+    )(_validated_rate)
+    _validate_legacy_rate = field_validator(
+        "reimbursement_rate",
+        mode="before",
+    )(_validated_rate)
+    _validate_adjustment = field_validator(
+        "rate_adjustment_points",
+        mode="before",
+    )(_validated_rate)
 
     @model_validator(mode="after")
-    def validate_rule_dates(self) -> PolicyRule:
+    def validate_rule(self) -> PolicyRule:
         if self.effective_to is not None and self.effective_to < self.effective_from:
             raise ValueError("规则失效日期不能早于生效日期")
+        if not self.rate_adjustment_points.is_finite():
+            raise ValueError("支付比例调整必须是有限数值")
+
+        if not self.payment_tiers:
+            return self
+
+        if not self.evidence:
+            raise ValueError("规则必须包含证据")
+
+        evidence_ids = [item.evidence_id for item in self.evidence]
+        if len(evidence_ids) != len(set(evidence_ids)):
+            raise ValueError("证据 ID 必须唯一")
+
+        known_evidence_ids = set(evidence_ids)
+        referenced_evidence_ids = {
+            evidence_id
+            for tier in self.payment_tiers
+            for evidence_id in tier.evidence_ids
+        }
+        unknown_references = referenced_evidence_ids - known_evidence_ids
+        if unknown_references:
+            raise ValueError(
+                "支付段引用了不存在的证据："
+                + "、".join(sorted(unknown_references))
+            )
+
+        previous_upper = 0
+        for index, tier in enumerate(self.payment_tiers):
+            expected_lower = 0 if index == 0 else previous_upper
+            if tier.lower_fen != expected_lower:
+                raise ValueError("支付段必须连续、升序且不重叠")
+            previous_upper = tier.upper_fen
+            if index < len(self.payment_tiers) - 1 and previous_upper is None:
+                raise ValueError("只有最后一个支付段可以不设上限")
+
+        supported_fields = {
+            supported
+            for item in self.evidence
+            for supported in item.supports
+        }
+        required_supports = {
+            "deductible_fen",
+            *(f"payment_tiers[{index}].rate" for index in range(len(self.payment_tiers))),
+        }
+        if self.pre_fund_self_pay_rate is not None:
+            required_supports.add("pre_fund_self_pay_rate")
+        if self.rate_adjustment_points != 0:
+            required_supports.add("rate_adjustment_points")
+        if self.annual_limit_fen is not None:
+            required_supports.add("annual_limit_fen")
+            required_supports.add("annual_limit_scope")
+        missing_supports = required_supports - supported_fields
+        if missing_supports:
+            raise ValueError(
+                "金额相关字段缺少证据支持："
+                + "、".join(sorted(missing_supports))
+            )
         return self
 
 

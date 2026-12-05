@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import pytest
 from pydantic import ValidationError
 
@@ -46,3 +48,100 @@ def test_policy_rule_rejects_rate_outside_zero_to_one() -> None:
                 "notes": "",
             }
         )
+
+
+def valid_rule() -> dict[str, object]:
+    return {
+        "id": "guangzhou-cross-referral-tertiary-1",
+        "version": "1.0.0",
+        "effective_from": "2026-01-01",
+        "effective_to": None,
+        "region_code": "440100",
+        "insurance_type": "employee",
+        "person_category": "active_employee",
+        "treatment_scope": "cross_province",
+        "filing_scenario": "referral",
+        "hospital_level": "tertiary",
+        "deductible_fen": 100000,
+        "pre_fund_self_pay_rate": None,
+        "rate_adjustment_points": Decimal("-10"),
+        "payment_tiers": [
+            {
+                "lower_fen": 0,
+                "upper_fen": 300000,
+                "rate": "0.80",
+                "label": "起付线以上至30万元",
+                "evidence_ids": ["rate-tier-1"],
+            },
+            {
+                "lower_fen": 300000,
+                "upper_fen": None,
+                "rate": "0.85",
+                "label": "30万元以上",
+                "evidence_ids": ["rate-tier-2"],
+            },
+        ],
+        "annual_limit_fen": None,
+        "annual_limit_scope": None,
+        "calculation_component": "基本医保统筹基金",
+        "evidence": [
+            {
+                "evidence_id": "deductible",
+                "document_id": "guangzhou-example",
+                "anchor": "deductible",
+                "supports": ["deductible_fen"],
+                "quoted_text": "起付标准",
+                "derivation": "原文数值直接映射",
+                "checked_by": "A",
+                "checked_at": "2026-12-05",
+            },
+            {
+                "evidence_id": "rate-tier-1",
+                "document_id": "guangzhou-example",
+                "anchor": "rates",
+                "supports": ["payment_tiers[0].rate"],
+                "quoted_text": "30万元以下支付比例为80%",
+                "derivation": "原文比例直接映射",
+                "checked_by": "A",
+                "checked_at": "2026-12-05",
+            },
+            {
+                "evidence_id": "rate-tier-2",
+                "document_id": "guangzhou-example",
+                "anchor": "rates",
+                "supports": ["payment_tiers[1].rate"],
+                "quoted_text": "30万元以上支付比例为85%",
+                "derivation": "原文比例直接映射",
+                "checked_by": "A",
+                "checked_at": "2026-12-05",
+            },
+            {
+                "evidence_id": "rate-adjustment",
+                "document_id": "guangzhou-example",
+                "anchor": "adjustment",
+                "supports": ["rate_adjustment_points"],
+                "quoted_text": "支付比例降低10个百分点",
+                "derivation": "原文百分点直接映射为 -10",
+                "checked_by": "A",
+                "checked_at": "2026-12-05",
+            },
+        ],
+        "required_inputs": ["total_cost_fen", "full_self_pay_fen"],
+        "notes": "",
+    }
+
+
+def test_tiers_must_be_contiguous() -> None:
+    payload = valid_rule()
+    payment_tiers = payload["payment_tiers"]
+    assert isinstance(payment_tiers, list)
+    payment_tiers[1]["lower_fen"] = 400000
+    with pytest.raises(ValidationError, match="支付段必须连续"):
+        PolicyRule.model_validate(payload)
+
+
+def test_rule_requires_evidence_for_each_unique_id() -> None:
+    payload = valid_rule()
+    payload["evidence"] = []
+    with pytest.raises(ValidationError, match="规则必须包含证据"):
+        PolicyRule.model_validate(payload)
