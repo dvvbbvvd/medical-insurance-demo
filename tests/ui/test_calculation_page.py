@@ -7,6 +7,7 @@ from openpyxl import load_workbook
 from pydantic import TypeAdapter
 from streamlit.testing.v1 import AppTest
 
+import medical_insurance.history as history_module
 import medical_insurance.ui.runtime as runtime
 from medical_insurance.history import HistoryRepository
 from medical_insurance.models import (
@@ -24,15 +25,18 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CALCULATION_PAGE = PROJECT_ROOT / "pages" / "2_报销测算.py"
 ORIGINAL_DB_PATH = runtime.DEFAULT_DB_PATH
 ORIGINAL_HISTORY_SAVE = HistoryRepository.save
+ORIGINAL_CREATE_HISTORY_REPOSITORY = history_module.create_history_repository
 
 
 @pytest.fixture(autouse=True)
 def _restore_test_globals() -> None:
     runtime.DEFAULT_DB_PATH = ORIGINAL_DB_PATH
     HistoryRepository.save = ORIGINAL_HISTORY_SAVE
+    history_module.create_history_repository = ORIGINAL_CREATE_HISTORY_REPOSITORY
     yield
     runtime.DEFAULT_DB_PATH = ORIGINAL_DB_PATH
     HistoryRepository.save = ORIGINAL_HISTORY_SAVE
+    history_module.create_history_repository = ORIGINAL_CREATE_HISTORY_REPOSITORY
 
 
 @pytest.fixture

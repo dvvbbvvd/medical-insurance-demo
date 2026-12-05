@@ -15,8 +15,8 @@ import pandas as pd
 import streamlit as st
 
 import medical_insurance.ui.runtime as runtime
-from medical_insurance.config import DEMO_DISCLAIMER
-from medical_insurance.history import HistoryRepository
+from medical_insurance.config import DEMO_DISCLAIMER, HISTORY_STORAGE_MODE
+from medical_insurance.history import create_history_repository
 from medical_insurance.ui.formatting import format_fen
 from medical_insurance.ui.runtime import RuntimeUnavailable, get_runtime
 
@@ -34,15 +34,33 @@ except RuntimeUnavailable as exc:
     st.error(str(exc))
     st.stop()
 
-st.markdown(
-    """
+history_mode = HISTORY_STORAGE_MODE.strip().lower()
+uses_session_storage = history_mode in {"session", "public"}
+if uses_session_storage:
+    st.markdown(
+        """
+测算记录只保存在当前浏览器会话，刷新后可能丢失；关闭页面也会清空。
+记录不写入本机 SQLite 数据库，也不会与其他访客共享。
+**测算历史与政策库分开管理**：
+删除历史不会删除政策原文，清空政策库也不会自动清空历史。
+"""
+    )
+    clear_confirmation_label = "我确认清空当前浏览器会话中的匿名测算历史"
+else:
+    st.markdown(
+        """
 本页只在本机 SQLite 数据库中保存匿名测算快照，不记录姓名、身份证号、
 手机号或原始提问。**测算历史与政策库分开管理**：删除历史不会删除政策原文，
 清空政策库也不会自动清空历史。
 """
-)
+    )
+    clear_confirmation_label = "我确认删除本机全部匿名测算历史"
 
-history_repository = HistoryRepository(runtime.DEFAULT_DB_PATH)
+history_repository = create_history_repository(
+    HISTORY_STORAGE_MODE,
+    runtime.DEFAULT_DB_PATH,
+    st.session_state,
+)
 records = history_repository.list_records()
 policy_package = app_runtime.repository.get_package_info()
 if policy_package is not None:
@@ -115,7 +133,7 @@ st.divider()
 st.markdown("### 全部清空")
 st.caption("全部清空只影响测算历史，不会删除任何政策原文或测算规则。")
 st.checkbox(
-    "我确认删除本机全部匿名测算历史",
+    clear_confirmation_label,
     value=False,
     key="confirm_clear",
 )
@@ -130,6 +148,7 @@ if st.button("清空全部历史", type="secondary", key="clear_history"):
 st.markdown("[返回报销测算](2_报销测算)")
 
 st.info(
-    "免责声明：历史金额来自当时的虚构演示规则快照，"
-    "不能作为后续医保结算或报销依据。"
+    "免责声明：历史金额来自保存时的规则与政策快照。本版本只展示有官方来源的"
+    "测算结果；未核验完整金额规则的地区会标注“条件不足”，不会生成金额。"
+    "历史记录不能作为后续医保结算或报销依据。"
 )
