@@ -9,6 +9,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from medical_insurance.emergency import EmergencyDetector, EmergencySignal
+from medical_insurance.hospitals import HospitalCatalog
 from medical_insurance.models import (
     HospitalEvidence,
     HospitalLevel,
@@ -94,6 +96,12 @@ class DepartmentMapper:
             codes=codes,
             labels=labels,
             matched_terms=matched_terms,
+        )
+
+    def contains(self, department_code: str) -> bool:
+        return any(
+            department.code == department_code
+            for department in self._departments
         )
 
 
@@ -372,11 +380,204 @@ def score_hospital(
     )
 
 
+class RecommendationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    city_code: str = Field(pattern=r"^\d{6}$")
+    description: str = Field(min_length=1)
+    department_code: str | None = None
+    show_emergency_hospitals: bool = False
+    as_of: date = Field(default_factory=date.today)
+
+
+class HospitalRecommendation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    hospital: HospitalEvidence
+    score: HospitalScore
+
+
+class RecommendationResponse(BaseModel):
+    """推荐响应不保留原始病情文本。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    status: Literal[
+        "emergency_redirect",
+        "department_required",
+        "no_hospital_evidence",
+        "ranked",
+        "no_comparable_hospital",
+    ]
+    emergency: EmergencySignal
+    mapping: DepartmentMapping
+    selected_department: str | None = None
+    hospitals: list[HospitalRecommendation] = Field(default_factory=list)
+    emergency_hospitals: list[HospitalEvidence] = Field(default_factory=list)
+    message: str
+
+
+class HospitalRecommender:
+    """在同一城市和科室范围内执行硬筛选与可解释排序。"""
+
+    def __init__(
+        self,
+        catalog: HospitalCatalog,
+        mapper: DepartmentMapper,
+        emergency_detector: EmergencyDetector,
+        config: RecommendationConfig,
+    ) -> None:
+        self._catalog = catalog
+        self._mapper = mapper
+        self._emergency_detector = emergency_detector
+        self._config = config
+
+    def recommend(self, request: RecommendationRequest) -> RecommendationResponse:
+        mapping = self._mapper.map(request.description)
+        emergency = self._emergency_detector.detect(request.description)
+        city_hospitals = [
+            hospital
+            for hospital in self._catalog.for_city(request.city_code)
+            if hospital.checked_at <= request.as_of <= hospital.next_review_at
+        ]
+
+        if emergency.is_emergency:
+            emergency_hospitals = []
+            if request.show_emergency_hospitals:
+                emergency_hospitals = sorted(
+                    (
+                        hospital
+                        for hospital in city_hospitals
+                        if hospital.emergency_department
+                    ),
+                    key=lambda hospital: (
+                        -{"tertiary": 3, "secondary": 2, "primary": 1}[
+                            hospital.hospital_level.value
+                        ],
+                        hospital.name,
+                        hospital.hospital_id,
+                    ),
+                )[:5]
+            return RecommendationResponse(
+                status="emergency_redirect",
+                emergency=emergency,
+                mapping=mapping,
+                emergency_hospitals=emergency_hospitals,
+                message=emergency.guidance,
+            )
+
+        if not city_hospitals:
+            return RecommendationResponse(
+                status="no_hospital_evidence",
+                emergency=emergency,
+                mapping=mapping,
+                message="该城市暂无当前有效的已核验医院资料。",
+            )
+
+        department_code = request.department_code
+        if department_code is not None:
+            if not self._mapper.contains(department_code):
+                return RecommendationResponse(
+                    status="department_required",
+                    emergency=emergency,
+                    mapping=mapping,
+                    message="请选择科室目录中的有效科室。",
+                )
+        elif mapping.status == "mapped":
+            department_code = mapping.codes[0]
+        else:
+            return RecommendationResponse(
+                status="department_required",
+                emergency=emergency,
+                mapping=mapping,
+                message=(
+                    "病情涉及多个科室，请先明确选择科室。"
+                    if mapping.status == "ambiguous"
+                    else "暂无法根据描述确定科室，请手动选择。"
+                ),
+            )
+
+        matching_hospitals = [
+            hospital
+            for hospital in city_hospitals
+            if self._has_current_matching_doctor(
+                hospital,
+                department_code,
+                request.as_of,
+            )
+        ]
+        if not matching_hospitals:
+            return RecommendationResponse(
+                status="no_hospital_evidence",
+                emergency=emergency,
+                mapping=mapping,
+                selected_department=department_code,
+                message="该城市暂无当前有效的目标科室已核验医院资料。",
+            )
+
+        ranked = []
+        for hospital in matching_hospitals:
+            score = score_hospital(
+                hospital,
+                department_code=department_code,
+                symptom_terms=mapping.matched_terms,
+                as_of=request.as_of,
+                config=self._config,
+            )
+            if score.total_or_comparable_points is not None:
+                ranked.append(HospitalRecommendation(hospital=hospital, score=score))
+
+        if not ranked:
+            return RecommendationResponse(
+                status="no_comparable_hospital",
+                emergency=emergency,
+                mapping=mapping,
+                selected_department=department_code,
+                message="目标科室医院当前缺少可比较的官方或医生证据。",
+            )
+
+        ranked.sort(
+            key=lambda item: (
+                -item.score.total_or_comparable_points,
+                item.hospital.name,
+                item.hospital.hospital_id,
+            )
+        )
+        return RecommendationResponse(
+            status="ranked",
+            emergency=emergency,
+            mapping=mapping,
+            selected_department=department_code,
+            hospitals=ranked[:5],
+            message="以下为依据当前公开证据的候选医院，不提供诊断与治疗建议。",
+        )
+
+    def _has_current_matching_doctor(
+        self,
+        hospital: HospitalEvidence,
+        department_code: str,
+        as_of: date,
+    ) -> bool:
+        latest_valid_age = timedelta(
+            days=self._config.doctor_evidence_max_age_days
+        )
+        return any(
+            doctor.department_code == department_code
+            and doctor.source_checked_at <= as_of
+            and as_of - doctor.source_checked_at <= latest_valid_age
+            for doctor in hospital.doctors
+        )
+
+
 __all__ = [
     "DepartmentCatalog",
     "DepartmentDefinition",
     "DepartmentMapper",
     "DepartmentMapping",
+    "HospitalRecommendation",
+    "HospitalRecommender",
     "RecommendationConfig",
+    "RecommendationRequest",
+    "RecommendationResponse",
     "score_hospital",
 ]
