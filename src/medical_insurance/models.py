@@ -653,3 +653,17 @@ class ReviewSourceConfig(DomainModel):
     half_life_days: int = Field(gt=0)
     allowed_platforms: list[str] = Field(min_length=1)
 
+
+class HospitalScore(DomainModel):
+    """医院证据分；缺失维度保持 None，不用零分或满分代替。"""
+
+    official_points: int | None = Field(default=None, ge=0, le=45)
+    doctor_points: int | None = Field(default=None, ge=0, le=30)
+    review_points: float | None = Field(default=None, ge=0, le=25)
+    total_or_comparable_points: float | None = Field(default=None, ge=0, le=100)
+    official_status: Literal["sufficient", "insufficient"]
+    doctor_status: Literal["sufficient", "insufficient"]
+    review_status: Literal["sufficient", "insufficient"]
+    reasons: list[str] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+

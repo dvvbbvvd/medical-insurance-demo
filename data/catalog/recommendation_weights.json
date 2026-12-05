@@ -1,0 +1,29 @@
+{
+  "official_max_points": 45,
+  "doctor_max_points": 30,
+  "review_max_points": 25,
+  "hospital_level_points": {
+    "tertiary": 25,
+    "secondary": 18,
+    "primary": 10
+  },
+  "specialty_points": 10,
+  "specialty_bonus_cap": 20,
+  "doctor_title_points": {
+    "主任医师": 15,
+    "副主任医师": 12,
+    "主治医师": 8,
+    "住院医师": 4
+  },
+  "doctor_department_points": 10,
+  "doctor_specialty_points": 5,
+  "minimum_review_count": 20,
+  "prior_weight": 20,
+  "prior_mean": 0.7,
+  "review_half_life_days": 365,
+  "review_max_age_days": 365,
+  "doctor_evidence_max_age_days": 365,
+  "allowed_platforms": [
+    "dianping"
+  ]
+}
