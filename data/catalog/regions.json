@@ -1,0 +1,102 @@
+{
+  "regions": [
+    {
+      "code": "110000",
+      "name": "北京市",
+      "level": "province",
+      "parent_code": null,
+      "aliases": ["北京"]
+    },
+    {
+      "code": "120000",
+      "name": "天津市",
+      "level": "province",
+      "parent_code": null,
+      "aliases": ["天津"]
+    },
+    {
+      "code": "310000",
+      "name": "上海市",
+      "level": "province",
+      "parent_code": null,
+      "aliases": ["上海"]
+    },
+    {
+      "code": "500000",
+      "name": "重庆市",
+      "level": "province",
+      "parent_code": null,
+      "aliases": ["重庆"]
+    },
+    {
+      "code": "440000",
+      "name": "广东省",
+      "level": "province",
+      "parent_code": null,
+      "aliases": ["广东"]
+    },
+    {
+      "code": "440100",
+      "name": "广州市",
+      "level": "city",
+      "parent_code": "440000",
+      "aliases": ["广州"]
+    },
+    {
+      "code": "320000",
+      "name": "江苏省",
+      "level": "province",
+      "parent_code": null,
+      "aliases": ["江苏"]
+    },
+    {
+      "code": "320100",
+      "name": "南京市",
+      "level": "city",
+      "parent_code": "320000",
+      "aliases": ["南京"]
+    },
+    {
+      "code": "230000",
+      "name": "黑龙江省",
+      "level": "province",
+      "parent_code": null,
+      "aliases": ["黑龙江"]
+    },
+    {
+      "code": "230100",
+      "name": "哈尔滨市",
+      "level": "city",
+      "parent_code": "230000",
+      "aliases": ["哈尔滨"]
+    },
+    {
+      "code": "610000",
+      "name": "陕西省",
+      "level": "province",
+      "parent_code": null,
+      "aliases": ["陕西"]
+    },
+    {
+      "code": "610100",
+      "name": "西安市",
+      "level": "city",
+      "parent_code": "610000",
+      "aliases": ["西安"]
+    },
+    {
+      "code": "330000",
+      "name": "浙江省",
+      "level": "province",
+      "parent_code": null,
+      "aliases": ["浙江"]
+    },
+    {
+      "code": "330100",
+      "name": "杭州市",
+      "level": "city",
+      "parent_code": "330000",
+      "aliases": ["杭州"]
+    }
+  ]
+}

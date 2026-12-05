@@ -45,6 +45,24 @@ class RegionRole(StrEnum):
     general = "general"
 
 
+class RegionLevel(StrEnum):
+    province = "province"
+    city = "city"
+
+
+class TreatmentScope(StrEnum):
+    within_province = "within_province"
+    cross_province = "cross_province"
+
+
+class Region(DomainModel):
+    code: str = Field(pattern=r"^\d{6}$")
+    name: str = Field(min_length=1)
+    level: RegionLevel
+    parent_code: str | None = Field(default=None, pattern=r"^\d{6}$")
+    aliases: list[str] = Field(default_factory=list)
+
+
 class InsuranceType(StrEnum):
     employee = "employee"
     resident = "resident"
