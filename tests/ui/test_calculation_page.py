@@ -4,11 +4,17 @@ from pathlib import Path
 
 import pytest
 from openpyxl import load_workbook
+from pydantic import TypeAdapter
 from streamlit.testing.v1 import AppTest
 
 import medical_insurance.ui.runtime as runtime
 from medical_insurance.history import HistoryRepository
-from medical_insurance.models import CalculationResult
+from medical_insurance.models import (
+    CalculationResult,
+    PolicyDocument,
+    PolicyRule,
+    RuleGap,
+)
 from medical_insurance.policy_loader import load_policy_package
 from medical_insurance.policy_repository import PolicyRepository
 from medical_insurance.ui.charts import build_cost_breakdown_chart
@@ -36,8 +42,52 @@ def calculation_db(tmp_path: Path) -> Path:
         PROJECT_ROOT / "data" / "policies",
         PROJECT_ROOT / "data" / "rules",
     )
+    fixture_document = PolicyDocument.model_validate_json(
+        (
+            PROJECT_ROOT
+            / "tests"
+            / "fixtures"
+            / "policy_package"
+            / "policies"
+            / "filing.json"
+        ).read_text(encoding="utf-8")
+    )
+    fixture_rules = TypeAdapter(list[PolicyRule]).validate_json(
+        (
+            PROJECT_ROOT
+            / "tests"
+            / "fixtures"
+            / "policy_package"
+            / "rules"
+            / "valid.json"
+        ).read_text(encoding="utf-8")
+    )
+    package = package.model_copy(
+        update={
+            "documents": [*package.documents, fixture_document],
+            "rules": [*package.rules, *fixture_rules],
+            "rule_gaps": [
+                *package.rule_gaps,
+                RuleGap(
+                    region_code="320100",
+                    policy_document_ids=[],
+                    missing_fields=["payment_tiers[0].rate"],
+                    missing_conditions=[],
+                    explanation=(
+                        "南京市的完整支付比例尚未核实，"
+                        "当前只能检索政策，不能生成报销金额。"
+                    ),
+                ),
+            ]
+        }
+    )
     PolicyRepository(db_path).import_package(package)
     return db_path
+
+
+@pytest.fixture
+def app(calculation_db: Path) -> AppTest:
+    return _run_calculation_page(calculation_db)
 
 
 def _run_calculation_page(
@@ -48,12 +98,15 @@ def _run_calculation_page(
     save_patch = ""
     if fail_history_save:
         save_patch = """
-from medical_insurance.history import HistoryRepository
+import medical_insurance.history as history_module
 
-def fail_save(*args, **kwargs):
-    raise sqlite3.OperationalError("模拟数据库写入失败")
+class FailingHistoryRepository:
+    def save(self, *args, **kwargs):
+        raise sqlite3.OperationalError("模拟历史存储失败")
 
-HistoryRepository.save = fail_save
+history_module.create_history_repository = (
+    lambda *args, **kwargs: FailingHistoryRepository()
+)
 """
     source = f"""
 from pathlib import Path
@@ -67,6 +120,14 @@ runtime.DEFAULT_DB_PATH = Path({str(db_path)!r})
 runpy.run_path({str(CALCULATION_PAGE)!r}, run_name="__main__")
 """
     return AppTest.from_string(source).run(timeout=10)
+
+
+def _fill_guangzhou_cross_province_case(app: AppTest) -> None:
+    app.selectbox(key="insured_region_code").select("440100（广州市）")
+    app.selectbox(key="treatment_region_code").select("110000（北京市）")
+    app.selectbox(key="filing_type").select("转诊转院备案")
+    app.selectbox(key="hospital_level").select("三级医院")
+    app.date_input(key="settlement_date").set_value("2026-12-05")
 
 
 @pytest.mark.parametrize(
@@ -134,53 +195,78 @@ def test_cost_breakdown_chart_reconciles_to_total_cost(
     assert figure.layout.title.text == "费用构成（课程演示）"
 
 
-def test_default_demo_calculates_and_shows_explainable_result(
-    calculation_db: Path,
+def test_condition_insufficient_hides_result_and_shows_missing_field(
+    app: AppTest,
 ) -> None:
-    app = _run_calculation_page(calculation_db)
+    app.selectbox(key="insured_region_code").select("320100（南京市）")
+    app.date_input(key="settlement_date").set_value("2026-12-05")
+    app.button(key="calculate").click().run(timeout=10)
+
+    assert "条件不足" in app.warning[0].value
+    visible_text = "\n".join(block.value for block in app.markdown)
+    assert "payment_tiers[0].rate" in visible_text
+    assert "基本医保基金估算支付" not in visible_text
+    assert not app.get("download_button")
+    assert "calculation_result" not in app.session_state
+
+
+def test_public_history_notice_is_visible(app: AppTest) -> None:
+    info_text = "\n".join(block.value for block in app.info)
+
+    assert "刷新后可能丢失" in info_text
+
+
+def test_matching_rule_shows_calculable_cited_result(app: AppTest) -> None:
+    _fill_guangzhou_cross_province_case(app)
     app.button(key="calculate").click().run(timeout=10)
 
     markdown_text = "\n".join(item.value for item in app.markdown)
-    warnings = "\n".join(item.value for item in app.warning)
-    dataframes = "\n".join(str(item.value) for item in app.dataframe)
+    dataframes = "\n".join(
+        item.value.to_string() for item in app.dataframe
+    )
 
     assert not app.exception
+    assert "可计算" in "\n".join(item.value for item in app.success)
     result = app.session_state["calculation_result"]
     assert result.basic_payment_fen >= 0
+    assert "guangzhou-referral-tertiary-fixture" in markdown_text
+    assert "广东省跨省异地就医直接结算测试政策" in markdown_text
+    assert "测试夹具〔2026〕1号" in markdown_text
+    assert "payment-rates" in markdown_text
+    assert "支付比例为80%" in markdown_text
+    assert (
+        "https://example.gov.cn/guangdong-cross-province-fixture"
+        in markdown_text
+    )
+    assert "80.00%" in dataframes
+    assert "-10.00 个百分点" in dataframes
+    assert "70.00%" in dataframes
+    assert "75.00%" in dataframes
     assert "个人负担合计" in markdown_text
     assert "政策依据" in markdown_text
     assert "政策范围内费用" in dataframes
     assert "比例计算" in dataframes
-    assert "课程演示" in warnings
-    assert "年度限额" in warnings
     assert len(app.get("plotly_chart")) == 1
     assert app.button(key="view_policy_source").label == "查看相关政策原文"
-    assert len(HistoryRepository(calculation_db).list_records()) == 1
+    history = app.session_state["medical_insurance_history"]
+    assert len(history) == 1
+    assert history[0].rule_snapshot.id == "guangzhou-referral-tertiary-fixture"
 
 
-def test_calculation_regions_exclude_official_only_regions(
-    calculation_db: Path,
-) -> None:
-    app = _run_calculation_page(calculation_db)
-
+def test_calculation_regions_come_from_region_catalog(app: AppTest) -> None:
     insured_options = app.selectbox(key="insured_region_code").options
     treatment_options = app.selectbox(key="treatment_region_code").options
-    info_text = "\n".join(item.value for item in app.info)
 
     assert not app.exception
-    assert insured_options == [
-        "DEMO-A（演示参保地 A）",
-        "DEMO-B（演示就医地 B）",
-    ]
+    assert "320100（南京市）" in insured_options
+    assert "110000（北京市）" in insured_options
+    assert "440100（广州市）" in insured_options
     assert treatment_options == insured_options
-    assert not any("北京" in option or "浙江" in option for option in insured_options)
-    assert "北京、浙江当前仅提供官方政策检索，不提供真实金额测算" in info_text
+    assert not any("DEMO-" in option for option in insured_options)
 
 
-def test_negative_amount_clears_previous_result(
-    calculation_db: Path,
-) -> None:
-    app = _run_calculation_page(calculation_db)
+def test_negative_amount_clears_previous_result(app: AppTest) -> None:
+    _fill_guangzhou_cross_province_case(app)
     app.button(key="calculate").click().run(timeout=10)
     assert "calculation_result" in app.session_state
 
@@ -199,12 +285,12 @@ def test_negative_amount_clears_previous_result(
     ],
 )
 def test_invalid_amount_format_does_not_calculate(
-    calculation_db: Path,
+    app: AppTest,
     field_key: str,
     value: str,
     message: str,
 ) -> None:
-    app = _run_calculation_page(calculation_db)
+    _fill_guangzhou_cross_province_case(app)
     app.text_input(key=field_key).set_value(value)
     app.button(key="calculate").click().run(timeout=10)
 
@@ -213,9 +299,9 @@ def test_invalid_amount_format_does_not_calculate(
 
 
 def test_self_pay_total_above_total_cost_is_rejected(
-    calculation_db: Path,
+    app: AppTest,
 ) -> None:
-    app = _run_calculation_page(calculation_db)
+    _fill_guangzhou_cross_province_case(app)
     app.text_input(key="total_cost_yuan").set_value("100")
     app.text_input(key="full_self_pay_yuan").set_value("60")
     app.text_input(key="partial_first_self_pay_yuan").set_value("50")
@@ -227,16 +313,25 @@ def test_self_pay_total_above_total_cost_is_rejected(
     assert "calculation_result" not in app.session_state
 
 
-def test_download_bytes_open_as_three_sheet_workbook(
-    calculation_db: Path,
-) -> None:
-    app = _run_calculation_page(calculation_db)
+def test_download_bytes_open_as_four_sheet_workbook(app: AppTest) -> None:
+    _fill_guangzhou_cross_province_case(app)
     app.button(key="calculate").click().run(timeout=10)
 
     workbook = load_workbook(BytesIO(app.session_state["excel_bytes"]))
 
-    assert workbook.sheetnames == ["测算结果", "计算过程", "政策依据"]
+    assert workbook.sheetnames == [
+        "测算结果",
+        "计算过程",
+        "政策依据",
+        "规则缺口",
+    ]
     assert "课程演示" in workbook["测算结果"]["A1"].value
+    gap_values = [
+        cell.value
+        for row in workbook["规则缺口"].iter_rows()
+        for cell in row
+    ]
+    assert "payment_tiers[0].rate" in gap_values
     download_buttons = app.get("download_button")
     assert len(download_buttons) == 1
     assert download_buttons[0].label == "下载 Excel 测算单"
@@ -249,6 +344,7 @@ def test_history_save_failure_keeps_current_result(
         calculation_db,
         fail_history_save=True,
     )
+    _fill_guangzhou_cross_province_case(app)
     app.button(key="calculate").click().run(timeout=10)
 
     warnings = "\n".join(item.value for item in app.warning)
@@ -259,15 +355,44 @@ def test_history_save_failure_keeps_current_result(
     assert "excel_bytes" in app.session_state
 
 
-def test_unmatched_rule_does_not_fabricate_result(
-    calculation_db: Path,
+def test_policy_only_region_is_labeled_and_hides_result(app: AppTest) -> None:
+    app.selectbox(key="insured_region_code").select("110000（北京市）")
+    app.selectbox(key="treatment_region_code").select("110000（北京市）")
+    app.button(key="calculate").click().run(timeout=10)
+
+    info_text = "\n".join(item.value for item in app.info)
+
+    assert not app.exception
+    assert "仅可检索" in info_text
+    assert "北京" in info_text
+    assert "calculation_result" not in app.session_state
+    assert not app.get("download_button")
+
+
+def test_region_without_policy_or_rule_is_labeled_unavailable(
+    app: AppTest,
 ) -> None:
-    app = _run_calculation_page(calculation_db)
-    app.selectbox(key="insurance_type").select("城乡居民医保")
+    app.selectbox(key="insured_region_code").select("230100（哈尔滨市）")
+    app.selectbox(key="treatment_region_code").select("110000（北京市）")
     app.button(key="calculate").click().run(timeout=10)
 
     warnings = "\n".join(item.value for item in app.warning)
 
     assert not app.exception
-    assert "没有找到" in warnings
+    assert "暂无规则" in warnings
     assert "calculation_result" not in app.session_state
+    assert not app.get("download_button")
+
+
+def test_expired_rule_is_labeled_and_hides_result(app: AppTest) -> None:
+    _fill_guangzhou_cross_province_case(app)
+    app.date_input(key="settlement_date").set_value("2027-01-01")
+    app.button(key="calculate").click().run(timeout=10)
+
+    warnings = "\n".join(item.value for item in app.warning)
+
+    assert not app.exception
+    assert "规则已失效" in warnings
+    assert "失效日期" in warnings
+    assert "calculation_result" not in app.session_state
+    assert not app.get("download_button")

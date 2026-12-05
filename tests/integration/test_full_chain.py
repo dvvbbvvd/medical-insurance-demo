@@ -42,6 +42,7 @@ def test_full_chain_search_calculate_export_and_history(
         "测算结果",
         "计算过程",
         "政策依据",
+        "规则缺口",
     ]
 
     history = HistoryRepository(tmp_path / "history.db")

@@ -1,8 +1,9 @@
-"""生成可离线下载和复核的三工作表报销测算单。"""
+"""生成可离线下载和复核的四工作表报销测算单。"""
 
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from io import BytesIO
 
 from openpyxl import Workbook
@@ -14,6 +15,7 @@ from medical_insurance.models import (
     CalculationResult,
     PolicyDocument,
     PolicyRule,
+    RuleGap,
 )
 
 DISCLAIMER = (
@@ -158,6 +160,11 @@ def _write_policy_sheet(
     document: PolicyDocument,
 ) -> None:
     _style_disclaimer(sheet)
+    payment_rate: int | float | str = (
+        float(rule.reimbursement_rate)
+        if rule.reimbursement_rate is not None
+        else "按支付段计算（见“计算过程”）"
+    )
     rows: list[tuple[str, int | float | str | None, str | None]] = [
         ("来源文档 ID", rule.source_document_id, None),
         ("规则 ID", rule.id, None),
@@ -177,7 +184,11 @@ def _write_policy_sheet(
         ("来源链接", document.source_url or "未注明", None),
         ("适用条件", _condition_text(document), None),
         ("起付线（元）", _yuan(rule.deductible_fen), _MONEY_FORMAT),
-        ("支付比例", float(rule.reimbursement_rate), "0.00%"),
+        (
+            "支付比例",
+            payment_rate,
+            "0.00%" if isinstance(payment_rate, int | float) else None,
+        ),
         (
             "年度限额（元）",
             _yuan(rule.annual_cap_fen) if rule.annual_cap_fen is not None else "未配置",
@@ -198,23 +209,69 @@ def _write_policy_sheet(
     sheet.freeze_panes = "A3"
 
 
+def _write_gaps_sheet(
+    sheet: Worksheet,
+    rule_gaps: Sequence[RuleGap],
+) -> None:
+    _style_disclaimer(sheet)
+    if not rule_gaps:
+        sheet["A3"] = "无规则缺口"
+        sheet["A3"].font = Font(bold=True)
+        return
+
+    headers = (
+        "地区代码",
+        "缺失字段",
+        "缺失条件",
+        "关联政策文档",
+        "说明",
+    )
+    for column, header in enumerate(headers, start=1):
+        cell = sheet.cell(row=3, column=column, value=header)
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill("solid", fgColor="1F4E78")
+        cell.border = _THIN_BORDER
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+
+    for row_number, gap in enumerate(rule_gaps, start=4):
+        values = (
+            gap.region_code,
+            "；".join(gap.missing_fields) or "—",
+            "；".join(gap.missing_conditions) or "—",
+            "；".join(gap.policy_document_ids) or "—",
+            gap.explanation,
+        )
+        for column, value in enumerate(values, start=1):
+            cell = sheet.cell(row=row_number, column=column, value=value)
+            cell.border = _THIN_BORDER
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+
+    widths = {"A": 14, "B": 28, "C": 32, "D": 28, "E": 58}
+    for column, width in widths.items():
+        sheet.column_dimensions[column].width = width
+    sheet.freeze_panes = "A4"
+
+
 def build_calculation_workbook(
     data: CalculationInput,
     result: CalculationResult,
     rule: PolicyRule,
     document: PolicyDocument,
+    rule_gaps: Sequence[RuleGap] = (),
 ) -> bytes:
-    """在内存中生成可复核的 xlsx，并返回下载字节。"""
+    """在内存中生成包含规则缺口说明的可复核 xlsx。"""
 
     workbook = Workbook()
     result_sheet = workbook.active
     result_sheet.title = "测算结果"
     steps_sheet = workbook.create_sheet("计算过程")
     policy_sheet = workbook.create_sheet("政策依据")
+    gaps_sheet = workbook.create_sheet("规则缺口")
 
     _write_result_sheet(result_sheet, data, result)
     _write_steps_sheet(steps_sheet, result)
     _write_policy_sheet(policy_sheet, rule, document)
+    _write_gaps_sheet(gaps_sheet, rule_gaps)
 
     workbook.properties.title = "异地就医医保报销测算单"
     workbook.properties.creator = "异地就医医保政策解读、检索与报销测算系统"

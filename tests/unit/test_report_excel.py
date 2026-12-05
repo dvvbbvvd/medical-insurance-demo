@@ -5,18 +5,41 @@ from openpyxl import load_workbook
 from medical_insurance.report_excel import build_calculation_workbook
 
 
-def test_workbook_contains_required_sheets_and_disclaimer(make_result_bundle) -> None:
+def test_workbook_contains_required_sheets_and_disclaimer(
+    make_result_bundle,
+    make_gap,
+) -> None:
     data, result, rule, document = make_result_bundle()
-    content = build_calculation_workbook(data, result, rule, document)
+    gap = make_gap(region_code="440100")
+    content = build_calculation_workbook(
+        data,
+        result,
+        rule,
+        document,
+        rule_gaps=[gap],
+    )
     workbook = load_workbook(BytesIO(content))
 
-    assert workbook.sheetnames == ["测算结果", "计算过程", "政策依据"]
+    assert workbook.sheetnames == [
+        "测算结果",
+        "计算过程",
+        "政策依据",
+        "规则缺口",
+    ]
     assert "课程演示" in workbook["测算结果"]["A1"].value
     exported_steps = [
         row[1].value for row in workbook["计算过程"].iter_rows(min_row=2)
     ]
     assert exported_steps == [step.name for step in result.steps]
     assert workbook["政策依据"]["B2"].value == rule.source_document_id
+    gap_values = [
+        cell.value
+        for row in workbook["规则缺口"].iter_rows()
+        for cell in row
+    ]
+    assert "440100" in gap_values
+    assert "deductible_fen" in gap_values
+    assert "政策正文尚未公布该项完整计算参数。" in gap_values
 
 
 def test_yuan_amounts_use_two_decimal_number_format(make_result_bundle) -> None:
