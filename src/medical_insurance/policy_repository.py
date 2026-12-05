@@ -214,6 +214,15 @@ class PolicyRepository:
 
     @staticmethod
     def _insert_rule(connection: sqlite3.Connection, rule: PolicyRule) -> None:
+        primary_evidence = rule.evidence[0] if rule.evidence else None
+        source_document_id = (
+            rule.source_document_id
+            or (primary_evidence.document_id if primary_evidence else "")
+        )
+        source_anchor = (
+            rule.source_anchor
+            or (primary_evidence.anchor if primary_evidence else "")
+        )
         connection.execute(
             """
             INSERT INTO policy_rules (
@@ -226,13 +235,21 @@ class PolicyRepository:
             """,
             (
                 rule.id,
-                rule.source_document_id,
-                rule.source_anchor,
+                source_document_id,
+                source_anchor,
                 rule.insured_region_code,
                 rule.treatment_region_code,
                 rule.insurance_type.value,
                 rule.person_category.value,
-                rule.filing_type.value,
+                (
+                    rule.filing_type.value
+                    if rule.filing_type is not None
+                    else (
+                        rule.filing_scenario.value
+                        if rule.filing_scenario is not None
+                        else ""
+                    )
+                ),
                 rule.hospital_level.value,
                 rule.effective_from.isoformat(),
                 rule.effective_to.isoformat() if rule.effective_to else None,

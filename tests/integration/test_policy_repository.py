@@ -87,6 +87,25 @@ def test_repository_lists_imported_regions_and_rule_gaps(tmp_path: Path) -> None
     assert [gap.region_code for gap in repository.list_rule_gaps()] == ["440100"]
 
 
+def test_canonical_rule_without_legacy_fields_round_trips(tmp_path: Path) -> None:
+    package = load_fixture_package()
+    canonical_rule = package.rules[0].model_copy(
+        update={
+            "filing_type": None,
+            "source_document_id": "",
+            "source_anchor": "",
+            "insured_region_code": "",
+            "treatment_region_code": "",
+        }
+    )
+    package = package.model_copy(update={"rules": [canonical_rule]})
+    repository = PolicyRepository(tmp_path / "canonical-rule.db")
+
+    repository.import_package(package)
+
+    assert repository.list_rules() == [canonical_rule]
+
+
 def test_pending_effective_date_survives_repository_round_trip(
     tmp_path: Path,
     make_document,

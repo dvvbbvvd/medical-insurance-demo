@@ -212,3 +212,41 @@ def test_loader_rejects_rule_backed_by_pending_effective_date(
         match="规则 .*不能以待核验生效日期的政策为依据",
     ):
         load_policy_package(package / "policies", package / "rules")
+
+
+def test_loader_accepts_canonical_rule_without_legacy_region_fields(
+    tmp_path: Path,
+) -> None:
+    package = copy_package(tmp_path)
+    rule_path = package / "rules" / "valid.json"
+    rule_data = load_json(rule_path)
+    assert isinstance(rule_data, list)
+    legacy_fields = ("insured_region_code", "treatment_region_code")
+    for field in legacy_fields:
+        rule_data[0].pop(field)
+    save_json(rule_path, rule_data)
+
+    loaded = load_policy_package(package / "policies", package / "rules")
+
+    assert loaded.rules[0].region_code == "440100"
+    assert loaded.rules[0].insured_region_code == ""
+    assert loaded.rules[0].treatment_region_code == ""
+
+
+def test_loader_accepts_canonical_rule_without_legacy_source_fields(
+    tmp_path: Path,
+) -> None:
+    package = copy_package(tmp_path)
+    rule_path = package / "rules" / "valid.json"
+    rule_data = load_json(rule_path)
+    assert isinstance(rule_data, list)
+    legacy_fields = ("source_document_id", "source_anchor")
+    for field in legacy_fields:
+        rule_data[0].pop(field)
+    save_json(rule_path, rule_data)
+
+    loaded = load_policy_package(package / "policies", package / "rules")
+
+    assert loaded.rules[0].source_document_id == ""
+    assert loaded.rules[0].source_anchor == ""
+    assert loaded.rules[0].evidence[0].document_id == "guangdong-cross-province-fixture"

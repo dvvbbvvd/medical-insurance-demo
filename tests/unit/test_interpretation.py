@@ -29,6 +29,34 @@ def test_related_rules_are_traceable(make_document, make_rule) -> None:
     }
 
 
+def test_canonical_rule_uses_evidence_as_traceable_source(
+    make_document,
+    make_rule,
+) -> None:
+    document = make_document()
+    rule = make_rule(
+        source_document_id="",
+        source_anchor="",
+        evidence=[
+            RuleEvidence(
+                evidence_id="deductible",
+                document_id=document.id,
+                anchor="filing-long-term",
+                supports=["deductible_fen"],
+                quoted_text="具体材料以演示政策为准",
+                derivation="测试夹具",
+                checked_by="A",
+                checked_at="2026-12-05",
+            )
+        ],
+    )
+
+    view = render_interpretation(document, [rule])
+
+    assert view.related_rules[0].rule_id == rule.id
+    assert view.related_rules[0].source_anchor == "filing-long-term"
+
+
 def test_validated_points_keep_their_fixed_sections(make_document) -> None:
     document = make_document(
         interpretation=PolicyInterpretation(

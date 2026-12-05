@@ -86,6 +86,28 @@ def test_policy_sheet_contains_source_and_conditions(make_result_bundle) -> None
     assert "课程演示" in sheet["A1"].value
 
 
+def test_policy_sheet_uses_loaded_document_for_canonical_rule(
+    make_result_bundle,
+) -> None:
+    data, result, rule, document = make_result_bundle()
+    canonical_rule = rule.model_copy(
+        update={"source_document_id": "", "source_anchor": ""}
+    )
+
+    workbook = load_workbook(
+        BytesIO(
+            build_calculation_workbook(
+                data,
+                result,
+                canonical_rule,
+                document,
+            )
+        )
+    )
+
+    assert workbook["政策依据"]["B2"].value == document.id
+
+
 def test_policy_sheet_marks_pending_effective_date(
     make_result_bundle,
 ) -> None:

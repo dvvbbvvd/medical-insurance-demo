@@ -166,7 +166,7 @@ def _write_policy_sheet(
         else "按支付段计算（见“计算过程”）"
     )
     rows: list[tuple[str, int | float | str | None, str | None]] = [
-        ("来源文档 ID", rule.source_document_id, None),
+        ("来源文档 ID", document.id, None),
         ("规则 ID", rule.id, None),
         ("政策标题", document.title, None),
         ("政策文号", document.document_number or "未注明", None),

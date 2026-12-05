@@ -164,12 +164,18 @@ def _validate_policy_package(
         origin = rule_files.get(rule.id)
         context = f"{origin}: " if origin else ""
 
-        if rule.insured_region_code not in manifest_regions:
+        if (
+            rule.insured_region_code
+            and rule.insured_region_code not in manifest_regions
+        ):
             raise ValueError(
                 f"{context}规则 {rule.id} 的参保地 {rule.insured_region_code} "
                 "未列在 manifest.regions"
             )
-        if rule.treatment_region_code not in manifest_regions:
+        if (
+            rule.treatment_region_code
+            and rule.treatment_region_code not in manifest_regions
+        ):
             raise ValueError(
                 f"{context}规则 {rule.id} 的就医地 {rule.treatment_region_code} "
                 "未列在 manifest.regions"
@@ -192,19 +198,22 @@ def _validate_policy_package(
                     f"不能使用省级代码 {region.code} 代替城市"
                 )
 
-        document = documents_by_id.get(rule.source_document_id)
-        if document is None:
-            raise ValueError(
-                f"{context}规则 {rule.id} 引用了不存在的政策文档 "
-                f"{rule.source_document_id}"
-            )
+        rule_documents: dict[str, PolicyDocument] = {}
+        if rule.source_document_id or rule.source_anchor:
+            document = documents_by_id.get(rule.source_document_id)
+            if document is None:
+                raise ValueError(
+                    f"{context}规则 {rule.id} 引用了不存在的政策文档 "
+                    f"{rule.source_document_id}"
+                )
 
-        anchors = {section.anchor for section in document.sections}
-        if rule.source_anchor not in anchors:
-            raise ValueError(
-                f"{context}规则 {rule.id} 引用了不存在的 anchor "
-                f"{rule.source_anchor}"
-            )
+            anchors = {section.anchor for section in document.sections}
+            if rule.source_anchor not in anchors:
+                raise ValueError(
+                    f"{context}规则 {rule.id} 引用了不存在的 anchor "
+                    f"{rule.source_anchor}"
+                )
+            rule_documents[document.id] = document
 
         for evidence in rule.evidence:
             evidence_document = documents_by_id.get(evidence.document_id)
@@ -227,21 +236,32 @@ def _validate_policy_package(
                     f"{context}规则 {rule.id} 的证据 {evidence.evidence_id} "
                     "的 quoted_text 不是引用段落的子串"
                 )
+            rule_documents[evidence_document.id] = evidence_document
 
-        if document.effective_from is None:
+        if not rule_documents:
             raise ValueError(
-                f"{context}规则 {rule.id} 不能以待核验生效日期的政策为依据"
+                f"{context}规则 {rule.id} 必须提供来源政策或字段级证据"
             )
-        if rule.effective_from < document.effective_from:
-            raise ValueError(f"{context}规则 {rule.id} 的生效日期早于来源政策")
-        if (
-            document.effective_to is not None
-            and (
-                rule.effective_to is None
-                or rule.effective_to > document.effective_to
-            )
-        ):
-            raise ValueError(f"{context}规则 {rule.id} 的失效日期晚于来源政策")
+
+        for document in rule_documents.values():
+            if document.effective_from is None:
+                raise ValueError(
+                    f"{context}规则 {rule.id} 不能以待核验生效日期的政策为依据"
+                )
+            if rule.effective_from < document.effective_from:
+                raise ValueError(
+                    f"{context}规则 {rule.id} 的生效日期早于来源政策"
+                )
+            if (
+                document.effective_to is not None
+                and (
+                    rule.effective_to is None
+                    or rule.effective_to > document.effective_to
+                )
+            ):
+                raise ValueError(
+                    f"{context}规则 {rule.id} 的失效日期晚于来源政策"
+                )
 
     for document in package.documents:
         cited_anchors = cited_anchors_by_document.get(document.id, set())

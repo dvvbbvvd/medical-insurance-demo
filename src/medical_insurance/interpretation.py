@@ -55,6 +55,27 @@ def _section_texts(points: Sequence[InterpretationPoint]) -> list[str]:
     return [point.text for point in points]
 
 
+def _rule_source_anchor(
+    rule: PolicyRule,
+    document: PolicyDocument,
+    anchors: set[str],
+) -> str | None:
+    if (
+        rule.source_document_id == document.id
+        and rule.source_anchor in anchors
+    ):
+        return rule.source_anchor
+    return next(
+        (
+            evidence.anchor
+            for evidence in rule.evidence
+            if evidence.document_id == document.id
+            and evidence.anchor in anchors
+        ),
+        None,
+    )
+
+
 def render_interpretation(
     document: PolicyDocument,
     rules: Sequence[PolicyRule],
@@ -63,22 +84,25 @@ def render_interpretation(
 
     interpretation = document.interpretation or PolicyInterpretation()
     anchors = {section.anchor for section in document.sections}
-    related_rules = [
-        RelatedRule(
-            rule_id=rule.id,
-            source_anchor=rule.source_anchor,
-            deductible_fen=rule.deductible_fen,
-            reimbursement_rate=rule.reimbursement_rate,
-            payment_tiers=rule.payment_tiers,
-            rate_adjustment_points=rule.rate_adjustment_points,
-            annual_cap_fen=rule.annual_cap_fen,
-            effective_from=rule.effective_from,
-            effective_to=rule.effective_to,
-            version=rule.version,
+    related_rules = []
+    for rule in rules:
+        source_anchor = _rule_source_anchor(rule, document, anchors)
+        if source_anchor is None:
+            continue
+        related_rules.append(
+            RelatedRule(
+                rule_id=rule.id,
+                source_anchor=source_anchor,
+                deductible_fen=rule.deductible_fen,
+                reimbursement_rate=rule.reimbursement_rate,
+                payment_tiers=rule.payment_tiers,
+                rate_adjustment_points=rule.rate_adjustment_points,
+                annual_cap_fen=rule.annual_cap_fen,
+                effective_from=rule.effective_from,
+                effective_to=rule.effective_to,
+                version=rule.version,
+            )
         )
-        for rule in rules
-        if rule.source_document_id == document.id and rule.source_anchor in anchors
-    ]
 
     return InterpretationView(
         applicable_conditions=_section_texts(
