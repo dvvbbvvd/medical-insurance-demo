@@ -1,6 +1,74 @@
 import pytest
 
-from medical_insurance.rules import match_policy_rule
+from medical_insurance.regions import RegionCatalog
+from medical_insurance.rules import RuleMatchStatus, match_policy_rule
+
+
+def test_cross_province_rule_does_not_match_within_province(
+    make_input, make_rule, region_catalog: RegionCatalog
+) -> None:
+    rule = make_rule(treatment_scope="cross_province")
+    data = make_input(insured_region_code="440100", treatment_region_code="440100")
+
+    result = match_policy_rule(data, [rule], [], region_catalog)
+
+    assert result.status is RuleMatchStatus.not_found
+
+
+def test_hospital_level_all_matches_tertiary(
+    make_input, make_rule, region_catalog: RegionCatalog
+) -> None:
+    rule = make_rule(hospital_level="all")
+    data = make_input(
+        insured_region_code="440100",
+        treatment_region_code="320100",
+    )
+
+    assert match_policy_rule(data, [rule], [], region_catalog).rule is rule
+
+
+def test_exact_hospital_level_wins_before_version(
+    make_input, make_rule, region_catalog: RegionCatalog
+) -> None:
+    exact_rule = make_rule(
+        id="exact-tertiary",
+        hospital_level="tertiary",
+        version="1.0.0",
+    )
+    all_rule = make_rule(
+        id="all-hospitals-newer-version",
+        hospital_level="all",
+        version="9.0.0",
+    )
+    data = make_input(
+        insured_region_code="440100",
+        treatment_region_code="320100",
+        hospital_level="tertiary",
+    )
+
+    result = match_policy_rule(data, [all_rule, exact_rule], [], region_catalog)
+
+    assert result.rule is exact_rule
+
+
+def test_rule_gap_returns_condition_insufficient(
+    make_input, make_gap, region_catalog: RegionCatalog
+) -> None:
+    result = match_policy_rule(
+        make_input(insured_region_code="320100"),
+        [],
+        [
+            make_gap(
+                region_code="320100",
+                missing_fields=["payment_tiers[0].rate"],
+            )
+        ],
+        region_catalog,
+    )
+
+    assert result.status is RuleMatchStatus.condition_insufficient
+    assert result.gap is not None
+    assert result.gap.missing_fields == ["payment_tiers[0].rate"]
 
 
 def test_effective_from_is_inclusive_and_effective_to_is_exclusive(

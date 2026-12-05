@@ -16,11 +16,13 @@ from medical_insurance.models import (
     PolicyInterpretation,
     PolicyRule,
     PolicySection,
+    RuleGap,
     SearchUnit,
     SplitName,
 )
 from medical_insurance.policy_loader import load_policy_package
 from medical_insurance.policy_repository import PolicyRepository
+from medical_insurance.regions import RegionCatalog
 from medical_insurance.search import PolicySearchService
 from medical_insurance.text_processing import normalize_text
 
@@ -228,12 +230,34 @@ def make_rule() -> Callable[..., PolicyRule]:
             "effective_from": "2026-01-01",
             "effective_to": None,
             "version": "1.0.0",
+            "region_code": "440100",
             "notes": "虚构演示规则",
         }
         values.update(overrides)
         return PolicyRule.model_validate(values)
 
     return factory
+
+
+@pytest.fixture
+def make_gap() -> Callable[..., RuleGap]:
+    def factory(**overrides: object) -> RuleGap:
+        values: dict[str, object] = {
+            "region_code": "440100",
+            "policy_document_ids": ["demo-filing"],
+            "missing_fields": ["deductible_fen"],
+            "missing_conditions": [],
+            "explanation": "政策正文尚未公布该项完整计算参数。",
+        }
+        values.update(overrides)
+        return RuleGap.model_validate(values)
+
+    return factory
+
+
+@pytest.fixture
+def region_catalog() -> RegionCatalog:
+    return RegionCatalog.from_file(Path("data/catalog/regions.json"))
 
 
 @pytest.fixture
