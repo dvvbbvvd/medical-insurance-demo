@@ -1,14 +1,29 @@
 from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
+from medical_insurance.calculator import calculate_reimbursement_range
 from medical_insurance.history import (
     HistoryRepository,
     SessionHistoryRepository,
     SQLiteHistoryRepository,
     create_history_repository,
 )
+from medical_insurance.models import ReimbursementRange
 from medical_insurance.policy_loader import load_policy_package
 from medical_insurance.policy_repository import PolicyRepository
+
+
+def _make_range_bundle(make_input, make_rule, make_document):
+    data = make_input()
+    high = make_rule(id="range-high", reimbursement_rate="0.90")
+    low = make_rule(id="range-low", reimbursement_rate="0.60")
+    result = calculate_reimbursement_range(
+        data,
+        [high, low],
+        {"demo-filing": make_document()},
+        missing_conditions=["缴费档次"],
+    )
+    return data, result, high, make_document()
 
 
 def test_history_round_trip_and_clear(tmp_path, make_result_bundle) -> None:
@@ -22,6 +37,55 @@ def test_history_round_trip_and_clear(tmp_path, make_result_bundle) -> None:
     assert records[0].result.basic_payment_fen == result.basic_payment_fen
     repo.delete(record_id)
     assert repo.list_records() == []
+
+
+def test_range_history_round_trip_keeps_candidates_and_amounts(
+    tmp_path,
+    make_input,
+    make_rule,
+    make_document,
+) -> None:
+    data, result, high, document = _make_range_bundle(
+        make_input,
+        make_rule,
+        make_document,
+    )
+    repo = HistoryRepository(tmp_path / "demo.db")
+
+    repo.save(data, result, high, document)
+
+    record = repo.list_records()[0]
+    assert isinstance(record.result, ReimbursementRange)
+    assert [candidate.rule_id for candidate in record.result.candidate_results] == [
+        "range-high",
+        "range-low",
+    ]
+    assert record.result.fund_payment_min_fen == 21_000
+    assert record.result.fund_payment_max_fen == 31_500
+    assert record.result.personal_total_min_fen == 68_500
+    assert record.result.personal_total_max_fen == 79_000
+    assert record.rule_snapshot is not None
+    assert record.rule_snapshot.id == "range-high"
+
+
+def test_session_history_round_trip_keeps_range_result(
+    make_input,
+    make_rule,
+    make_document,
+) -> None:
+    data, result, high, document = _make_range_bundle(
+        make_input,
+        make_rule,
+        make_document,
+    )
+    namespace: dict[str, object] = {}
+    repo = SessionHistoryRepository(namespace)
+
+    repo.save(data, result, high, document)
+
+    record = repo.list_records()[0]
+    assert isinstance(record.result, ReimbursementRange)
+    assert record.result.candidate_results[1].result.personal_total_fen == 79_000
 
 
 def test_history_schema_has_no_question_or_identity_columns(tmp_path) -> None:

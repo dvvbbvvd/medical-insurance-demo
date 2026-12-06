@@ -2,6 +2,7 @@ from io import BytesIO
 
 from openpyxl import load_workbook
 
+from medical_insurance.calculator import calculate_reimbursement_range
 from medical_insurance.report_excel import build_calculation_workbook
 
 
@@ -54,6 +55,8 @@ def test_yuan_amounts_use_two_decimal_number_format(make_result_bundle) -> None:
     assert sheet["B4"].number_format == "0.00"
     assert sheet["A12"].value == "基本医保支付（元）"
     assert sheet["B12"].value == result.basic_payment_fen / 100
+    assert sheet["A2"].value == "本年度第几次住院"
+    assert sheet["B2"].value == data.hospitalization_sequence
 
 
 def test_exported_steps_preserve_formula_and_trace(make_result_bundle) -> None:
@@ -68,6 +71,52 @@ def test_exported_steps_preserve_formula_and_trace(make_result_bundle) -> None:
     assert sheet["D2"].value == first.formula
     assert sheet["E2"].value == first.output_fen
     assert sheet["G2"].value == first.rule_id
+
+
+def test_range_workbook_contains_candidate_sheet_after_summary(
+    make_input,
+    make_rule,
+    make_document,
+) -> None:
+    data = make_input()
+    high = make_rule(id="range-high", reimbursement_rate="0.90")
+    low = make_rule(id="range-low", reimbursement_rate="0.60")
+    document = make_document()
+    result = calculate_reimbursement_range(
+        data,
+        [high, low],
+        {"demo-filing": document},
+        missing_conditions=["缴费档次"],
+    )
+
+    workbook = load_workbook(
+        BytesIO(
+            build_calculation_workbook(
+                data,
+                result,
+                rule=high,
+                document=document,
+                documents={"demo-filing": document},
+            )
+        )
+    )
+
+    assert workbook.sheetnames == [
+        "测算结果",
+        "候选范围",
+        "计算过程",
+        "政策依据",
+        "规则缺口",
+    ]
+    candidate_values = [
+        cell.value
+        for row in workbook["候选范围"].iter_rows()
+        for cell in row
+    ]
+    assert "range-high" in candidate_values
+    assert "range-low" in candidate_values
+    assert 315.0 in candidate_values
+    assert 210.0 in candidate_values
 
 
 def test_policy_sheet_contains_source_and_conditions(make_result_bundle) -> None:

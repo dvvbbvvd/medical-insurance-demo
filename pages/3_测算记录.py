@@ -17,6 +17,7 @@ import streamlit as st
 import medical_insurance.ui.runtime as runtime
 from medical_insurance.config import DEMO_DISCLAIMER, HISTORY_STORAGE_MODE
 from medical_insurance.history import create_history_repository
+from medical_insurance.models import ReimbursementRange
 from medical_insurance.ui.formatting import format_fen
 from medical_insurance.ui.runtime import RuntimeUnavailable, get_runtime
 
@@ -74,15 +75,32 @@ if not records:
     st.markdown("[前往报销测算](2_报销测算)")
     st.stop()
 
+
+def _fund_payment_text(result) -> str:
+    if isinstance(result, ReimbursementRange):
+        return (
+            f"{format_fen(result.fund_payment_min_fen)} – "
+            f"{format_fen(result.fund_payment_max_fen)}"
+        )
+    return format_fen(result.basic_payment_fen)
+
+
+def _personal_total_text(result) -> str:
+    if isinstance(result, ReimbursementRange):
+        return (
+            f"{format_fen(result.personal_total_min_fen)} – "
+            f"{format_fen(result.personal_total_max_fen)}"
+        )
+    return format_fen(result.personal_total_fen)
+
+
 st.markdown("### 历史概览")
 st.dataframe(
     pd.DataFrame(
         [
             {
                 "记录 ID": record.record_id,
-                "个人负担合计（元）": format_fen(
-                    record.result.personal_total_fen
-                ),
+                "个人负担合计（元）": _personal_total_text(record.result),
                 "保存时间（本地）": record.created_at
                 .astimezone()
                 .strftime("%Y-%m-%d %H:%M:%S"),
@@ -93,9 +111,7 @@ st.dataframe(
                     f"{record.data.filing_type.value}"
                 ),
                 "医疗总费用（元）": format_fen(record.data.total_cost_fen),
-                "基本医保支付（元）": format_fen(
-                    record.result.basic_payment_fen
-                ),
+                "基本医保支付（元）": _fund_payment_text(record.result),
                 "规则 ID": record.rule_id,
             }
             for record in records
@@ -109,6 +125,12 @@ st.markdown("### 单条删除")
 for record in records:
     detail_column, action_column = st.columns([5, 1])
     with detail_column:
+        personal_total = _personal_total_text(record.result)
+        result_kind = (
+            "范围估算"
+            if isinstance(record.result, ReimbursementRange)
+            else "精确估算"
+        )
         st.markdown(
             f"记录 **#{record.record_id}** · "
             f"{record.data.settlement_date.isoformat()} · "
@@ -116,9 +138,59 @@ for record in records:
             f"{record.data.treatment_region_code} · "
             f"{record.data.person_category.value} · "
             f"{record.data.filing_type.value} · "
-            f"个人负担 **{format_fen(record.result.personal_total_fen)}** · "
+            f"{result_kind} · "
+            f"个人负担 **{personal_total}** · "
             f"规则 `{record.rule_id}`"
         )
+        if isinstance(record.result, ReimbursementRange):
+            with st.expander("查看保存时的候选规则明细"):
+                st.markdown(
+                    f"**基金预计支付：** "
+                    f"{format_fen(record.result.fund_payment_min_fen)} – "
+                    f"{format_fen(record.result.fund_payment_max_fen)}"
+                )
+                st.markdown(
+                    f"**个人负担预计：** "
+                    f"{format_fen(record.result.personal_total_min_fen)} – "
+                    f"{format_fen(record.result.personal_total_max_fen)}"
+                )
+                st.dataframe(
+                    pd.DataFrame(
+                        [
+                            {
+                                "候选规则 ID": candidate.rule_id,
+                                "年龄下限": (
+                                    candidate.rule.age_min
+                                    if candidate.rule.age_min is not None
+                                    else "不限"
+                                ),
+                                "年龄上限": (
+                                    candidate.rule.age_max
+                                    if candidate.rule.age_max is not None
+                                    else "不限"
+                                ),
+                                "缴费档次": (
+                                    candidate.rule.contribution_tier or "不限"
+                                ),
+                                "退休批次": (
+                                    candidate.rule.retirement_batch or "不限"
+                                ),
+                                "医院子类型": (
+                                    candidate.rule.hospital_subtype or "不限"
+                                ),
+                                "基金支付（元）": format_fen(
+                                    candidate.result.basic_payment_fen
+                                ),
+                                "个人负担（元）": format_fen(
+                                    candidate.result.personal_total_fen
+                                ),
+                            }
+                            for candidate in record.result.candidate_results
+                        ]
+                    ),
+                    hide_index=True,
+                    width="stretch",
+                )
     with action_column:
         if st.button(
             "删除",

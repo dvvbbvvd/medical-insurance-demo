@@ -299,6 +299,17 @@ def test_range_estimated_shows_fund_and_personal_ranges(app: AppTest) -> None:
     assert "基本医保基金估算支付" not in markdown_text
 
 
+def test_range_result_exports_workbook_and_saves_history(app: AppTest) -> None:
+    _fill_shanghai_age_range_case(app)
+    app.button(key="calculate").click().run(timeout=10)
+
+    history = app.session_state["medical_insurance_history"]
+    assert isinstance(history[0].result, ReimbursementRange)
+    assert app.session_state["history_record_id"] == 1
+    assert app.session_state["history_save_error"] is None
+    assert len(app.get("download_button")) == 1
+
+
 def test_range_lists_candidate_rules_and_missing_condition(
     app: AppTest,
 ) -> None:

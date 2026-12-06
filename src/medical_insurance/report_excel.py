@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from io import BytesIO
 
 from openpyxl import Workbook
@@ -15,6 +15,7 @@ from medical_insurance.models import (
     CalculationResult,
     PolicyDocument,
     PolicyRule,
+    ReimbursementRange,
     RuleGap,
 )
 
@@ -65,6 +66,8 @@ def _write_result_sheet(
     result: CalculationResult,
 ) -> None:
     _style_disclaimer(sheet)
+    sheet["A2"] = "本年度第几次住院"
+    sheet["B2"] = data.hospitalization_sequence
     sheet["A3"] = "结算日期"
     sheet["B3"] = data.settlement_date.isoformat()
     rows: list[tuple[str, int | float | str, str | None]] = [
@@ -116,6 +119,93 @@ def _write_result_sheet(
     sheet.freeze_panes = "A3"
 
 
+def _write_range_result_sheet(
+    sheet: Worksheet,
+    data: CalculationInput,
+    result: ReimbursementRange,
+) -> None:
+    _style_disclaimer(sheet)
+    rows: list[tuple[str, int | float | str]] = [
+        ("本年度第几次住院", data.hospitalization_sequence),
+        ("结算日期", data.settlement_date.isoformat()),
+        ("医疗总费用（元）", _yuan(data.total_cost_fen)),
+        ("基金预计支付下限（元）", _yuan(result.fund_payment_min_fen)),
+        ("基金预计支付上限（元）", _yuan(result.fund_payment_max_fen)),
+        ("个人负担预计下限（元）", _yuan(result.personal_total_min_fen)),
+        ("个人负担预计上限（元）", _yuan(result.personal_total_max_fen)),
+        ("未定条件", "；".join(result.missing_conditions) or "无"),
+        ("测算提示", "；".join(result.warnings) or "无"),
+    ]
+    for row_number, (label, value) in enumerate(rows, start=2):
+        sheet.cell(row=row_number, column=1, value=label)
+        cell = sheet.cell(row=row_number, column=2, value=value)
+        if isinstance(value, float):
+            cell.number_format = _MONEY_FORMAT
+
+    _style_key_value_rows(sheet, len(rows) + 1)
+    sheet.column_dimensions["A"].width = 30
+    sheet.column_dimensions["B"].width = 52
+    sheet.freeze_panes = "A3"
+
+
+def _write_candidates_sheet(
+    sheet: Worksheet,
+    result: ReimbursementRange,
+) -> None:
+    _style_disclaimer(sheet)
+    headers = (
+        "规则 ID",
+        "年龄下限",
+        "年龄上限",
+        "缴费档次",
+        "退休批次",
+        "医院子类型",
+        "基金支付（元）",
+        "个人负担（元）",
+        "规则版本",
+    )
+    for column, header in enumerate(headers, start=1):
+        cell = sheet.cell(row=3, column=column, value=header)
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill("solid", fgColor="1F4E78")
+        cell.border = _THIN_BORDER
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+
+    for row_number, candidate in enumerate(result.candidate_results, start=4):
+        values = (
+            candidate.rule_id,
+            candidate.rule.age_min if candidate.rule.age_min is not None else "不限",
+            candidate.rule.age_max if candidate.rule.age_max is not None else "不限",
+            candidate.rule.contribution_tier or "不限",
+            candidate.rule.retirement_batch or "不限",
+            candidate.rule.hospital_subtype or "不限",
+            _yuan(candidate.result.basic_payment_fen),
+            _yuan(candidate.result.personal_total_fen),
+            candidate.rule.version,
+        )
+        for column, value in enumerate(values, start=1):
+            cell = sheet.cell(row=row_number, column=column, value=value)
+            cell.border = _THIN_BORDER
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+            if column in {7, 8}:
+                cell.number_format = _MONEY_FORMAT
+
+    widths = {
+        "A": 34,
+        "B": 12,
+        "C": 12,
+        "D": 18,
+        "E": 18,
+        "F": 20,
+        "G": 18,
+        "H": 18,
+        "I": 16,
+    }
+    for column, width in widths.items():
+        sheet.column_dimensions[column].width = width
+    sheet.freeze_panes = "A4"
+
+
 def _input_values_text(input_values: dict[str, int | str]) -> str:
     return json.dumps(input_values, ensure_ascii=False, sort_keys=True)
 
@@ -143,6 +233,64 @@ def _write_steps_sheet(sheet: Worksheet, result: CalculationResult) -> None:
     for column, width in widths.items():
         sheet.column_dimensions[column].width = width
     sheet.freeze_panes = "B2"
+
+
+def _write_range_steps_sheet(
+    sheet: Worksheet,
+    result: ReimbursementRange,
+) -> None:
+    _style_disclaimer(sheet)
+    headers = (
+        "候选规则 ID",
+        "步骤序号",
+        "计算步骤",
+        "输入参数",
+        "公式",
+        "输出（分）",
+        "输出（元）",
+        "证据规则 ID",
+    )
+    for column, header in enumerate(headers, start=1):
+        cell = sheet.cell(row=3, column=column, value=header)
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill("solid", fgColor="1F4E78")
+        cell.border = _THIN_BORDER
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+
+    row_number = 4
+    for candidate in result.candidate_results:
+        for step_number, step in enumerate(candidate.result.steps, start=1):
+            values = (
+                candidate.rule_id,
+                step_number,
+                step.name,
+                _input_values_text(step.input_values),
+                step.formula,
+                step.output_fen,
+                _yuan(step.output_fen) if step.output_fen is not None else None,
+                step.rule_id,
+            )
+            for column, value in enumerate(values, start=1):
+                cell = sheet.cell(row=row_number, column=column, value=value)
+                cell.border = _THIN_BORDER
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+                if column == 7 and value is not None:
+                    cell.number_format = _MONEY_FORMAT
+            row_number += 1
+
+    widths = {
+        "A": 34,
+        "B": 10,
+        "C": 18,
+        "D": 42,
+        "E": 34,
+        "F": 16,
+        "G": 16,
+        "H": 28,
+    }
+    for column, width in widths.items():
+        sheet.column_dimensions[column].width = width
+    sheet.freeze_panes = "A4"
 
 
 def _condition_text(document: PolicyDocument) -> str:
@@ -258,25 +406,131 @@ def _write_gaps_sheet(
     sheet.freeze_panes = "A4"
 
 
+def _write_range_policy_sheet(
+    sheet: Worksheet,
+    result: ReimbursementRange,
+    documents: Mapping[str, PolicyDocument],
+) -> None:
+    _style_disclaimer(sheet)
+    headers = (
+        "候选规则 ID",
+        "来源文档 ID",
+        "政策标题",
+        "政策文号",
+        "规则有效期",
+        "来源链接",
+        "适用条件",
+        "政策数据版本",
+        "字段证据原文",
+    )
+    for column, header in enumerate(headers, start=1):
+        cell = sheet.cell(row=3, column=column, value=header)
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill("solid", fgColor="1F4E78")
+        cell.border = _THIN_BORDER
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+
+    row_number = 4
+    for candidate in result.candidate_results:
+        document_ids = list(
+            dict.fromkeys(
+                document_id
+                for document_id in (
+                    candidate.rule.source_document_id,
+                    *(
+                        evidence.document_id
+                        for evidence in candidate.rule.evidence
+                    ),
+                )
+                if document_id
+            )
+        )
+        if not document_ids:
+            document_ids = [""]
+        for document_id in document_ids:
+            document = documents.get(document_id)
+            evidence_text = "；".join(
+                evidence.quoted_text
+                for evidence in candidate.rule.evidence
+                if evidence.document_id == document_id
+            )
+            values = (
+                candidate.rule_id,
+                document_id or "未关联",
+                document.title if document is not None else "文档快照未提供",
+                (
+                    document.document_number or "未注明"
+                    if document is not None
+                    else "未提供"
+                ),
+                (
+                    f"{candidate.rule.effective_from.isoformat()} 至 "
+                    f"{candidate.rule.effective_to.isoformat()}"
+                    if candidate.rule.effective_to is not None
+                    else f"{candidate.rule.effective_from.isoformat()} 起"
+                ),
+                document.source_url or "未注明" if document is not None else "未提供",
+                _condition_text(document) if document is not None else "未提供",
+                document.version if document is not None else "未提供",
+                evidence_text or "未提供",
+            )
+            for column, value in enumerate(values, start=1):
+                cell = sheet.cell(row=row_number, column=column, value=value)
+                cell.border = _THIN_BORDER
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+            row_number += 1
+
+    widths = {
+        "A": 34,
+        "B": 24,
+        "C": 36,
+        "D": 22,
+        "E": 28,
+        "F": 48,
+        "G": 34,
+        "H": 18,
+        "I": 56,
+    }
+    for column, width in widths.items():
+        sheet.column_dimensions[column].width = width
+    sheet.freeze_panes = "A4"
+
+
 def build_calculation_workbook(
     data: CalculationInput,
-    result: CalculationResult,
-    rule: PolicyRule,
-    document: PolicyDocument,
+    result: CalculationResult | ReimbursementRange,
+    rule: PolicyRule | None = None,
+    document: PolicyDocument | None = None,
     rule_gaps: Sequence[RuleGap] = (),
+    documents: Mapping[str, PolicyDocument] | None = None,
 ) -> bytes:
-    """在内存中生成包含规则缺口说明的可复核 xlsx。"""
+    """在内存中生成单结果或候选范围的复核工作簿。"""
 
     workbook = Workbook()
     result_sheet = workbook.active
     result_sheet.title = "测算结果"
-    steps_sheet = workbook.create_sheet("计算过程")
-    policy_sheet = workbook.create_sheet("政策依据")
-    gaps_sheet = workbook.create_sheet("规则缺口")
+    if isinstance(result, ReimbursementRange):
+        candidates_sheet = workbook.create_sheet("候选范围")
+        steps_sheet = workbook.create_sheet("计算过程")
+        policy_sheet = workbook.create_sheet("政策依据")
+        gaps_sheet = workbook.create_sheet("规则缺口")
+        candidate_documents = dict(documents or {})
+        if document is not None:
+            candidate_documents.setdefault(document.id, document)
+        _write_range_result_sheet(result_sheet, data, result)
+        _write_candidates_sheet(candidates_sheet, result)
+        _write_range_steps_sheet(steps_sheet, result)
+        _write_range_policy_sheet(policy_sheet, result, candidate_documents)
+    else:
+        if rule is None or document is None:
+            raise ValueError("单结果工作簿必须提供规则和政策文档")
+        steps_sheet = workbook.create_sheet("计算过程")
+        policy_sheet = workbook.create_sheet("政策依据")
+        gaps_sheet = workbook.create_sheet("规则缺口")
+        _write_result_sheet(result_sheet, data, result)
+        _write_steps_sheet(steps_sheet, result)
+        _write_policy_sheet(policy_sheet, rule, document)
 
-    _write_result_sheet(result_sheet, data, result)
-    _write_steps_sheet(steps_sheet, result)
-    _write_policy_sheet(policy_sheet, rule, document)
     _write_gaps_sheet(gaps_sheet, rule_gaps)
 
     workbook.properties.title = "异地就医医保报销测算单"

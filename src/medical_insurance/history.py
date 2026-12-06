@@ -9,20 +9,22 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Protocol
 
-from pydantic import Field, field_validator
+from pydantic import Field, TypeAdapter, field_validator
 
 from medical_insurance.config import HISTORY_STORAGE_MODE
 from medical_insurance.database import connect, initialize_database
 from medical_insurance.models import (
     CalculationInput,
-    CalculationResult,
     DomainModel,
+    HistoryResult,
     PolicyDocument,
     PolicyRule,
+    ReimbursementRange,
 )
 
 LOGGER = logging.getLogger(__name__)
 SESSION_HISTORY_KEY = "medical_insurance_history"
+_HISTORY_RESULT_ADAPTER = TypeAdapter(HistoryResult)
 
 
 class HistoryRecord(DomainModel):
@@ -39,7 +41,7 @@ class HistoryRecord(DomainModel):
     policy_version: str = ""
     legacy_demo: bool = False
     data: CalculationInput
-    result: CalculationResult
+    result: HistoryResult
     rule_snapshot: PolicyRule | None = None
     document_snapshot: PolicyDocument | None = None
 
@@ -55,9 +57,9 @@ class HistoryRepositoryProtocol(Protocol):
     def save(
         self,
         data: CalculationInput,
-        result: CalculationResult,
-        rule: PolicyRule,
-        document: PolicyDocument,
+        result: HistoryResult,
+        rule: PolicyRule | None = None,
+        document: PolicyDocument | None = None,
         created_at: datetime | None = None,
     ) -> int: ...
 
@@ -103,13 +105,15 @@ def _make_record(
     record_id: int,
     created_at: datetime,
     data: CalculationInput,
-    result: CalculationResult,
+    result: HistoryResult,
     rule: PolicyRule | None = None,
     document: PolicyDocument | None = None,
     rule_id: str = "",
     policy_version: str = "",
     legacy_demo: bool = False,
 ) -> HistoryRecord:
+    if rule is None and isinstance(result, ReimbursementRange):
+        rule = result.candidate_results[0].rule
     input_json = data.model_dump_json()
     result_json = result.model_dump_json()
     rule_snapshot_json = rule.model_dump_json() if rule is not None else ""
@@ -156,9 +160,9 @@ class SessionHistoryRepository:
     def save(
         self,
         data: CalculationInput,
-        result: CalculationResult,
-        rule: PolicyRule,
-        document: PolicyDocument,
+        result: HistoryResult,
+        rule: PolicyRule | None = None,
+        document: PolicyDocument | None = None,
         created_at: datetime | None = None,
     ) -> int:
         items = self._items()
@@ -200,9 +204,9 @@ class SQLiteHistoryRepository:
     def save(
         self,
         data: CalculationInput,
-        result: CalculationResult,
-        rule: PolicyRule | str,
-        document: PolicyDocument | str,
+        result: HistoryResult,
+        rule: PolicyRule | str | None = None,
+        document: PolicyDocument | str | None = None,
         created_at: datetime | None = None,
     ) -> int:
         """保存快照；字符串参数用于兼容迁移前的调用。"""
@@ -217,7 +221,13 @@ class SQLiteHistoryRepository:
             result=result,
             rule=rule_snapshot,
             document=document_snapshot,
-            rule_id=rule if isinstance(rule, str) else rule.id,
+            rule_id=(
+                rule
+                if isinstance(rule, str)
+                else rule.id
+                if rule is not None
+                else ""
+            ),
             policy_version=document if isinstance(document, str) else "",
         )
         connection = connect(self.db_path)
@@ -273,7 +283,7 @@ class SQLiteHistoryRepository:
         records: list[HistoryRecord] = []
         for row in rows:
             data = CalculationInput.model_validate_json(row["input_json"])
-            result = CalculationResult.model_validate_json(row["result_json"])
+            result = _HISTORY_RESULT_ADAPTER.validate_json(row["result_json"])
             rule_snapshot = (
                 PolicyRule.model_validate_json(row["rule_snapshot_json"])
                 if row["rule_snapshot_json"]

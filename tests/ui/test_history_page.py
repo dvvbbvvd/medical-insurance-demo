@@ -7,7 +7,10 @@ from streamlit.testing.v1 import AppTest
 import medical_insurance.config as config_module
 import medical_insurance.history as history_module
 import medical_insurance.ui.runtime as runtime
-from medical_insurance.calculator import calculate_reimbursement
+from medical_insurance.calculator import (
+    calculate_reimbursement,
+    calculate_reimbursement_range,
+)
 from medical_insurance.config import HISTORY_STORAGE_MODE
 from medical_insurance.history import HISTORY_STORAGE_MODE as HISTORY_MODULE_MODE
 from medical_insurance.history import HistoryRepository
@@ -163,6 +166,45 @@ def test_page_lists_anonymous_history_and_explains_storage(
     assert "匿名" in markdown_text
     assert "guangzhou-referral-tertiary-fixture" in dataframe_text
     assert "个人负担合计" in dataframe_text
+
+
+def test_history_page_shows_range_bounds_and_candidate_details(
+    history_db: Path,
+    make_input,
+    make_rule,
+    make_document,
+) -> None:
+    data = make_input(
+        insured_region_code="440100",
+        treatment_region_code="320100",
+        total_cost_fen=100_000,
+    )
+    high = make_rule(id="range-high", reimbursement_rate="0.90")
+    low = make_rule(id="range-low", reimbursement_rate="0.60")
+    result = calculate_reimbursement_range(
+        data,
+        [high, low],
+        {"demo-filing": make_document()},
+        missing_conditions=["缴费档次"],
+    )
+    HistoryRepository(history_db).save(data, result, high)
+
+    app = _run_history_page(history_db)
+
+    visible_text = "\n".join(
+        block.value
+        for block in [
+            *app.markdown,
+            *app.caption,
+            *app.info,
+        ]
+    )
+    dataframe_text = "\n".join(str(item.value) for item in app.dataframe)
+    assert not app.exception
+    assert "基金预计支付" in visible_text
+    assert "个人负担预计" in visible_text
+    assert "range-high" in dataframe_text
+    assert "range-low" in dataframe_text
 
 
 @pytest.mark.parametrize("mode", ["session", "public"])

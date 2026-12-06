@@ -461,6 +461,27 @@ def _render_range_result(
         "不包含大病保险、医疗救助、目录差异和特殊人群待遇。"
         "实际报销金额以参保地医保部门正式核定为准。"
     )
+    excel_bytes = st.session_state.get("excel_bytes")
+    if isinstance(excel_bytes, bytes):
+        st.download_button(
+            "下载范围测算 Excel",
+            data=excel_bytes,
+            file_name="异地就医医保范围测算.xlsx",
+            mime=(
+                "application/vnd.openxmlformats-officedocument."
+                "spreadsheetml.sheet"
+            ),
+            key="download_range_workbook",
+        )
+    if st.session_state.get("history_save_error"):
+        st.warning(
+            "范围结果已显示，但未能保存到测算历史："
+            f"{st.session_state['history_save_error']}"
+        )
+    elif st.session_state.get("history_record_id") is not None:
+        st.caption(
+            f"已保存为匿名历史记录 #{st.session_state['history_record_id']}。"
+        )
 
 
 def _render_result(
@@ -816,6 +837,31 @@ if submitted:
                 st.session_state["calculation_outcome"] = range_result
                 st.session_state["calculation_range"] = range_result
                 st.session_state["calculation_rules"] = match.rules
+                st.session_state["excel_bytes"] = build_calculation_workbook(
+                    data,
+                    range_result,
+                    rule=match.rules[0],
+                    documents=candidate_documents,
+                    rule_gaps=gaps,
+                )
+                try:
+                    history = history_module.create_history_repository(
+                        "default",
+                        runtime_module.DEFAULT_DB_PATH,
+                        st.session_state,
+                    )
+                    record_id = history.save(
+                        data,
+                        range_result,
+                        match.rules[0],
+                        next(iter(candidate_documents.values()), None),
+                    )
+                except Exception as exc:
+                    st.session_state["history_save_error"] = str(exc)
+                    st.session_state["history_record_id"] = None
+                else:
+                    st.session_state["history_save_error"] = None
+                    st.session_state["history_record_id"] = record_id
         elif (
             match.status is not RuleMatchStatus.matched
             or match.rule is None
