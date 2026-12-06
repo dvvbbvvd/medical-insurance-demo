@@ -565,6 +565,30 @@ class HospitalRecommender:
             message="以下为依据当前公开证据的候选医院，不提供诊断与治疗建议。",
         )
 
+    def direct_department_coverage(
+        self,
+        city_code: str,
+        department_codes: list[str],
+        as_of: date,
+    ) -> tuple[int, int]:
+        city_hospitals = [
+            hospital
+            for hospital in self._catalog.for_city(city_code)
+            if hospital.checked_at <= as_of <= hospital.next_review_at
+        ]
+        direct_count = sum(
+            any(
+                self._has_current_matching_doctor(
+                    hospital,
+                    department_code,
+                    as_of,
+                )
+                for hospital in city_hospitals
+            )
+            for department_code in department_codes
+        )
+        return direct_count, len(department_codes)
+
     def _has_current_matching_doctor(
         self,
         hospital: HospitalEvidence,

@@ -168,3 +168,23 @@ def test_invalid_department_returns_no_hospitals(
     assert response.status == "department_required"
     assert response.hospitals == []
     assert response.fallback_hospitals == []
+
+
+def test_direct_department_coverage_uses_current_doctor_evidence(
+    recommender: HospitalRecommender,
+) -> None:
+    assert recommender.direct_department_coverage(
+        "110000",
+        ["cardiology", "respiratory", "neurology"],
+        date(2026, 12, 5),
+    ) == (1, 3)
+
+
+def test_direct_department_coverage_does_not_cross_cities(
+    recommender: HospitalRecommender,
+) -> None:
+    assert recommender.direct_department_coverage(
+        "320100",
+        ["cardiology"],
+        date(2026, 12, 5),
+    ) == (0, 1)
