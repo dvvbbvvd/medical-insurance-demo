@@ -42,6 +42,78 @@
           "specialty": "心血管内科与冠心病介入诊疗",
           "official_profile_url": "https://www.zs-hospital.sh.cn/zhuanye/yisheng/doctmp/8715.html",
           "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "sh-zs-doctor-hu-jie",
+          "name": "胡洁",
+          "professional_title": "主任医师",
+          "department_code": "respiratory",
+          "specialty": "肺癌筛查和早期诊断、分子标志物指导下的肺癌个体化精准靶向和免疫治疗、呼吸内镜介入诊断技术",
+          "official_profile_url": "https://www.zs-hospital.sh.cn/zhuanye/keshi/content/187.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "sh-zs-doctor-liu-xu",
+          "name": "刘旭",
+          "professional_title": "主任医师",
+          "department_code": "neurology",
+          "specialty": "脑血管病/癫痫/认知功能障碍",
+          "official_profile_url": "https://www.zs-hospital.sh.cn/zhuanye/keshi/content/231.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "sh-zs-doctor-li-feng",
+          "name": "李锋",
+          "professional_title": "主任医师",
+          "department_code": "gastroenterology",
+          "specialty": "各种胃肠疾病和急慢性肝病及其并发症的诊治，尤其是慢性胃炎、肠功能紊乱、脂肪肝和食管胃静脉曲张破裂出血的综合治疗等",
+          "official_profile_url": "https://www.zs-hospital.sh.cn/zhuanye/keshi/content/225.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "sh-zs-doctor-zhou-shuizhen",
+          "name": "周水珍",
+          "professional_title": "主任医师",
+          "department_code": "pediatrics",
+          "specialty": "儿童癫痫、热性惊厥、慢性头痛、抽动症、多动症、重症肌无力、儿童神经发育障碍、儿童神经遗传性疾病等",
+          "official_profile_url": "https://www.zs-hospital.sh.cn/zhuanye/keshi/content/355.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "sh-zs-doctor-ma-chunhui",
+          "name": "马春辉",
+          "professional_title": "副主任医师",
+          "department_code": "orthopedics",
+          "specialty": "各类关节疾病及运动损伤的关节镜微创治疗；保髋治疗、保膝治疗及髋、膝关节置换手术",
+          "official_profile_url": "https://www.zs-hospital.sh.cn/zhuanye/keshi/content/189.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "sh-zs-doctor-li-ming",
+          "name": "李明",
+          "professional_title": "主任医师",
+          "department_code": "dermatology",
+          "specialty": "红斑狼疮、皮肌炎、硬皮病、混合性结缔组织病、雷诺现象、皮肤血管炎、荨麻疹、皮炎、湿疹、银屑病和白癜风等自身免疫性和过敏性皮肤病",
+          "official_profile_url": "https://www.zs-hospital.sh.cn/zhuanye/keshi/content/235.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "sh-zs-doctor-ma-xiaoping",
+          "name": "马晓萍",
+          "professional_title": "主任医师",
+          "department_code": "ophthalmology",
+          "specialty": "小切口白内障超声乳化摘除及人工晶体植入术、眼表、干眼症、泪道疾病、眼眶肿瘤、眼整形的诊治",
+          "official_profile_url": "https://www.zs-hospital.sh.cn/zhuanye/keshi/content/217.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "sh-zs-doctor-wang-peng",
+          "name": "王鹏",
+          "professional_title": "副主任医师",
+          "department_code": "otolaryngology",
+          "specialty": "耳鼻咽喉头颈肿瘤的诊治",
+          "official_profile_url": "https://www.zs-hospital.sh.cn/zhuanye/keshi/content/197.html",
+          "source_checked_at": "2026-12-05"
         }
       ],
       "reviews": [],

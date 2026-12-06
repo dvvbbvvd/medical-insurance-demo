@@ -42,6 +42,78 @@
           "specialty": "心血管内科临床与心血管疾病诊治",
           "official_profile_url": "https://www.pumch.cn/detail/29187.html",
           "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "bj-pumch-doctor-luo-weici",
+          "name": "罗慰慈",
+          "professional_title": "主任医师",
+          "department_code": "respiratory",
+          "specialty": "呼吸系统疑难病、慢阻肺、哮喘等",
+          "official_profile_url": "https://www.pumch.cn/detail/4169.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "bj-pumch-doctor-peng-bin",
+          "name": "彭斌",
+          "professional_title": "主任医师",
+          "department_code": "neurology",
+          "specialty": "脑血管病及神经系统危重疾病",
+          "official_profile_url": "https://www.pumch.cn/detail/4498.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "bj-pumch-doctor-yang-aiming",
+          "name": "杨爱明",
+          "professional_title": "主任医师",
+          "department_code": "gastroenterology",
+          "specialty": "食管胃底静脉曲张、胃早期癌、胆石症、胰腺疾病及内镜微创治疗",
+          "official_profile_url": "https://www.pumch.cn/detail/4202.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "bj-pumch-doctor-song-hongmei",
+          "name": "宋红梅",
+          "professional_title": "主任医师",
+          "department_code": "pediatrics",
+          "specialty": "儿童疑难病、风湿免疫病、自身炎症性疾病、肾脏病和感染性疾病",
+          "official_profile_url": "https://www.pumch.cn/detail/4445.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "bj-pumch-doctor-zhang-jianguo",
+          "name": "仉建国",
+          "professional_title": "主任医师",
+          "department_code": "orthopedics",
+          "specialty": "脊柱外科、脊柱畸形和脊柱肿瘤",
+          "official_profile_url": "https://www.pumch.cn/detail/4753.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "bj-pumch-doctor-jin-hongzhong",
+          "name": "晋红中",
+          "professional_title": "主任医师",
+          "department_code": "dermatology",
+          "specialty": "银屑病、红斑狼疮、皮肌炎、大疱性疾病、血管炎和湿疹等",
+          "official_profile_url": "https://www.pumch.cn/detail/4560.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "bj-pumch-doctor-yu-weihong",
+          "name": "于伟泓",
+          "professional_title": "主任医师",
+          "department_code": "ophthalmology",
+          "specialty": "眼底病，包括眼底内科和眼底外科手术",
+          "official_profile_url": "https://www.pumch.cn/detail/5104.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "bj-pumch-doctor-gao-zhiqiang",
+          "name": "高志强",
+          "professional_title": "主任医师",
+          "department_code": "otolaryngology",
+          "specialty": "耳显微外科、耳神经外科、耳颅底外科和人工听觉植入",
+          "official_profile_url": "https://www.pumch.cn/detail/5162.html",
+          "source_checked_at": "2026-12-05"
         }
       ],
       "reviews": [

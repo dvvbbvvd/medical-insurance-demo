@@ -42,6 +42,78 @@
           "specialty": "心血管内科临床及介入诊疗",
           "official_profile_url": "https://www.tjmugh.com.cn/system/2019/02/27/020011570.shtml",
           "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "tj-tjmugh-doctor-chen-baoyuan",
+          "name": "陈宝元",
+          "professional_title": "主任医师",
+          "department_code": "respiratory",
+          "specialty": "睡眠呼吸疾病、慢阻肺、顽固性哮喘和慢性咳嗽",
+          "official_profile_url": "https://www.tjmugh.com.cn/system/2018/11/15/020005714.shtml",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "tj-tjmugh-doctor-shi-fudong",
+          "name": "施福东",
+          "professional_title": "主任医师",
+          "department_code": "neurology",
+          "specialty": "神经免疫性疾病、多发性硬化、视神经脊髓炎、脑卒中等",
+          "official_profile_url": "https://www.tjmugh.com.cn/system/2023/09/12/030046621.shtml",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "tj-tjmugh-doctor-wang-bangmao",
+          "name": "王邦茂",
+          "professional_title": "主任医师",
+          "department_code": "gastroenterology",
+          "specialty": "消化系统疑难性疾病诊断与治疗",
+          "official_profile_url": "https://www.tjmugh.com.cn/system/2018/11/05/020004799.shtml",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "tj-tjmugh-doctor-zheng-rongxiu",
+          "name": "郑荣秀",
+          "professional_title": "主任医师",
+          "department_code": "pediatrics",
+          "specialty": "儿科常见病多发病及儿科内分泌疾病",
+          "official_profile_url": "https://www.tjmugh.com.cn/system/2018/11/08/020005146.shtml",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "tj-tjmugh-doctor-feng-shiqing",
+          "name": "冯世庆",
+          "professional_title": "主任医师",
+          "department_code": "orthopedics",
+          "specialty": "脊柱外科、关节外科和运动医学",
+          "official_profile_url": "https://www.tjmugh.com.cn/system/2018/11/08/020005123.shtml",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "tj-tjmugh-doctor-liu-quanzhong",
+          "name": "刘全忠",
+          "professional_title": "主任医师",
+          "department_code": "dermatology",
+          "specialty": "性传播疾病、化妆品皮炎及中西医结合皮肤病治疗",
+          "official_profile_url": "https://www.tjmugh.com.cn/system/2018/11/09/020005344.shtml",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "tj-tjmugh-doctor-yan-hua",
+          "name": "颜华",
+          "professional_title": "主任医师",
+          "department_code": "ophthalmology",
+          "specialty": "玻璃体视网膜疾病、严重眼外伤和糖尿病视网膜病变",
+          "official_profile_url": "https://www.tjmugh.com.cn/system/2018/11/13/020005486.shtml",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "tj-tjmugh-doctor-zhou-huifang",
+          "name": "周慧芳",
+          "professional_title": "主任医师",
+          "department_code": "otolaryngology",
+          "specialty": "耳聋、耳鸣、眩晕、面瘫及耳鼻咽喉肿瘤综合治疗",
+          "official_profile_url": "https://www.tjmugh.com.cn/system/2018/11/08/020005057.shtml",
+          "source_checked_at": "2026-12-05"
         }
       ],
       "reviews": [],
