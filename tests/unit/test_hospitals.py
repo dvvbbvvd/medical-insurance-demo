@@ -48,7 +48,9 @@ def test_catalog_loads_valid_fixture() -> None:
     catalog = HospitalCatalog.from_directory(FIXTURES, REVIEW_SOURCES)
 
     hospital = catalog.get("fixture-beijing-a")
-    assert catalog.for_city("110000") == [hospital]
+    assert {
+        item.hospital_id for item in catalog.for_city("110000")
+    } == {"fixture-beijing-a", "fixture-beijing-b"}
     assert hospital.name == "测试医院甲"
     assert hospital.reviews[0].review_count == 120
 
@@ -74,8 +76,8 @@ def test_catalog_rejects_duplicate_doctor_ids(tmp_path: Path) -> None:
     package.mkdir()
     payload = json.loads((FIXTURES / "110000.json").read_text(encoding="utf-8"))
     duplicate = json.loads(json.dumps(payload["hospitals"][0]))
-    duplicate["hospital_id"] = "fixture-beijing-b"
-    duplicate["name"] = "测试医院乙"
+    duplicate["hospital_id"] = "fixture-beijing-c"
+    duplicate["name"] = "测试医院丙"
     payload["hospitals"].append(duplicate)
     (package / "110000.json").write_text(
         json.dumps(payload, ensure_ascii=False),

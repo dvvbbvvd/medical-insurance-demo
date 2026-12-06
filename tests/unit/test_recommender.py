@@ -76,6 +76,7 @@ def test_emergency_blocks_ordinary_ranking(
     assert response.status == "emergency_redirect"
     assert response.emergency.is_emergency is True
     assert response.hospitals == []
+    assert response.fallback_hospitals == []
     assert "突然持续胸痛并且呼吸困难" not in response.model_dump_json()
 
 
@@ -110,3 +111,60 @@ def test_explicit_department_allows_ranking(
     assert response.selected_department == "cardiology"
     assert response.hospitals[0].hospital.city_code == "110000"
     assert response.hospitals[0].score.total_or_comparable_points is not None
+    assert response.fallback_hospitals == []
+
+
+def test_missing_department_returns_same_city_fallback(
+    recommender: HospitalRecommender,
+) -> None:
+    response = recommender.recommend(
+        RecommendationRequest(
+            city_code="110000",
+            description="需要神经内科咨询",
+            department_code="neurology",
+            as_of=date(2026, 12, 5),
+        )
+    )
+
+    assert response.status == "same_city_fallback"
+    assert response.hospitals == []
+    assert len(response.fallback_hospitals) == 2
+    assert {item.city_code for item in response.fallback_hospitals} == {"110000"}
+    assert [item.name for item in response.fallback_hospitals] == [
+        "测试医院甲",
+        "测试医院乙",
+    ]
+    assert response.message == "该科室的医生匹配尚未核验；以下仅列出同城已核验医院。"
+
+
+def test_expired_department_doctor_uses_fallback(
+    recommender: HospitalRecommender,
+) -> None:
+    response = recommender.recommend(
+        RecommendationRequest(
+            city_code="110000",
+            description="需要呼吸内科咨询",
+            department_code="respiratory",
+            as_of=date(2026, 12, 5),
+        )
+    )
+
+    assert response.status == "same_city_fallback"
+    assert response.hospitals == []
+
+
+def test_invalid_department_returns_no_hospitals(
+    recommender: HospitalRecommender,
+) -> None:
+    response = recommender.recommend(
+        RecommendationRequest(
+            city_code="110000",
+            description="需要专科咨询",
+            department_code="not-a-department",
+            as_of=date(2026, 12, 5),
+        )
+    )
+
+    assert response.status == "department_required"
+    assert response.hospitals == []
+    assert response.fallback_hospitals == []

@@ -408,11 +408,13 @@ class RecommendationResponse(BaseModel):
         "no_hospital_evidence",
         "ranked",
         "no_comparable_hospital",
+        "same_city_fallback",
     ]
     emergency: EmergencySignal
     mapping: DepartmentMapping
     selected_department: str | None = None
     hospitals: list[HospitalRecommendation] = Field(default_factory=list)
+    fallback_hospitals: list[HospitalEvidence] = Field(default_factory=list)
     emergency_hospitals: list[HospitalEvidence] = Field(default_factory=list)
     message: str
 
@@ -507,12 +509,23 @@ class HospitalRecommender:
             )
         ]
         if not matching_hospitals:
+            fallback_hospitals = sorted(
+                city_hospitals,
+                key=lambda hospital: (
+                    -{"tertiary": 3, "secondary": 2, "primary": 1}[
+                        hospital.hospital_level.value
+                    ],
+                    hospital.name,
+                    hospital.hospital_id,
+                ),
+            )[:2]
             return RecommendationResponse(
-                status="no_hospital_evidence",
+                status="same_city_fallback",
                 emergency=emergency,
                 mapping=mapping,
                 selected_department=department_code,
-                message="该城市暂无当前有效的目标科室已核验医院资料。",
+                fallback_hospitals=fallback_hospitals,
+                message="该科室的医生匹配尚未核验；以下仅列出同城已核验医院。",
             )
 
         ranked = []

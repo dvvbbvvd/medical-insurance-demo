@@ -42,6 +42,15 @@
           "specialty": "冠心病、胸闷和心慌",
           "official_profile_url": "https://example.com/doctor-a",
           "source_checked_at": "2026-12-01"
+        },
+        {
+          "doctor_id": "fixture-doctor-expired-respiratory",
+          "name": "测试过期呼吸科医生",
+          "professional_title": "主任医师",
+          "department_code": "respiratory",
+          "specialty": "呼吸系统疾病",
+          "official_profile_url": "https://example.com/doctor-expired-respiratory",
+          "source_checked_at": "2025-11-30"
         }
       ],
       "reviews": [
@@ -56,6 +65,30 @@
           "department_code": null
         }
       ],
+      "checked_at": "2026-12-01",
+      "next_review_at": "2027-12-01"
+    },
+    {
+      "hospital_id": "fixture-beijing-b",
+      "name": "测试医院乙",
+      "city_code": "110000",
+      "address": "北京市测试路 2 号",
+      "hospital_level": "secondary",
+      "emergency_department": true,
+      "official_site_url": "https://example.com/hospital-b",
+      "grade_sources": [
+        {
+          "source_id": "fixture-grade-b",
+          "institution": "测试卫生健康部门",
+          "url": "https://example.com/grade-b",
+          "title": "测试医院等级来源",
+          "published_at": "2025-01-01",
+          "checked_at": "2026-12-01"
+        }
+      ],
+      "specialties": [],
+      "doctors": [],
+      "reviews": [],
       "checked_at": "2026-12-01",
       "next_review_at": "2027-12-01"
     }
