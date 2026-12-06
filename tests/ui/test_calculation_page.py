@@ -14,6 +14,7 @@ from medical_insurance.models import (
     CalculationResult,
     PolicyDocument,
     PolicyRule,
+    ReimbursementRange,
     RuleGap,
 )
 from medical_insurance.policy_loader import load_policy_package
@@ -76,7 +77,14 @@ def calculation_db(tmp_path: Path) -> Path:
                 ],
                 fixture_document,
             ],
-            "rules": [*package.rules, *fixture_rules],
+            "rules": [
+                *[
+                    rule
+                    for rule in package.rules
+                    if rule.region_code != "120000"
+                ],
+                *fixture_rules,
+            ],
             "rule_gaps": [
                 *[
                     gap
@@ -141,6 +149,15 @@ def _fill_guangzhou_cross_province_case(app: AppTest) -> None:
     app.selectbox(key="insured_region_code").select("440100（广州市）")
     app.selectbox(key="treatment_region_code").select("110000（北京市）")
     app.selectbox(key="filing_type").select("转诊转院备案")
+    app.selectbox(key="hospital_level").select("三级医院")
+    app.date_input(key="settlement_date").set_value("2026-12-05")
+
+
+def _fill_shanghai_age_range_case(app: AppTest) -> None:
+    app.selectbox(key="insured_region_code").select("310000（上海市）")
+    app.selectbox(key="treatment_region_code").select("110000（北京市）")
+    app.selectbox(key="insurance_type").select("城乡居民医保")
+    app.selectbox(key="filing_type").select("长期居住备案")
     app.selectbox(key="hospital_level").select("三级医院")
     app.date_input(key="settlement_date").set_value("2026-12-05")
 
@@ -268,6 +285,46 @@ def test_matching_rule_shows_calculable_cited_result(app: AppTest) -> None:
     assert history[0].rule_snapshot.id == "guangzhou-referral-tertiary-fixture"
 
 
+def test_range_estimated_shows_fund_and_personal_ranges(app: AppTest) -> None:
+    _fill_shanghai_age_range_case(app)
+    app.button(key="calculate").click().run(timeout=10)
+
+    markdown_text = "\n".join(item.value for item in app.markdown)
+    range_result = app.session_state["calculation_range"]
+
+    assert isinstance(range_result, ReimbursementRange)
+    assert "基金预计支付" in markdown_text
+    assert "–" in markdown_text
+    assert "个人负担预计" in markdown_text
+    assert "基本医保基金估算支付" not in markdown_text
+
+
+def test_range_lists_candidate_rules_and_missing_condition(
+    app: AppTest,
+) -> None:
+    _fill_shanghai_age_range_case(app)
+    app.button(key="calculate").click().run(timeout=10)
+
+    markdown_text = "\n".join(item.value for item in app.markdown)
+
+    assert "shanghai-resident-adult-under60-tertiary-cross-province" in markdown_text
+    assert "shanghai-resident-adult-60plus-tertiary-cross-province" in markdown_text
+    assert "年龄" in markdown_text
+    assert "上海市城乡居民基本医疗保险办法" in markdown_text
+
+
+def test_optional_age_selects_exact_candidate_rule(app: AppTest) -> None:
+    _fill_shanghai_age_range_case(app)
+    app.text_input(key="age").set_value("65")
+    app.button(key="calculate").click().run(timeout=10)
+
+    assert app.session_state["calculation_data"].age == 65
+    assert (
+        app.session_state["calculation_rule"].id
+        == "shanghai-resident-adult-60plus-tertiary-cross-province"
+    )
+
+
 def test_calculation_regions_come_from_region_catalog(app: AppTest) -> None:
     insured_options = app.selectbox(key="insured_region_code").options
     treatment_options = app.selectbox(key="treatment_region_code").options
@@ -290,6 +347,20 @@ def test_negative_amount_clears_previous_result(app: AppTest) -> None:
 
     assert "金额不能为负" in "\n".join(item.value for item in app.error)
     assert "calculation_result" not in app.session_state
+
+
+def test_hospitalization_sequence_is_captured_in_result_and_export(
+    app: AppTest,
+) -> None:
+    _fill_guangzhou_cross_province_case(app)
+    app.number_input(key="hospitalization_sequence").set_value(2)
+    app.button(key="calculate").click().run(timeout=10)
+
+    data = app.session_state["calculation_data"]
+    workbook = load_workbook(BytesIO(app.session_state["excel_bytes"]))
+
+    assert data.hospitalization_sequence == 2
+    assert workbook["测算结果"]["B2"].value == 2
 
 
 @pytest.mark.parametrize(

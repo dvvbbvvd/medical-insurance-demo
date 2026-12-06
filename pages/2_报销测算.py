@@ -19,10 +19,14 @@ from pydantic import ValidationError
 
 import medical_insurance.history as history_module
 import medical_insurance.ui.runtime as runtime_module
-from medical_insurance.calculator import calculate_reimbursement
+from medical_insurance.calculator import (
+    calculate_reimbursement,
+    calculate_reimbursement_range,
+)
 from medical_insurance.config import DEFAULT_POLICIES_DIR, DEMO_DISCLAIMER
 from medical_insurance.models import (
     CalculationInput,
+    CalculationResult,
     FilingType,
     HospitalLevel,
     InsuranceType,
@@ -31,6 +35,7 @@ from medical_insurance.models import (
     PolicyRule,
     Region,
     RegionLevel,
+    ReimbursementRange,
     SearchUnit,
 )
 from medical_insurance.regions import RegionCatalog
@@ -66,9 +71,13 @@ HOSPITAL_LABELS = {
     "二级医院": HospitalLevel.secondary,
     "三级医院": HospitalLevel.tertiary,
 }
+NO_OPTIONAL_CONDITION = "未选择，按政策生成范围"
 RESULT_STATE_KEYS = (
     "calculation_data",
+    "calculation_outcome",
     "calculation_result",
+    "calculation_range",
+    "calculation_rules",
     "calculation_rule",
     "calculation_document",
     "excel_bytes",
@@ -137,6 +146,124 @@ def _format_rate(rate: Decimal) -> str:
 
 def _format_points(points: Decimal) -> str:
     return f"{points:+.2f} 个百分点"
+
+
+def _optional_rule_values(rules: list[PolicyRule], field_name: str) -> list[str]:
+    return sorted(
+        {
+            value
+            for rule in rules
+            if (value := getattr(rule, field_name)) is not None
+        }
+    )
+
+
+def _parse_optional_age(age_text: str) -> int | None:
+    if not age_text.strip():
+        return None
+    try:
+        age = int(age_text)
+    except ValueError as exc:
+        raise ValueError("年龄必须是 0 至 150 之间的整数") from exc
+    if age < 0 or age > 150:
+        raise ValueError("年龄必须是 0 至 150 之间的整数")
+    return age
+
+
+def _selected_optional_value(label: str) -> str | None:
+    return None if label == NO_OPTIONAL_CONDITION else label
+
+
+def _documents_for_rules(
+    rules: list[PolicyRule],
+    repository,
+) -> dict[str, PolicyDocument]:
+    document_ids = {
+        document_id
+        for rule in rules
+        for document_id in (
+            rule.source_document_id,
+            *(evidence.document_id for evidence in rule.evidence),
+        )
+        if document_id
+    }
+    documents = {
+        document_id: document
+        for document_id in document_ids
+        if (document := repository.get_document(document_id)) is not None
+    }
+    missing_ids = document_ids - documents.keys()
+    if missing_ids:
+        raise ValueError(
+            "候选规则引用政策文档缺失："
+            + "、".join(sorted(missing_ids))
+        )
+    return documents
+
+
+def _render_policy_basis(
+    rule: PolicyRule,
+    document: PolicyDocument,
+) -> None:
+    st.markdown(
+        f"""
+**规则 ID：** `{rule.id}`
+
+**政策标题：** {document.title}
+
+**政策文号：** {document.document_number or "未注明"}
+
+**来源链接：** {document.source_url or "未注明"}
+
+**规则有效期：** {rule.effective_from.isoformat()} 至
+{rule.effective_to.isoformat() if rule.effective_to else "未注明"}
+"""
+    )
+    if rule.evidence:
+        for evidence in rule.evidence:
+            with st.container(border=True):
+                st.markdown(
+                    f"""
+#### 证据 `{evidence.evidence_id}`
+
+- 来源段落：`{evidence.anchor}`
+- 原文引文：{evidence.quoted_text}
+- 支持字段：{"、".join(f"`{field}`" for field in evidence.supports)}
+- 映射说明：{evidence.derivation}
+- 核验人：{evidence.checked_by}
+- 核验日期：{evidence.checked_at.isoformat()}
+"""
+                )
+    else:
+        st.warning("该规则未提供字段级证据，请仅将结果用于课程流程展示。")
+
+
+def _render_result_actions(
+    data: CalculationInput,
+    document: PolicyDocument,
+) -> None:
+    action_column, download_column = st.columns(2)
+    with action_column:
+        if st.button(
+            "查看相关政策原文",
+            key="view_policy_source",
+            width="stretch",
+        ):
+            st.query_params["policy_id"] = document.id
+            st.query_params["manual_policy_type"] = document.policy_type.value
+            st.switch_page(str(PROJECT_ROOT / "pages" / "1_政策检索.py"))
+    with download_column:
+        st.download_button(
+            "下载 Excel 测算单",
+            data=st.session_state["excel_bytes"],
+            file_name=f"医保报销测算单_{data.settlement_date.isoformat()}.xlsx",
+            mime=(
+                "application/vnd.openxmlformats-officedocument."
+                "spreadsheetml.sheet"
+            ),
+            width="stretch",
+            key="download_workbook",
+        )
 
 
 def _render_rule_gap(match: RuleMatch) -> None:
@@ -220,9 +347,125 @@ def _render_non_computable_match(
     )
 
 
+def _render_range_result(
+    data: CalculationInput,
+    result: ReimbursementRange,
+    documents: dict[str, PolicyDocument],
+) -> None:
+    missing_conditions = "、".join(result.missing_conditions) or "细分条件"
+    st.divider()
+    st.markdown(
+        f"""
+### 测算结论（范围）
+
+**基金预计支付：** {format_fen(result.fund_payment_min_fen)} –
+{format_fen(result.fund_payment_max_fen)}
+
+**个人负担预计：** {format_fen(result.personal_total_min_fen)} –
+{format_fen(result.personal_total_max_fen)}
+
+当前缺少**{missing_conditions}**，系统只对同一条政策下仍有效的合法候选
+规则分别计算，再取基金支付和个人负担的最小值与最大值。本年度第
+**{data.hospitalization_sequence}** 次住院。
+"""
+    )
+
+    st.markdown("### 候选规则及计算摘要")
+    st.dataframe(
+        pd.DataFrame(
+            [
+                {
+                    "规则 ID": candidate.rule_id,
+                    "年龄下限": (
+                        candidate.rule.age_min
+                        if candidate.rule.age_min is not None
+                        else "不限"
+                    ),
+                    "年龄上限": (
+                        candidate.rule.age_max
+                        if candidate.rule.age_max is not None
+                        else "不限"
+                    ),
+                    "缴费档次": candidate.rule.contribution_tier or "不限",
+                    "退休批次": candidate.rule.retirement_batch or "不限",
+                    "医院子类型": candidate.rule.hospital_subtype or "不限",
+                    "基金支付（元）": format_fen(
+                        candidate.result.basic_payment_fen
+                    ),
+                    "个人负担（元）": format_fen(
+                        candidate.result.personal_total_fen
+                    ),
+                }
+                for candidate in result.candidate_results
+            ]
+        ),
+        hide_index=True,
+        width="stretch",
+    )
+
+    for candidate in result.candidate_results:
+        candidate_document_ids = {
+            document_id
+            for document_id in (
+                candidate.rule.source_document_id,
+                *(
+                    evidence.document_id
+                    for evidence in candidate.rule.evidence
+                ),
+            )
+            if document_id
+        }
+        candidate_documents = [
+            documents[document_id]
+            for document_id in sorted(candidate_document_ids)
+            if document_id in documents
+        ]
+        step_summary = "；".join(
+            f"{step.name} "
+            + (
+                format_fen(step.output_fen)
+                if step.output_fen is not None
+                else "—"
+            )
+            for step in candidate.result.steps
+        )
+        policy_links = "；".join(
+            (
+                f"[{document.title}]({document.source_url})"
+                if document.source_url
+                else document.title
+            )
+            for document in candidate_documents
+        )
+        st.markdown(
+            f"""
+#### 候选规则 `{candidate.rule_id}`
+
+- 基金预计支付：{format_fen(candidate.result.basic_payment_fen)}
+- 个人负担预计：{format_fen(candidate.result.personal_total_fen)}
+- 计算摘要：{step_summary}
+- 政策依据：{policy_links or "未关联政策文档"}
+"""
+        )
+        if candidate_documents:
+            with st.expander("查看该候选规则的政策证据"):
+                _render_policy_basis(
+                    candidate.rule,
+                    candidate_documents[0],
+                )
+
+    if result.warnings:
+        st.warning("；".join(result.warnings))
+    st.info(
+        "范围结果仅反映页面未填写的细分条件可能带来的差异，"
+        "不包含大病保险、医疗救助、目录差异和特殊人群待遇。"
+        "实际报销金额以参保地医保部门正式核定为准。"
+    )
+
+
 def _render_result(
     data: CalculationInput,
-    result,
+    result: CalculationResult,
     rule: PolicyRule,
     document: PolicyDocument,
 ) -> None:
@@ -236,7 +479,8 @@ def _render_result(
 **个人负担合计：** {format_fen(result.personal_total_fen)}
 
 结果来自已匹配规则 `{rule.id}`（版本 `{rule.version}`），
-金额按“政策范围内费用 → 起付线 → 分支付段比例 → 限额修正”计算。
+本年度第 **{data.hospitalization_sequence}** 次住院。
+金额按“政策范围内费用 → 起付线 → 支付段比例 → 限额修正”计算。
 """
     )
 
@@ -295,39 +539,8 @@ def _render_result(
         config={"displayModeBar": False},
     )
 
-    st.markdown(
-        f"""
-### 政策依据
-
-**规则 ID：** `{rule.id}`
-
-**政策标题：** {document.title}
-
-**政策文号：** {document.document_number or "未注明"}
-
-**来源链接：** {document.source_url or "未注明"}
-
-**规则有效期：** {rule.effective_from.isoformat()} 至
-{rule.effective_to.isoformat() if rule.effective_to else "未注明"}
-"""
-    )
-    if rule.evidence:
-        for evidence in rule.evidence:
-            with st.container(border=True):
-                st.markdown(
-                    f"""
-#### 证据 `{evidence.evidence_id}`
-
-- 来源段落：`{evidence.anchor}`
-- 原文引文：{evidence.quoted_text}
-- 支持字段：{"、".join(f"`{field}`" for field in evidence.supports)}
-- 映射说明：{evidence.derivation}
-- 核验人：{evidence.checked_by}
-- 核验日期：{evidence.checked_at.isoformat()}
-"""
-                )
-    else:
-        st.warning("该规则未提供字段级证据，请仅将结果用于课程流程展示。")
+    st.markdown("### 政策依据")
+    _render_policy_basis(rule, document)
 
     if result.warnings:
         st.warning("；".join(result.warnings))
@@ -338,28 +551,7 @@ def _render_result(
     elif st.session_state.get("history_record_id") is not None:
         st.success("本次测算已保存到当前浏览器会话。")
 
-    action_column, download_column = st.columns(2)
-    with action_column:
-        if st.button(
-            "查看相关政策原文",
-            key="view_policy_source",
-            width="stretch",
-        ):
-            st.query_params["policy_id"] = document.id
-            st.query_params["manual_policy_type"] = document.policy_type.value
-            st.switch_page(str(PROJECT_ROOT / "pages" / "1_政策检索.py"))
-    with download_column:
-        st.download_button(
-            "下载 Excel 测算单",
-            data=st.session_state["excel_bytes"],
-            file_name=f"医保报销测算单_{data.settlement_date.isoformat()}.xlsx",
-            mime=(
-                "application/vnd.openxmlformats-officedocument."
-                "spreadsheetml.sheet"
-            ),
-            width="stretch",
-            key="download_workbook",
-        )
+    _render_result_actions(data, document)
 
     st.info(
         "免责声明：本页面用于 Python 课程展示，不构成医保经办结论。"
@@ -446,7 +638,7 @@ with st.form("calculation_form"):
             key="person_category",
         )
 
-    filing_column, hospital_column, date_column = st.columns(3)
+    filing_column, hospital_column, sequence_column, date_column = st.columns(4)
     with filing_column:
         filing_label = st.selectbox(
             "备案类型",
@@ -460,6 +652,15 @@ with st.form("calculation_form"):
             index=list(HOSPITAL_LABELS).index("二级医院"),
             key="hospital_level",
         )
+    with sequence_column:
+        hospitalization_sequence = st.number_input(
+            "本年度第几次住院",
+            min_value=1,
+            value=1,
+            step=1,
+            help="用于匹配第一次、第二次及以后等不同起付线规则。",
+            key="hospitalization_sequence",
+        )
     with date_column:
         settlement_date = st.date_input(
             "结算日期",
@@ -467,7 +668,48 @@ with st.form("calculation_form"):
             key="settlement_date",
         )
 
-    st.markdown("### 2. 填写本次医疗费用（元）")
+    st.markdown("### 2. 可选细分条件")
+    st.caption(
+        "不填写时，系统只按同一政策下有效的合法候选规则估算范围；"
+        "填写后优先显示精确结果。"
+    )
+    optional_columns = st.columns(4)
+    with optional_columns[0]:
+        age_text = st.text_input(
+            "年龄（可选）",
+            value="",
+            placeholder="留空表示未提供",
+            key="age",
+        )
+    with optional_columns[1]:
+        contribution_tier_label = st.selectbox(
+            "缴费档次（可选）",
+            [
+                NO_OPTIONAL_CONDITION,
+                *_optional_rule_values(rules, "contribution_tier"),
+            ],
+            key="contribution_tier",
+        )
+    with optional_columns[2]:
+        retirement_batch_label = st.selectbox(
+            "退休批次（可选）",
+            [
+                NO_OPTIONAL_CONDITION,
+                *_optional_rule_values(rules, "retirement_batch"),
+            ],
+            key="retirement_batch",
+        )
+    with optional_columns[3]:
+        hospital_subtype_label = st.selectbox(
+            "医院子类型（可选）",
+            [
+                NO_OPTIONAL_CONDITION,
+                *_optional_rule_values(rules, "hospital_subtype"),
+            ],
+            key="hospital_subtype",
+        )
+
+    st.markdown("### 3. 填写本次医疗费用（元）")
     total_column, full_self_pay_column = st.columns(2)
     with total_column:
         total_cost_yuan = st.text_input(
@@ -520,6 +762,7 @@ if submitted:
             if remaining_cap_yuan.strip()
             else None
         )
+        age = _parse_optional_age(age_text)
         data = CalculationInput(
             insured_region_code=insured_label.split("（", maxsplit=1)[0],
             treatment_region_code=treatment_label.split("（", maxsplit=1)[0],
@@ -528,17 +771,55 @@ if submitted:
             filing_type=FILING_LABELS[filing_label],
             hospital_level=HOSPITAL_LABELS[hospital_label],
             settlement_date=settlement_date,
+            hospitalization_sequence=hospitalization_sequence,
             total_cost_fen=total_cost_fen,
             full_self_pay_fen=full_self_pay_fen,
             partial_first_self_pay_fen=partial_first_self_pay_fen,
             remaining_cap_fen=remaining_cap_fen,
+            age=age,
+            contribution_tier=_selected_optional_value(
+                contribution_tier_label
+            ),
+            retirement_batch=_selected_optional_value(
+                retirement_batch_label
+            ),
+            hospital_subtype=_selected_optional_value(
+                hospital_subtype_label
+            ),
         )
     except (ValueError, ValidationError) as exc:
         message = _first_error(exc) if isinstance(exc, ValidationError) else str(exc)
         st.error(message)
     else:
         match = match_policy_rule(data, rules, gaps, catalog)
-        if match.status is not RuleMatchStatus.matched or match.rule is None:
+        if match.status is RuleMatchStatus.range_estimated:
+            try:
+                candidate_documents = _documents_for_rules(
+                    match.rules,
+                    runtime.repository,
+                )
+                range_result = calculate_reimbursement_range(
+                    data,
+                    match.rules,
+                    candidate_documents,
+                    match.missing_conditions,
+                )
+            except ValueError as exc:
+                st.error(f"范围估算失败：{exc}")
+            else:
+                st.success(
+                    "范围可计算：缺少细分条件，已展示合法候选规则的范围。"
+                )
+                if match.warning:
+                    st.warning(match.warning)
+                st.session_state["calculation_data"] = data
+                st.session_state["calculation_outcome"] = range_result
+                st.session_state["calculation_range"] = range_result
+                st.session_state["calculation_rules"] = match.rules
+        elif (
+            match.status is not RuleMatchStatus.matched
+            or match.rule is None
+        ):
             _render_non_computable_match(match, data, units, catalog)
         else:
             rule = match.rule
@@ -558,6 +839,7 @@ if submitted:
                     if match.warning:
                         st.warning(match.warning)
                     st.session_state["calculation_data"] = data
+                    st.session_state["calculation_outcome"] = result
                     st.session_state["calculation_result"] = result
                     st.session_state["calculation_rule"] = rule
                     st.session_state["calculation_document"] = document
@@ -587,17 +869,32 @@ if submitted:
                     else:
                         st.session_state["history_record_id"] = record_id
 
-result = st.session_state.get("calculation_result")
 data = st.session_state.get("calculation_data")
+outcome = st.session_state.get("calculation_outcome")
+result = st.session_state.get("calculation_result")
+range_result = st.session_state.get("calculation_range")
 rule = st.session_state.get("calculation_rule")
 document = st.session_state.get("calculation_document")
 
 if (
-    result is not None
+    isinstance(result, CalculationResult)
     and data is not None
     and rule is not None
     and document is not None
 ):
     _render_result(data, result, rule, document)
-elif submitted and not st.session_state.get("calculation_result"):
+elif isinstance(range_result, ReimbursementRange) and data is not None:
+    try:
+        range_documents = _documents_for_rules(
+            [
+                candidate.rule
+                for candidate in range_result.candidate_results
+            ],
+            runtime.repository,
+        )
+    except ValueError as exc:
+        st.error(str(exc))
+    else:
+        _render_range_result(data, range_result, range_documents)
+elif submitted and outcome is None:
     st.info("请修正上方提示后重新测算。系统不会为未匹配规则生成金额。")
