@@ -42,6 +42,69 @@
           "specialty": "心血管内科与冠心病介入诊疗",
           "official_profile_url": "https://www.srrsh.com/expertInfo/281",
           "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hz-srrsh-doctor-chen-enguo",
+          "name": "陈恩国",
+          "professional_title": "主任医师",
+          "department_code": "respiratory",
+          "specialty": "呼吸系统疑难罕见疾病、肺结节、肺癌规范化及全程治疗、呼吸内镜介入诊疗",
+          "official_profile_url": "https://www.srrsh.com/expertInfo/99",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hz-srrsh-doctor-fan-shunwu",
+          "name": "范顺武",
+          "professional_title": "主任医师、教授",
+          "department_code": "orthopedics",
+          "specialty": "下腰痛微创治疗，脊柱退行性疾病、胸腰椎骨折、脊柱感染性疾病诊治",
+          "official_profile_url": "https://www.srrsh.com/expertInfo/2",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hz-srrsh-doctor-cheng-hao",
+          "name": "程浩",
+          "professional_title": "主任医师、教授",
+          "department_code": "dermatology",
+          "specialty": "特应性皮炎、人乳头瘤病毒感染、生殖器疱疹、红斑狼疮、皮肌炎、硬皮病、皮肤淋巴瘤及皮肤癌诊治",
+          "official_profile_url": "https://www.srrsh.com/expertInfo/136",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hz-srrsh-doctor-zheng-qinxiang",
+          "name": "郑钦象",
+          "professional_title": "主任医师",
+          "department_code": "ophthalmology",
+          "specialty": "复杂性角膜病、角膜移植、个性化白内障手术",
+          "official_profile_url": "https://www.srrsh.com/expertInfo/1148",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hz-srrsh-doctor-xiao-mang",
+          "name": "肖芒",
+          "professional_title": "主任医师",
+          "department_code": "otolaryngology",
+          "specialty": "喉癌、下咽癌、鼻窦肿瘤、腮腺肿瘤、鼻咽癌、睡眠呼吸暂停综合征等外科治疗",
+          "official_profile_url": "https://www.srrsh.com/expertInfo/437",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hz-srrsh-doctor-cao-qian",
+          "name": "曹倩",
+          "professional_title": "主任医师、教授",
+          "department_code": "gastroenterology",
+          "specialty": "消化内科常见及疑难疾病，炎症性肠病、疑难复杂肠病和罕见病诊治",
+          "official_profile_url": "https://www.srrsh.com/expertInfo/176",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hz-srrsh-doctor-wang-jin",
+          "name": "王谨",
+          "professional_title": "主任医师",
+          "department_code": "neurology",
+          "specialty": "偏头痛及疑难头痛、自发性颅内低压、缺血性脑血管病、难治性癫痫诊治",
+          "official_profile_url": "https://www.srrsh.com/expertInfo/154",
+          "source_checked_at": "2026-12-05"
         }
       ],
       "reviews": [],
@@ -89,6 +152,15 @@
           "department_code": "cardiology",
           "specialty": "心血管内科与冠心病介入诊疗",
           "official_profile_url": "https://www.z2hospital.com/contents/302/19068.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hz-z2-doctor-feng-jianhua",
+          "name": "冯建华",
+          "professional_title": "主任医师、研究生导师",
+          "department_code": "pediatrics",
+          "specialty": "小儿神经系统疾病特别是小儿癫痫、抽动症和多动症诊治",
+          "official_profile_url": "https://www.z2hospital.com/contents/510/18886.html",
           "source_checked_at": "2026-12-05"
         }
       ],

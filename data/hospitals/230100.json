@@ -90,6 +90,78 @@
           "specialty": "心血管内科与心律失常诊疗",
           "official_profile_url": "https://ydsy.hrbmu.edu.cn/info/1511/3442.htm",
           "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hrb-hrbmu4-doctor-liu-tiefu",
+          "name": "刘铁夫",
+          "professional_title": "教授、主任医师、我省首位消化内科博士生导师",
+          "department_code": "gastroenterology",
+          "specialty": "食管、胃肠、肝胆胰脾及腹膜急危重症和疑难病例诊治，胃肠镜及介入导管诊疗",
+          "official_profile_url": "https://ydsy.hrbmu.edu.cn/info/1176/4592.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hrb-hrbmu4-doctor-che-chunli",
+          "name": "车春莉",
+          "professional_title": "医学博士、博/硕士研究生导师、教授、主任医师、黑龙江省知名专家、黑龙江省高层次人才",
+          "department_code": "respiratory",
+          "specialty": "肺纤维化、肺间质性疾病、结节病等呼吸疑难病和罕见病，良恶性肺小结节与早期肺癌，难治性支气管扩张及呼吸危重症",
+          "official_profile_url": "https://ydsy.hrbmu.edu.cn/info/1176/4573.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hrb-hrbmu4-doctor-fang-liqun",
+          "name": "方力群",
+          "professional_title": "教授、主任医师、医学博士、博士后、博士生导师",
+          "department_code": "neurology",
+          "specialty": "脑梗死、脑出血、老年痴呆、帕金森病及眩晕/前庭疾病",
+          "official_profile_url": "https://ydsy.hrbmu.edu.cn/info/1176/6897.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hrb-hrbmu4-doctor-lian-feng",
+          "name": "连峰",
+          "professional_title": "主任医师、教授、博士研究生导师",
+          "department_code": "orthopedics",
+          "specialty": "髋、膝、肩、肘等关节置换，股骨头坏死、发育性髋关节脱位、膝关节骨关节病及类风湿性关节炎的阶梯式治疗",
+          "official_profile_url": "https://ydsy.hrbmu.edu.cn/info/1176/8193.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hrb-hrbmu4-doctor-wang-feng",
+          "name": "王峰",
+          "professional_title": "主任医师、教授、留美博士后、博士生导师、博士后合作导师",
+          "department_code": "ophthalmology",
+          "specialty": "难治性青光眼、复杂性白内障手术治疗、眼底病诊断和治疗",
+          "official_profile_url": "https://ydsy.hrbmu.edu.cn/info/1176/4574.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hrb-hrbmu4-doctor-you-yan",
+          "name": "尤艳",
+          "professional_title": "教授、主任医师、博士研究生导师",
+          "department_code": "dermatology",
+          "specialty": "化妆品皮肤病、激素依赖性皮炎、玫瑰痤疮和皮肤癌的早期诊断治疗，以及皮肤科常见病诊治",
+          "official_profile_url": "https://ydsy.hrbmu.edu.cn/info/1176/4562.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hrb-hrbmu4-doctor-shao-qingliang",
+          "name": "邵庆亮",
+          "professional_title": "主任医师、教授、博士生导师",
+          "department_code": "pediatrics",
+          "specialty": "儿科、新生儿科常见病、多发病及疑难杂症，尤其新生儿危急重症抢救、早产儿救治管理和脑损伤诊治",
+          "official_profile_url": "https://ydsy.hrbmu.edu.cn/info/1523/3319.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "hrb-hrbmu4-doctor-zhou-bin",
+          "name": "周彬",
+          "professional_title": "主任医师、医学博士、硕士研究生导师",
+          "department_code": "otolaryngology",
+          "specialty": "耳鼻喉科疑难杂症、耳科疾病、小儿耳鼻喉疾病及耳鼻咽喉微创手术",
+          "official_profile_url": "https://ydsy.hrbmu.edu.cn/info/1492/3544.htm",
+          "source_checked_at": "2026-12-05"
         }
       ],
       "reviews": [],

@@ -42,6 +42,78 @@
           "specialty": "心血管内科与冠心病诊疗",
           "official_profile_url": "https://www.spph-sx.com/info/3042/52978.htm",
           "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "xa-spph-doctor-wei-yiqun",
+          "name": "魏益群",
+          "professional_title": "主任医师",
+          "department_code": "respiratory",
+          "specialty": "肺部感染、支气管哮喘、慢阻肺、呼吸衰竭、肺癌、间质性肺病诊治",
+          "official_profile_url": "https://www.spph-sx.com/info/2942/67228.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "xa-spph-doctor-hu-jun",
+          "name": "胡军",
+          "professional_title": "副主任医师",
+          "department_code": "neurology",
+          "specialty": "脑血管病、颈动脉粥样硬化、脑血管病介入治疗、神经重症及神经系统疑难罕见病",
+          "official_profile_url": "https://www.spph-sx.com/info/2982/52759.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "xa-spph-doctor-liu-guisheng",
+          "name": "刘贵生",
+          "professional_title": "主任医师",
+          "department_code": "gastroenterology",
+          "specialty": "肝硬化食管胃静脉曲张出血及内痔内镜下诊疗，肝胆胰疾病内镜微创治疗",
+          "official_profile_url": "https://www.spph-sx.com/info/3022/52876.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "xa-spph-doctor-jiao-fuyong",
+          "name": "焦富勇",
+          "professional_title": "主任医师",
+          "department_code": "pediatrics",
+          "specialty": "小儿神经精神疾病、小儿呼吸及心肾血液疾病、儿科疑难杂症及感染神经系统疾病",
+          "official_profile_url": "https://www.spph-sx.com/info/2908/52241.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "xa-spph-doctor-liu-shizhang",
+          "name": "刘时璋",
+          "professional_title": "主任医师",
+          "department_code": "orthopedics",
+          "specialty": "关节及运动医学疾病，机器人手术，髋膝等关节置换和翻修，微创关节镜诊疗",
+          "official_profile_url": "https://www.spph-sx.com/info/3102/52431.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "xa-spph-doctor-yang-li",
+          "name": "杨励",
+          "professional_title": "主任医师",
+          "department_code": "dermatology",
+          "specialty": "银屑病、特应性皮炎、湿疹、痤疮及过敏性疾病，炎症、感染性皮肤病和皮肤肿瘤诊治",
+          "official_profile_url": "https://www.spph-sx.com/info/3123/52631.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "xa-spph-doctor-zhang-jian",
+          "name": "张坚",
+          "professional_title": "主任医师",
+          "department_code": "ophthalmology",
+          "specialty": "屈光白内障超声乳化手术、微创玻璃体切除手术及糖尿病视网膜病变诊治",
+          "official_profile_url": "https://www.spph-sx.com/info/3177/53107.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "xa-spph-doctor-liu-hui",
+          "name": "刘晖",
+          "professional_title": "主任医师",
+          "department_code": "otolaryngology",
+          "specialty": "中耳疾病、耳聋眩晕、鼻及鼻窦疾病、头颈部肿瘤及儿童耳鼻咽喉疾病诊治",
+          "official_profile_url": "https://www.spph-sx.com/info/3082/52277.htm",
+          "source_checked_at": "2026-12-05"
         }
       ],
       "reviews": [],
