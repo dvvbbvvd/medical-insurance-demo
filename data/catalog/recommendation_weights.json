@@ -7,7 +7,14 @@
     "secondary": 18,
     "primary": 10
   },
-  "specialty_points": 10,
+  "specialty_points_by_designation": {
+    "national_key_specialty": 10,
+    "provincial_key_specialty": 8,
+    "regional_medical_center": 8,
+    "government_recognized": 7,
+    "hospital_distinctive_center": 6,
+    "hospital_feature_clinic": 4
+  },
   "specialty_bonus_cap": 20,
   "doctor_title_points": {
     "主任医师": 15,

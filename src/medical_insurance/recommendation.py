@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from medical_insurance.emergency import EmergencyDetector, EmergencySignal
 from medical_insurance.hospitals import HospitalCatalog
 from medical_insurance.models import (
+    DesignationKind,
     HospitalEvidence,
     HospitalLevel,
     HospitalScore,
@@ -114,7 +115,7 @@ class RecommendationConfig(BaseModel):
     doctor_max_points: int = Field(ge=1)
     review_max_points: int = Field(ge=1)
     hospital_level_points: dict[HospitalLevel, int]
-    specialty_points: int = Field(ge=0)
+    specialty_points_by_designation: dict[DesignationKind, int]
     specialty_bonus_cap: int = Field(ge=0)
     doctor_title_points: dict[str, int]
     doctor_department_points: int = Field(ge=0)
@@ -148,6 +149,13 @@ class RecommendationConfig(BaseModel):
             raise ValueError("医院等级权重必须且只能包含一级、二级和三级")
         if any(points < 0 for points in self.hospital_level_points.values()):
             raise ValueError("医院等级权重不能为负")
+        if set(self.specialty_points_by_designation) != set(DesignationKind):
+            raise ValueError("科室独特优势权重必须且只能包含六类证据")
+        if any(
+            points < 0
+            for points in self.specialty_points_by_designation.values()
+        ):
+            raise ValueError("科室独特优势权重不能为负")
         if any(points < 0 for points in self.doctor_title_points.values()):
             raise ValueError("医生职称权重不能为负")
         return self
@@ -173,7 +181,10 @@ def _score_official_evidence(
         if specialty.department_code == department_code
     ]
     specialty_points = min(
-        len(matching_specialties) * config.specialty_points,
+        sum(
+            config.specialty_points_by_designation[item.designation]
+            for item in matching_specialties
+        ),
         config.specialty_bonus_cap,
     )
     points = min(
@@ -186,7 +197,7 @@ def _score_official_evidence(
     ]
     if matching_specialties:
         reasons.append(
-            f"目标科室有 {len(matching_specialties)} 项官方重点专科或认定证据，"
+            f"目标科室有 {len(matching_specialties)} 项科室独特优势证据，"
             f"计 {specialty_points} 分。"
         )
     evidence_ids = [source.source_id for source in hospital.grade_sources]

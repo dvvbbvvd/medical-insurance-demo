@@ -110,6 +110,90 @@ def test_tertiary_specialty_chief_doctor_and_no_reviews(
     assert result.total_or_comparable_points == pytest.approx(86.7)
 
 
+def test_specialty_points_follow_designation_and_cap_at_twenty(
+    make_hospital: Callable[..., HospitalEvidence],
+) -> None:
+    config = RecommendationConfig.from_file(WEIGHTS)
+    hospital = make_hospital(
+        specialties=[
+            {
+                "department_code": "cardiology",
+                "department_name": "心血管内科",
+                "designation": "national_key_specialty",
+                "strength_summary": "冠心病国家临床重点专科",
+                "focus_terms": ["冠心病"],
+                "source": {
+                    "source_id": "strength-national",
+                    "institution": "测试卫生健康部门",
+                    "url": "https://example.com/strength-national",
+                    "title": "国家临床重点专科名单",
+                    "published_at": "2025-01-01",
+                    "checked_at": "2026-12-01",
+                },
+            },
+            {
+                "department_code": "cardiology",
+                "department_name": "心血管内科",
+                "designation": "hospital_distinctive_center",
+                "strength_summary": "医院官网设有冠心病介入诊疗中心",
+                "focus_terms": ["冠心病", "介入治疗"],
+                "source": {
+                    "source_id": "strength-center",
+                    "institution": "测试医院",
+                    "url": "https://hospital.example/cardiology-center",
+                    "title": "冠心病介入诊疗中心",
+                    "published_at": None,
+                    "checked_at": "2026-12-01",
+                },
+            },
+            {
+                "department_code": "cardiology",
+                "department_name": "心血管内科",
+                "designation": "hospital_feature_clinic",
+                "strength_summary": "医院官网设有心律失常专病门诊",
+                "focus_terms": ["心律失常"],
+                "source": {
+                    "source_id": "strength-clinic",
+                    "institution": "测试医院",
+                    "url": "https://hospital.example/arrhythmia-clinic",
+                    "title": "心律失常专病门诊",
+                    "published_at": None,
+                    "checked_at": "2026-12-01",
+                },
+            },
+            {
+                "department_code": "cardiology",
+                "department_name": "心血管内科",
+                "designation": "provincial_key_specialty",
+                "strength_summary": "省心血管临床重点专科",
+                "focus_terms": ["心血管疾病"],
+                "source": {
+                    "source_id": "strength-provincial",
+                    "institution": "测试卫生健康部门",
+                    "url": "https://example.com/strength-provincial",
+                    "title": "省级临床重点专科名单",
+                    "published_at": "2025-01-01",
+                    "checked_at": "2026-12-01",
+                },
+            },
+        ]
+    )
+
+    result = score_hospital(
+        hospital,
+        department_code="cardiology",
+        symptom_terms=["胸闷"],
+        as_of=date(2026, 12, 5),
+        config=config,
+    )
+
+    assert config.specialty_points_by_designation[
+        "hospital_distinctive_center"
+    ] == 6
+    assert result.official_points == 45
+    assert "科室独特优势" in "\n".join(result.reasons)
+
+
 def test_large_moderate_sample_is_scored_but_single_review_is_insufficient(
     make_hospital: Callable[..., HospitalEvidence],
 ) -> None:
