@@ -221,6 +221,40 @@ class PaymentTier(DomainModel):
         return self
 
 
+class PaymentLayer(DomainModel):
+    """第一支付层限额以上的基金支付层。"""
+
+    layer_id: str = Field(min_length=1)
+    label: str = Field(min_length=1)
+    lower_fen: int = Field(ge=0)
+    upper_fen: int | None = Field(default=None, ge=0)
+    rate: Decimal = Field(ge=Decimal("0"), le=Decimal("1"))
+    annual_limit_fen: int | None = Field(default=None, ge=0)
+    evidence_ids: list[str] = Field(min_length=1)
+
+    _validate_rate = field_validator("rate", mode="before")(_validated_rate)
+
+    @model_validator(mode="after")
+    def validate_bounds(self) -> PaymentLayer:
+        if self.upper_fen is not None and self.upper_fen <= self.lower_fen:
+            raise ValueError("附加支付层上限必须大于下限")
+        return self
+
+
+class TierSelection(StrEnum):
+    """支付段比例的应用方式。"""
+
+    progressive = "progressive"
+    whole_bill = "whole_bill"
+
+
+class TierBasis(StrEnum):
+    """整笔适用一个比例时，用于命中档位的金额。"""
+
+    payable_base = "payable_base"
+    total_cost = "total_cost"
+
+
 class RuleEvidence(DomainModel):
     evidence_id: str = Field(min_length=1)
     document_id: str = Field(min_length=1)
@@ -238,6 +272,11 @@ class RuleGap(DomainModel):
     missing_fields: list[str] = Field(default_factory=list)
     missing_conditions: list[str] = Field(default_factory=list)
     explanation: str = Field(min_length=1)
+    insurance_type: InsuranceType | None = None
+    person_category: PersonCategory | None = None
+    hospital_level: HospitalLevel | None = None
+    treatment_scope: TreatmentScope | None = None
+    filing_scenario: FilingScenario | None = None
 
 
 class CoverageRegion(DomainModel):
@@ -271,6 +310,8 @@ class PolicyRule(DomainModel):
     effective_to: date | None = None
     version: str = Field(min_length=1)
     notes: str = ""
+    hospitalization_sequence_min: int = Field(default=1, ge=1)
+    hospitalization_sequence_max: int | None = Field(default=None, ge=1)
 
     region_code: str = ""
     treatment_scope: TreatmentScope = TreatmentScope.cross_province
@@ -282,9 +323,17 @@ class PolicyRule(DomainModel):
     )
     rate_adjustment_points: Decimal = Decimal("0")
     payment_tiers: list[PaymentTier] = Field(default_factory=list)
+    tier_selection: TierSelection = TierSelection.progressive
+    tier_basis: TierBasis = TierBasis.payable_base
     annual_limit_fen: int | None = Field(default=None, ge=0)
     annual_limit_scope: str | None = None
     calculation_component: str = "basic_fund"
+    age_min: int | None = Field(default=None, ge=0, le=150)
+    age_max: int | None = Field(default=None, ge=0, le=150)
+    contribution_tier: str | None = Field(default=None, min_length=1)
+    retirement_batch: str | None = Field(default=None, min_length=1)
+    hospital_subtype: str | None = Field(default=None, min_length=1)
+    secondary_payments: list[PaymentLayer] = Field(default_factory=list)
     evidence: list[RuleEvidence] = Field(default_factory=list)
     required_inputs: list[str] = Field(default_factory=list)
 
@@ -318,10 +367,21 @@ class PolicyRule(DomainModel):
     def validate_rule(self) -> PolicyRule:
         if self.effective_to is not None and self.effective_to < self.effective_from:
             raise ValueError("规则失效日期不能早于生效日期")
+        if (
+            self.hospitalization_sequence_max is not None
+            and self.hospitalization_sequence_max < self.hospitalization_sequence_min
+        ):
+            raise ValueError("住院次数上限不能小于下限")
         if not self.rate_adjustment_points.is_finite():
             raise ValueError("支付比例调整必须是有限数值")
+        if (
+            self.age_min is not None
+            and self.age_max is not None
+            and self.age_max < self.age_min
+        ):
+            raise ValueError("年龄上限不能小于年龄下限")
 
-        if not self.payment_tiers:
+        if not self.payment_tiers and not self.secondary_payments:
             return self
 
         if not self.evidence:
@@ -334,8 +394,8 @@ class PolicyRule(DomainModel):
         known_evidence_ids = set(evidence_ids)
         referenced_evidence_ids = {
             evidence_id
-            for tier in self.payment_tiers
-            for evidence_id in tier.evidence_ids
+            for payment in [*self.payment_tiers, *self.secondary_payments]
+            for evidence_id in payment.evidence_ids
         }
         unknown_references = referenced_evidence_ids - known_evidence_ids
         if unknown_references:
@@ -344,14 +404,26 @@ class PolicyRule(DomainModel):
                 + "、".join(sorted(unknown_references))
             )
 
-        previous_upper = 0
-        for index, tier in enumerate(self.payment_tiers):
-            expected_lower = 0 if index == 0 else previous_upper
-            if tier.lower_fen != expected_lower:
-                raise ValueError("支付段必须连续、升序且不重叠")
-            previous_upper = tier.upper_fen
-            if index < len(self.payment_tiers) - 1 and previous_upper is None:
-                raise ValueError("只有最后一个支付段可以不设上限")
+        if self.payment_tiers:
+            previous_upper = 0
+            for index, tier in enumerate(self.payment_tiers):
+                expected_lower = 0 if index == 0 else previous_upper
+                if tier.lower_fen != expected_lower:
+                    raise ValueError("支付段必须连续、升序且不重叠")
+                previous_upper = tier.upper_fen
+                if index < len(self.payment_tiers) - 1 and previous_upper is None:
+                    raise ValueError("只有最后一个支付段可以不设上限")
+
+        previous_upper = None
+        for index, layer in enumerate(self.secondary_payments):
+            if previous_upper is not None and layer.lower_fen != previous_upper:
+                raise ValueError("附加支付层必须连续、升序且不重叠")
+            previous_upper = layer.upper_fen
+            if (
+                index < len(self.secondary_payments) - 1
+                and previous_upper is None
+            ):
+                raise ValueError("只有最后一个附加支付层可以不设上限")
 
         supported_fields = {
             supported
@@ -361,6 +433,14 @@ class PolicyRule(DomainModel):
         required_supports = {
             "deductible_fen",
             *(f"payment_tiers[{index}].rate" for index in range(len(self.payment_tiers))),
+            *(
+                f"secondary_payments[{index}].lower_fen"
+                for index in range(len(self.secondary_payments))
+            ),
+            *(
+                f"secondary_payments[{index}].rate"
+                for index in range(len(self.secondary_payments))
+            ),
         }
         if self.pre_fund_self_pay_rate is not None:
             required_supports.add("pre_fund_self_pay_rate")
@@ -369,6 +449,17 @@ class PolicyRule(DomainModel):
         if self.annual_limit_fen is not None:
             required_supports.add("annual_limit_fen")
             required_supports.add("annual_limit_scope")
+        if self.tier_basis is TierBasis.total_cost:
+            required_supports.add("tier_basis")
+        for index, layer in enumerate(self.secondary_payments):
+            if layer.upper_fen is not None:
+                required_supports.add(
+                    f"secondary_payments[{index}].upper_fen"
+                )
+            if layer.annual_limit_fen is not None:
+                required_supports.add(
+                    f"secondary_payments[{index}].annual_limit_fen"
+                )
         missing_supports = required_supports - supported_fields
         if missing_supports:
             raise ValueError(
@@ -456,6 +547,11 @@ class CalculationInput(DomainModel):
     full_self_pay_fen: int
     partial_first_self_pay_fen: int
     remaining_cap_fen: int | None = None
+    hospitalization_sequence: int = Field(default=1, ge=1)
+    age: int | None = Field(default=None, ge=0, le=150)
+    contribution_tier: str | None = Field(default=None, min_length=1)
+    retirement_batch: str | None = Field(default=None, min_length=1)
+    hospital_subtype: str | None = Field(default=None, min_length=1)
 
     @model_validator(mode="after")
     def validate_amounts(self) -> CalculationInput:
@@ -500,9 +596,11 @@ class CalculationResult(DomainModel):
     deductible_applied_fen: int
     payable_base_fen: int
     uncapped_payment_fen: int
+    primary_payment_fen: int = Field(default=0, ge=0)
+    secondary_payment_fen: int = Field(default=0, ge=0)
     basic_payment_fen: int
     cap_limited_fen: int
-    annual_limit_applied_fen: int = 0
+    annual_limit_applied_fen: int | None = None
     full_self_pay_fen: int
     partial_first_self_pay_fen: int
     coinsurance_fen: int
@@ -511,6 +609,69 @@ class CalculationResult(DomainModel):
     tier_breakdown: list[TierCalculation] = Field(default_factory=list)
     effective_rate_notes: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
+
+
+class CandidateCalculation(DomainModel):
+    """一条合法候选规则及其完整测算快照。"""
+
+    rule_id: str = Field(min_length=1)
+    rule: PolicyRule
+    result: CalculationResult
+    conditions: dict[str, str | int | None] = Field(default_factory=dict)
+
+
+class ReimbursementRange(DomainModel):
+    """仅由未确定细分条件形成的基金支付与个人负担范围。"""
+
+    candidate_results: list[CandidateCalculation]
+    fund_payment_min_fen: int = Field(ge=0)
+    fund_payment_max_fen: int = Field(ge=0)
+    personal_total_min_fen: int = Field(ge=0)
+    personal_total_max_fen: int = Field(ge=0)
+    missing_conditions: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_range(self) -> ReimbursementRange:
+        if not self.candidate_results:
+            raise ValueError("候选结果不能为空")
+        if self.fund_payment_min_fen > self.fund_payment_max_fen:
+            raise ValueError("基金支付范围上下界顺序错误")
+        if self.personal_total_min_fen > self.personal_total_max_fen:
+            raise ValueError("个人负担范围上下界顺序错误")
+
+        rule_ids = [candidate.rule_id for candidate in self.candidate_results]
+        if len(rule_ids) != len(set(rule_ids)):
+            raise ValueError("候选结果中的规则 ID 必须唯一")
+
+        candidate_fund_payments = [
+            candidate.result.basic_payment_fen
+            for candidate in self.candidate_results
+        ]
+        candidate_personal_totals = [
+            candidate.result.personal_total_fen
+            for candidate in self.candidate_results
+        ]
+        if self.fund_payment_min_fen != min(candidate_fund_payments):
+            raise ValueError("基金支付下限与候选结果不一致")
+        if self.fund_payment_max_fen != max(candidate_fund_payments):
+            raise ValueError("基金支付上限与候选结果不一致")
+        if self.personal_total_min_fen != min(candidate_personal_totals):
+            raise ValueError("个人负担下限与候选结果不一致")
+        if self.personal_total_max_fen != max(candidate_personal_totals):
+            raise ValueError("个人负担上限与候选结果不一致")
+        for candidate in self.candidate_results:
+            medical_total_fen = (
+                candidate.result.policy_scope_fen
+                + candidate.result.full_self_pay_fen
+                + candidate.result.partial_first_self_pay_fen
+            )
+            if candidate.result.personal_total_fen > medical_total_fen:
+                raise ValueError("个人负担不能超过医疗总费用")
+        return self
+
+
+HistoryResult = CalculationResult | ReimbursementRange
 
 
 class IntentSample(DomainModel):

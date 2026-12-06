@@ -3,7 +3,72 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from medical_insurance.models import CalculationInput, PolicyDocument, PolicyRule
+from medical_insurance.models import (
+    CalculationInput,
+    PolicyDocument,
+    PolicyRule,
+    ReimbursementRange,
+)
+
+
+def test_rule_accepts_optional_condition_and_secondary_layer(
+    make_rule,
+) -> None:
+    rule = make_rule(
+        age_min=60,
+        age_max=None,
+        evidence=[
+            {
+                "evidence_id": "deductible",
+                "document_id": "shanghai-employee-2026",
+                "anchor": "deductible",
+                "supports": ["deductible_fen"],
+                "quoted_text": "起付标准为1500元。",
+                "derivation": "原文数值直接映射。",
+                "checked_by": "A",
+                "checked_at": "2026-12-06",
+            },
+            {
+                "evidence_id": "secondary-rate",
+                "document_id": "shanghai-employee-2026",
+                "anchor": "supplementary-payment",
+                "supports": [
+                    "secondary_payments[0].lower_fen",
+                    "secondary_payments[0].rate",
+                ],
+                "quoted_text": "统筹基金最高支付限额以上的部分，由附加基金支付80%。",
+                "derivation": "原文限额与比例直接映射。",
+                "checked_by": "A",
+                "checked_at": "2026-12-06",
+            }
+        ],
+        secondary_payments=[
+            {
+                "layer_id": "supplementary",
+                "label": "统筹限额以上附加基金",
+                "lower_fen": 67_000_000,
+                "upper_fen": None,
+                "rate": "0.80",
+                "annual_limit_fen": None,
+                "evidence_ids": ["secondary-rate"],
+            }
+        ],
+    )
+    assert rule.age_min == 60
+    assert rule.secondary_payments[0].rate == Decimal("0.80")
+
+
+def test_range_requires_candidate_results_and_consistent_bounds() -> None:
+    with pytest.raises(ValueError, match="候选结果"):
+        ReimbursementRange(
+            candidate_results=[],
+            fund_payment_min_fen=0,
+            fund_payment_max_fen=0,
+            personal_total_min_fen=0,
+            personal_total_max_fen=0,
+            missing_conditions=[],
+            warnings=[],
+        )
 
 
 def test_calculation_input_rejects_negative_and_inconsistent_amounts() -> None:
@@ -24,6 +89,49 @@ def test_calculation_input_rejects_negative_and_inconsistent_amounts() -> None:
         CalculationInput(**base)
     with pytest.raises(ValidationError):
         CalculationInput(**{**base, "full_self_pay_fen": -1})
+
+
+def test_calculation_input_defaults_to_first_hospitalization() -> None:
+    data = CalculationInput(
+        insured_region_code="110000",
+        treatment_region_code="440100",
+        insurance_type="employee",
+        person_category="active_employee",
+        filing_type="long_term",
+        hospital_level="secondary",
+        settlement_date="2026-12-06",
+        total_cost_fen=100,
+        full_self_pay_fen=0,
+        partial_first_self_pay_fen=0,
+    )
+
+    assert data.hospitalization_sequence == 1
+
+
+def test_calculation_input_rejects_zero_hospitalization_sequence() -> None:
+    with pytest.raises(ValidationError):
+        CalculationInput(
+            insured_region_code="110000",
+            treatment_region_code="440100",
+            insurance_type="employee",
+            person_category="active_employee",
+            filing_type="long_term",
+            hospital_level="secondary",
+            settlement_date="2026-12-06",
+            total_cost_fen=100,
+            full_self_pay_fen=0,
+            partial_first_self_pay_fen=0,
+            hospitalization_sequence=0,
+        )
+
+
+def test_policy_rule_rejects_reversed_hospitalization_sequence_bounds() -> None:
+    payload = valid_rule()
+    payload["hospitalization_sequence_min"] = 2
+    payload["hospitalization_sequence_max"] = 1
+
+    with pytest.raises(ValidationError, match="住院次数上限"):
+        PolicyRule.model_validate(payload)
 
 
 def test_policy_rule_rejects_rate_outside_zero_to_one() -> None:
@@ -144,6 +252,15 @@ def test_rule_requires_evidence_for_each_unique_id() -> None:
     payload = valid_rule()
     payload["evidence"] = []
     with pytest.raises(ValidationError, match="规则必须包含证据"):
+        PolicyRule.model_validate(payload)
+
+
+def test_total_cost_tier_basis_requires_supporting_evidence() -> None:
+    payload = valid_rule()
+    payload["tier_selection"] = "whole_bill"
+    payload["tier_basis"] = "total_cost"
+
+    with pytest.raises(ValidationError, match=r"tier_basis"):
         PolicyRule.model_validate(payload)
 
 
