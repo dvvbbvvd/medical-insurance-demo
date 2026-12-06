@@ -1,14 +1,20 @@
 from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
-from medical_insurance.calculator import calculate_reimbursement_range
+from medical_insurance.calculator import (
+    calculate_reimbursement_range,
+    calculate_rough_reimbursement_range,
+)
 from medical_insurance.history import (
     HistoryRepository,
     SessionHistoryRepository,
     SQLiteHistoryRepository,
     create_history_repository,
 )
-from medical_insurance.models import ReimbursementRange
+from medical_insurance.models import (
+    ReimbursementRange,
+    RoughReimbursementEstimate,
+)
 from medical_insurance.policy_loader import load_policy_package
 from medical_insurance.policy_repository import PolicyRepository
 
@@ -86,6 +92,52 @@ def test_session_history_round_trip_keeps_range_result(
     record = repo.list_records()[0]
     assert isinstance(record.result, ReimbursementRange)
     assert record.result.candidate_results[1].result.personal_total_fen == 79_000
+
+
+def test_sqlite_history_round_trip_keeps_rough_result_without_rule(
+    tmp_path,
+    make_input,
+) -> None:
+    data = make_input(
+        total_cost_fen=1_200_000,
+        full_self_pay_fen=120_000,
+        partial_first_self_pay_fen=60_000,
+    )
+    result = calculate_rough_reimbursement_range(data)
+    repo = HistoryRepository(tmp_path / "demo.db")
+
+    repo.save(data, result, rule=None, document=None)
+
+    record = repo.list_records()[0]
+    assert isinstance(record.result, RoughReimbursementEstimate)
+    assert record.result.fund_payment_min_fen == 408_000
+    assert record.result.fund_payment_max_fen == 714_000
+    assert record.result.personal_total_min_fen == 486_000
+    assert record.result.personal_total_max_fen == 792_000
+    assert record.rule_id == ""
+    assert record.rule_snapshot is None
+    assert record.document_snapshot is None
+
+
+def test_session_history_round_trip_keeps_rough_result_without_rule(
+    make_input,
+) -> None:
+    data = make_input(
+        total_cost_fen=1_200_000,
+        full_self_pay_fen=120_000,
+        partial_first_self_pay_fen=60_000,
+    )
+    result = calculate_rough_reimbursement_range(data)
+    namespace: dict[str, object] = {}
+    repo = SessionHistoryRepository(namespace)
+
+    repo.save(data, result, rule=None, document=None)
+
+    record = repo.list_records()[0]
+    assert isinstance(record.result, RoughReimbursementEstimate)
+    assert record.result.policy_scope_fen == 1_020_000
+    assert record.rule_snapshot is None
+    assert record.document_snapshot is None
 
 
 def test_history_schema_has_no_question_or_identity_columns(tmp_path) -> None:

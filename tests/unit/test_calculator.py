@@ -2,6 +2,7 @@ from decimal import Decimal
 
 import pytest
 
+import medical_insurance.calculator as calculator_module
 from medical_insurance.calculator import (
     calculate_reimbursement,
     calculate_reimbursement_range,
@@ -761,3 +762,22 @@ def test_range_returns_min_max_over_candidate_rules(
     assert result.personal_total_min_fen == 23_500
     assert result.personal_total_max_fen == 49_000
     assert result.missing_conditions == ["缴费档次"]
+
+
+def test_rough_range_uses_fixed_course_demo_rates(make_input) -> None:
+    result = calculator_module.calculate_rough_reimbursement_range(
+        make_input(
+            total_cost_fen=1_200_000,
+            full_self_pay_fen=120_000,
+            partial_first_self_pay_fen=60_000,
+        )
+    )
+
+    assert result.policy_scope_fen == 1_020_000
+    assert result.fund_payment_min_fen == 408_000
+    assert result.fund_payment_max_fen == 714_000
+    assert result.personal_total_min_fen == 486_000
+    assert result.personal_total_max_fen == 792_000
+    assert result.fund_rate_min == Decimal("0.40")
+    assert result.fund_rate_max == Decimal("0.70")
+    assert any("课程演示粗估" in item for item in result.warnings)

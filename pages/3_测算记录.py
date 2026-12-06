@@ -17,7 +17,10 @@ import streamlit as st
 import medical_insurance.ui.runtime as runtime
 from medical_insurance.config import DEMO_DISCLAIMER, HISTORY_STORAGE_MODE
 from medical_insurance.history import create_history_repository
-from medical_insurance.models import ReimbursementRange
+from medical_insurance.models import (
+    ReimbursementRange,
+    RoughReimbursementEstimate,
+)
 from medical_insurance.ui.formatting import format_fen
 from medical_insurance.ui.runtime import RuntimeUnavailable, get_runtime
 
@@ -82,11 +85,21 @@ def _fund_payment_text(result) -> str:
             f"{format_fen(result.fund_payment_min_fen)} – "
             f"{format_fen(result.fund_payment_max_fen)}"
         )
+    if isinstance(result, RoughReimbursementEstimate):
+        return (
+            f"{format_fen(result.fund_payment_min_fen)} – "
+            f"{format_fen(result.fund_payment_max_fen)}"
+        )
     return format_fen(result.basic_payment_fen)
 
 
 def _personal_total_text(result) -> str:
     if isinstance(result, ReimbursementRange):
+        return (
+            f"{format_fen(result.personal_total_min_fen)} – "
+            f"{format_fen(result.personal_total_max_fen)}"
+        )
+    if isinstance(result, RoughReimbursementEstimate):
         return (
             f"{format_fen(result.personal_total_min_fen)} – "
             f"{format_fen(result.personal_total_max_fen)}"
@@ -99,8 +112,8 @@ st.dataframe(
     pd.DataFrame(
         [
             {
-                "记录 ID": record.record_id,
                 "个人负担合计（元）": _personal_total_text(record.result),
+                "记录 ID": record.record_id,
                 "保存时间（本地）": record.created_at
                 .astimezone()
                 .strftime("%Y-%m-%d %H:%M:%S"),
@@ -129,7 +142,14 @@ for record in records:
         result_kind = (
             "范围估算"
             if isinstance(record.result, ReimbursementRange)
+            else "课程演示粗估"
+            if isinstance(record.result, RoughReimbursementEstimate)
             else "精确估算"
+        )
+        rule_text = (
+            f" · 规则 `{record.rule_id}`"
+            if record.rule_id
+            else ""
         )
         st.markdown(
             f"记录 **#{record.record_id}** · "
@@ -139,8 +159,8 @@ for record in records:
             f"{record.data.person_category.value} · "
             f"{record.data.filing_type.value} · "
             f"{result_kind} · "
-            f"个人负担 **{personal_total}** · "
-            f"规则 `{record.rule_id}`"
+            f"个人负担 **{personal_total}**"
+            f"{rule_text}"
         )
         if isinstance(record.result, ReimbursementRange):
             with st.expander("查看保存时的候选规则明细"):
@@ -191,6 +211,22 @@ for record in records:
                     hide_index=True,
                     width="stretch",
                 )
+        if isinstance(record.result, RoughReimbursementEstimate):
+            fund_range = (
+                f"{format_fen(record.result.fund_payment_min_fen)} – "
+                f"{format_fen(record.result.fund_payment_max_fen)}"
+            )
+            st.markdown(
+                f"""
+**基金支付粗估：** {fund_range}
+
+**政策范围内费用：** {format_fen(record.result.policy_scope_fen)}
+
+**估算公式：** 政策范围内费用 × 40% 至 × 70%
+
+{"；".join(record.result.warnings)}
+"""
+            )
     with action_column:
         if st.button(
             "删除",
@@ -220,7 +256,7 @@ if st.button("清空全部历史", type="secondary", key="clear_history"):
 st.markdown("[返回报销测算](2_报销测算)")
 
 st.info(
-    "免责声明：历史金额来自保存时的规则与政策快照。本版本只展示有官方来源的"
-    "测算结果；未核验完整金额规则的地区会标注“条件不足”，不会生成金额。"
+    "免责声明：官方规则结果优先；官方参数不足时，页面会标注“条件不足”"
+    "并提供“课程演示粗估”。粗估中的 40% 和 70% 不是官方政策参数，"
     "历史记录不能作为后续医保结算或报销依据。"
 )

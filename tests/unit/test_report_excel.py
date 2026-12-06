@@ -2,7 +2,10 @@ from io import BytesIO
 
 from openpyxl import load_workbook
 
-from medical_insurance.calculator import calculate_reimbursement_range
+from medical_insurance.calculator import (
+    calculate_reimbursement_range,
+    calculate_rough_reimbursement_range,
+)
 from medical_insurance.report_excel import build_calculation_workbook
 
 
@@ -184,3 +187,55 @@ def test_policy_sheet_marks_pending_effective_date(
     )
 
     assert workbook["政策依据"]["B6"].value == "生效日期待核验"
+
+
+def test_rough_workbook_labels_formula_range_without_inventing_policy(
+    make_input,
+) -> None:
+    data = make_input(
+        total_cost_fen=1_200_000,
+        full_self_pay_fen=120_000,
+        partial_first_self_pay_fen=60_000,
+    )
+    result = calculate_rough_reimbursement_range(data)
+
+    workbook = load_workbook(
+        BytesIO(
+            build_calculation_workbook(
+                data,
+                result,
+                rule=None,
+                document=None,
+            )
+        )
+    )
+
+    assert workbook.sheetnames == [
+        "测算结果",
+        "计算过程",
+        "政策依据",
+        "规则缺口",
+    ]
+    result_values = [
+        cell.value
+        for row in workbook["测算结果"].iter_rows()
+        for cell in row
+    ]
+    step_values = [
+        cell.value
+        for row in workbook["计算过程"].iter_rows()
+        for cell in row
+    ]
+    policy_values = [
+        cell.value
+        for row in workbook["政策依据"].iter_rows()
+        for cell in row
+    ]
+    assert "课程演示粗估" in result_values
+    assert 4_080.0 in result_values
+    assert 7_140.0 in result_values
+    assert 4_860.0 in result_values
+    assert 7_920.0 in result_values
+    assert "政策范围内费用 × 40%" in step_values
+    assert "政策范围内费用 × 70%" in step_values
+    assert "无官方可计算规则" in policy_values

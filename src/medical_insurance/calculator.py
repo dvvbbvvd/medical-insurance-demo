@@ -13,6 +13,7 @@ from medical_insurance.models import (
     PolicyDocument,
     PolicyRule,
     ReimbursementRange,
+    RoughReimbursementEstimate,
     TierBasis,
     TierCalculation,
     TierSelection,
@@ -496,5 +497,52 @@ def calculate_reimbursement_range(
         warnings=[
             "范围仅覆盖所选规则下的合法细分条件；大病保险、医疗救助、"
             "目录差异和特殊人群待遇未纳入。"
+        ],
+    )
+
+
+def calculate_rough_reimbursement_range(
+    data: CalculationInput,
+) -> RoughReimbursementEstimate:
+    """政策参数不足时，使用清晰标注的课程演示比例估算金额范围。"""
+
+    fund_rate_min = Decimal("0.40")
+    fund_rate_max = Decimal("0.70")
+    policy_scope_fen = max(
+        data.total_cost_fen
+        - data.full_self_pay_fen
+        - data.partial_first_self_pay_fen,
+        0,
+    )
+    fund_payment_min_fen = _round_rate_to_fen(
+        policy_scope_fen,
+        fund_rate_min,
+    )
+    fund_payment_max_fen = _round_rate_to_fen(
+        policy_scope_fen,
+        fund_rate_max,
+    )
+    return RoughReimbursementEstimate(
+        policy_scope_fen=policy_scope_fen,
+        fund_payment_min_fen=fund_payment_min_fen,
+        fund_payment_max_fen=fund_payment_max_fen,
+        personal_total_min_fen=(
+            data.total_cost_fen - fund_payment_max_fen
+        ),
+        personal_total_max_fen=(
+            data.total_cost_fen - fund_payment_min_fen
+        ),
+        fund_rate_min=fund_rate_min,
+        fund_rate_max=fund_rate_max,
+        assumptions=[
+            "政策范围内费用 = 医疗总费用 - 目录外全自费 - 乙类先自付。",
+            "基金支付下限和上限分别按政策范围内费用的 40% 和 70% 估算。",
+        ],
+        warnings=[
+            "课程演示粗估：比例不是官方政策参数，仅用于展示报销范围。",
+            (
+                "未考虑起付线、人员类别、险种、备案折扣、医院等级、"
+                "年度限额、目录差异、大病保险和医疗救助等因素。"
+            ),
         ],
     )

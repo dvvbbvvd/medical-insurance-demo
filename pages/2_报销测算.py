@@ -22,6 +22,7 @@ import medical_insurance.ui.runtime as runtime_module
 from medical_insurance.calculator import (
     calculate_reimbursement,
     calculate_reimbursement_range,
+    calculate_rough_reimbursement_range,
 )
 from medical_insurance.config import DEFAULT_POLICIES_DIR, DEMO_DISCLAIMER
 from medical_insurance.models import (
@@ -36,6 +37,7 @@ from medical_insurance.models import (
     Region,
     RegionLevel,
     ReimbursementRange,
+    RoughReimbursementEstimate,
     SearchUnit,
 )
 from medical_insurance.regions import RegionCatalog
@@ -77,6 +79,7 @@ RESULT_STATE_KEYS = (
     "calculation_outcome",
     "calculation_result",
     "calculation_range",
+    "calculation_rough",
     "calculation_rules",
     "calculation_rule",
     "calculation_document",
@@ -89,6 +92,35 @@ RESULT_STATE_KEYS = (
 def _clear_result() -> None:
     for key in RESULT_STATE_KEYS:
         st.session_state.pop(key, None)
+
+
+def _store_rough_result(
+    data: CalculationInput,
+    gaps,
+) -> RoughReimbursementEstimate:
+    result = calculate_rough_reimbursement_range(data)
+    st.session_state["calculation_data"] = data
+    st.session_state["calculation_outcome"] = result
+    st.session_state["calculation_rough"] = result
+    st.session_state["excel_bytes"] = build_calculation_workbook(
+        data,
+        result,
+        rule_gaps=gaps,
+    )
+    try:
+        history = history_module.create_history_repository(
+            "default",
+            runtime_module.DEFAULT_DB_PATH,
+            st.session_state,
+        )
+        record_id = history.save(data, result)
+    except Exception as exc:
+        st.session_state["history_save_error"] = str(exc)
+        st.session_state["history_record_id"] = None
+    else:
+        st.session_state["history_save_error"] = None
+        st.session_state["history_record_id"] = record_id
+    return result
 
 
 def _region_label_for_code(
@@ -289,7 +321,8 @@ def _render_rule_gap(match: RuleMatch) -> None:
         f"""
 ### 匹配状态：条件不足
 
-系统找到了该参保地的政策缺口，但缺少完整参数，因此不会生成报销金额。
+系统找到了该参保地的政策缺口，但缺少官方测算所需的完整参数。
+下方仅提供明确标注的课程演示粗估。
 
 **缺失字段**
 
@@ -476,6 +509,72 @@ def _render_range_result(
     if st.session_state.get("history_save_error"):
         st.warning(
             "范围结果已显示，但未能保存到测算历史："
+            f"{st.session_state['history_save_error']}"
+        )
+    elif st.session_state.get("history_record_id") is not None:
+        st.caption(
+            f"已保存为匿名历史记录 #{st.session_state['history_record_id']}。"
+        )
+
+
+def _render_rough_result(
+    data: CalculationInput,
+    result: RoughReimbursementEstimate,
+) -> None:
+    fund_range = (
+        f"{format_fen(result.fund_payment_min_fen)} – "
+        f"{format_fen(result.fund_payment_max_fen)}"
+    )
+    personal_range = (
+        f"{format_fen(result.personal_total_min_fen)} – "
+        f"{format_fen(result.personal_total_max_fen)}"
+    )
+    st.divider()
+    st.markdown(
+        f"""
+### 测算结论（课程演示粗估）
+
+**基金支付粗估：** {fund_range}
+
+**个人负担粗估：** {personal_range}
+
+**政策范围内费用：** {format_fen(result.policy_scope_fen)}
+
+**估算公式：**
+
+- 基金支付下限：政策范围内费用 × 40%
+- 基金支付上限：政策范围内费用 × 70%
+
+本年度第 **{data.hospitalization_sequence}** 次住院。
+"""
+    )
+    st.warning(
+        "课程演示粗估：40% 和 70% 不是官方政策比例。估算未考虑起付线、"
+        "人员类别、险种、备案折扣、医院等级、年度限额、目录差异、"
+        "大病保险和医疗救助等因素。"
+    )
+    st.info(
+        "该区间只用于课程展示，帮助在官方参数不足时仍得到一个"
+        "可比较的金额范围，不能作为真实医保结算或报销依据。"
+    )
+    for assumption in result.assumptions:
+        st.caption(assumption)
+
+    excel_bytes = st.session_state.get("excel_bytes")
+    if isinstance(excel_bytes, bytes):
+        st.download_button(
+            "下载粗估 Excel",
+            data=excel_bytes,
+            file_name="异地就医医保课程粗估.xlsx",
+            mime=(
+                "application/vnd.openxmlformats-officedocument."
+                "spreadsheetml.sheet"
+            ),
+            key="download_rough_workbook",
+        )
+    if st.session_state.get("history_save_error"):
+        st.warning(
+            "粗估结果已显示，但未能保存到测算历史："
             f"{st.session_state['history_save_error']}"
         )
     elif st.session_state.get("history_record_id") is not None:
@@ -825,6 +924,7 @@ if submitted:
                 )
             except ValueError as exc:
                 st.error(f"范围估算失败：{exc}")
+                _store_rough_result(data, gaps)
             else:
                 st.success(
                     "范围可计算：缺少细分条件，已展示合法候选规则的范围。"
@@ -865,19 +965,22 @@ if submitted:
             or match.rule is None
         ):
             _render_non_computable_match(match, data, units, catalog)
+            _store_rough_result(data, gaps)
         else:
             rule = match.rule
             document = runtime.repository.get_document(rule.source_document_id)
             if document is None:
                 st.error(
                     "已匹配测算规则，但找不到对应政策依据，"
-                    "系统不会显示测算结果。"
+                    "改用课程演示粗估。"
                 )
+                _store_rough_result(data, gaps)
             else:
                 try:
                     result = calculate_reimbursement(data, rule)
                 except ValueError as exc:
                     st.error(f"规则参数不完整，无法计算：{exc}")
+                    _store_rough_result(data, gaps)
                 else:
                     st.success("可计算：已找到当前条件对应的有效规则。")
                     if match.warning:
@@ -917,6 +1020,7 @@ data = st.session_state.get("calculation_data")
 outcome = st.session_state.get("calculation_outcome")
 result = st.session_state.get("calculation_result")
 range_result = st.session_state.get("calculation_range")
+rough_result = st.session_state.get("calculation_rough")
 rule = st.session_state.get("calculation_rule")
 document = st.session_state.get("calculation_document")
 
@@ -940,5 +1044,7 @@ elif isinstance(range_result, ReimbursementRange) and data is not None:
         st.error(str(exc))
     else:
         _render_range_result(data, range_result, range_documents)
+elif isinstance(rough_result, RoughReimbursementEstimate) and data is not None:
+    _render_rough_result(data, rough_result)
 elif submitted and outcome is None:
-    st.info("请修正上方提示后重新测算。系统不会为未匹配规则生成金额。")
+    st.info("请先修正上方输入错误，再重新测算。")

@@ -5,7 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from medical_insurance.calculator import calculate_reimbursement
+from medical_insurance.calculator import (
+    calculate_reimbursement,
+    calculate_reimbursement_range,
+    calculate_rough_reimbursement_range,
+)
 from medical_insurance.models import CalculationInput
 from medical_insurance.policy_loader import load_policy_package
 from medical_insurance.regions import RegionCatalog
@@ -55,6 +59,79 @@ def test_every_required_city_has_payment_rule_or_official_gap() -> None:
     gapped = {gap.region_code for gap in package.rule_gaps}
 
     assert REQUIRED_CITY_CODES <= covered | gapped
+
+
+def test_every_required_insured_treatment_city_pair_has_a_reimbursement_amount() -> None:
+    package = load_policy_package("data/policies", "data/rules")
+    catalog = RegionCatalog(package.regions)
+    city_codes = sorted(REQUIRED_CITY_CODES)
+    basic_conditions = {
+        "110000": ("resident", "resident_adult"),
+        "120000": ("resident", "resident_adult"),
+        "310000": ("resident", "resident_adult"),
+        "500000": ("resident", "resident_adult"),
+        "440100": ("employee", "active_employee"),
+        "320100": ("employee", "active_employee"),
+        "230100": ("employee", "active_employee"),
+        "610100": ("employee", "active_employee"),
+        "330100": ("employee", "active_employee"),
+    }
+
+    for insured_region_code in city_codes:
+        insurance_type, person_category = basic_conditions[insured_region_code]
+        for treatment_region_code in city_codes:
+            data = CalculationInput.model_validate(
+                {
+                    "insured_region_code": insured_region_code,
+                    "treatment_region_code": treatment_region_code,
+                    "insurance_type": insurance_type,
+                    "person_category": person_category,
+                    "filing_type": "long_term",
+                    "hospital_level": "tertiary",
+                    "hospitalization_sequence": 1,
+                    "settlement_date": "2026-12-06",
+                    "total_cost_fen": 1_200_000,
+                    "full_self_pay_fen": 120_000,
+                    "partial_first_self_pay_fen": 60_000,
+                }
+            )
+
+            matched = match_policy_rule(
+                data,
+                package.rules,
+                package.rule_gaps,
+                catalog,
+            )
+
+            if matched.status is RuleMatchStatus.matched:
+                assert matched.rule is not None
+                result = calculate_reimbursement(data, matched.rule)
+                assert result.basic_payment_fen >= 0
+                continue
+            if matched.status is RuleMatchStatus.range_estimated:
+                assert matched.rules
+                result_range = calculate_reimbursement_range(
+                    data,
+                    matched.rules,
+                    {document.id: document for document in package.documents},
+                    matched.missing_conditions,
+                )
+                fund_min = result_range.fund_payment_min_fen
+                fund_max = result_range.fund_payment_max_fen
+                personal_min = result_range.personal_total_min_fen
+                personal_max = result_range.personal_total_max_fen
+            else:
+                rough = calculate_rough_reimbursement_range(data)
+                fund_min = rough.fund_payment_min_fen
+                fund_max = rough.fund_payment_max_fen
+                personal_min = rough.personal_total_min_fen
+                personal_max = rough.personal_total_max_fen
+                assert any("课程演示粗估" in item for item in rough.warnings)
+
+            assert fund_min <= fund_max
+            assert personal_min <= personal_max
+            assert fund_min >= 0
+            assert personal_max <= data.total_cost_fen
 
 
 def test_computable_cities_have_payment_rules() -> None:

@@ -15,6 +15,7 @@ from medical_insurance.models import (
     PolicyDocument,
     PolicyRule,
     ReimbursementRange,
+    RoughReimbursementEstimate,
     RuleGap,
 )
 from medical_insurance.policy_loader import load_policy_package
@@ -227,7 +228,35 @@ def test_cost_breakdown_chart_reconciles_to_total_cost(
     assert figure.layout.title.text == "费用构成（课程演示）"
 
 
-def test_condition_insufficient_hides_result_and_shows_missing_field(
+def _assert_rough_result_is_visible_and_saved(app: AppTest) -> None:
+    visible_text = "\n".join(
+        block.value
+        for block in [
+            *app.markdown,
+            *app.warning,
+            *app.info,
+        ]
+    )
+    outcome = app.session_state["calculation_outcome"]
+    rough_result = app.session_state["calculation_rough"]
+    history = app.session_state["medical_insurance_history"]
+
+    assert isinstance(outcome, RoughReimbursementEstimate)
+    assert outcome == rough_result
+    assert "课程演示粗估" in visible_text
+    assert "¥4,080.00 – ¥7,140.00" in visible_text
+    assert "¥4,860.00 – ¥7,920.00" in visible_text
+    assert "40%" in visible_text
+    assert "70%" in visible_text
+    assert len(app.get("download_button")) == 1
+    assert history[0].result == outcome
+    assert history[0].rule_snapshot is None
+    assert history[0].document_snapshot is None
+    assert app.session_state["history_record_id"] == 1
+    assert app.session_state["history_save_error"] is None
+
+
+def test_condition_insufficient_shows_rough_result_and_missing_field(
     app: AppTest,
 ) -> None:
     app.selectbox(key="insured_region_code").select("320100（南京市）")
@@ -235,11 +264,17 @@ def test_condition_insufficient_hides_result_and_shows_missing_field(
     app.button(key="calculate").click().run(timeout=10)
 
     assert "条件不足" in app.warning[0].value
-    visible_text = "\n".join(block.value for block in app.markdown)
+    visible_text = "\n".join(
+        block.value
+        for block in [
+            *app.markdown,
+            *app.warning,
+        ]
+    )
     assert "payment_tiers[0].rate" in visible_text
     assert "基本医保基金估算支付" not in visible_text
-    assert not app.get("download_button")
     assert "calculation_result" not in app.session_state
+    _assert_rough_result_is_visible_and_saved(app)
 
 
 def test_public_history_notice_is_visible(app: AppTest) -> None:
@@ -463,13 +498,21 @@ def test_history_save_failure_keeps_current_result(
     assert "excel_bytes" in app.session_state
 
 
-def test_policy_gap_region_is_labeled_and_hides_result(app: AppTest) -> None:
+def test_policy_gap_region_is_labeled_and_shows_rough_result(
+    app: AppTest,
+) -> None:
     app.selectbox(key="insured_region_code").select("110000（北京市）")
     app.selectbox(key="treatment_region_code").select("110000（北京市）")
     app.button(key="calculate").click().run(timeout=10)
 
     warning_text = "\n".join(item.value for item in app.warning)
-    visible_text = "\n".join(block.value for block in app.markdown)
+    visible_text = "\n".join(
+        block.value
+        for block in [
+            *app.markdown,
+            *app.warning,
+        ]
+    )
 
     assert not app.exception
     assert "条件不足" in warning_text
@@ -478,10 +521,10 @@ def test_policy_gap_region_is_labeled_and_hides_result(app: AppTest) -> None:
     assert "annual_limit_fen" in visible_text
     assert "基本医保基金估算支付" not in visible_text
     assert "calculation_result" not in app.session_state
-    assert not app.get("download_button")
+    _assert_rough_result_is_visible_and_saved(app)
 
 
-def test_region_without_policy_or_rule_is_labeled_unavailable(
+def test_region_without_policy_or_rule_is_labeled_and_shows_rough_result(
     app: AppTest,
 ) -> None:
     app.selectbox(key="insured_region_code").select("120000（天津市）")
@@ -493,10 +536,10 @@ def test_region_without_policy_or_rule_is_labeled_unavailable(
     assert not app.exception
     assert "暂无规则" in warnings
     assert "calculation_result" not in app.session_state
-    assert not app.get("download_button")
+    _assert_rough_result_is_visible_and_saved(app)
 
 
-def test_expired_rule_is_labeled_and_hides_result(app: AppTest) -> None:
+def test_expired_rule_is_labeled_and_shows_rough_result(app: AppTest) -> None:
     _fill_guangzhou_cross_province_case(app)
     app.date_input(key="settlement_date").set_value("2027-01-01")
     app.button(key="calculate").click().run(timeout=10)
@@ -507,4 +550,4 @@ def test_expired_rule_is_labeled_and_hides_result(app: AppTest) -> None:
     assert "规则已失效" in warnings
     assert "失效日期" in warnings
     assert "calculation_result" not in app.session_state
-    assert not app.get("download_button")
+    _assert_rough_result_is_visible_and_saved(app)

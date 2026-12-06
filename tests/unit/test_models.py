@@ -8,6 +8,7 @@ from medical_insurance.models import (
     PolicyDocument,
     PolicyRule,
     ReimbursementRange,
+    RoughReimbursementEstimate,
 )
 
 
@@ -307,4 +308,30 @@ def test_pending_policy_cannot_carry_a_placeholder_effective_date() -> None:
                 "effective_from": "2022-12-30",
                 "effective_date_status": "pending_verification",
             }
+        )
+
+
+def test_rough_estimate_rejects_reversed_fund_rate_range() -> None:
+    with pytest.raises(ValidationError, match="基金支付比例范围上下界顺序错误"):
+        RoughReimbursementEstimate(
+            policy_scope_fen=100_000,
+            fund_payment_min_fen=40_000,
+            fund_payment_max_fen=70_000,
+            personal_total_min_fen=30_000,
+            personal_total_max_fen=60_000,
+            fund_rate_min=Decimal("0.70"),
+            fund_rate_max=Decimal("0.40"),
+        )
+
+
+def test_rough_estimate_rejects_fund_payment_above_policy_scope() -> None:
+    with pytest.raises(ValidationError, match="基金支付上限不能超过政策范围内费用"):
+        RoughReimbursementEstimate(
+            policy_scope_fen=100_000,
+            fund_payment_min_fen=40_000,
+            fund_payment_max_fen=100_001,
+            personal_total_min_fen=0,
+            personal_total_max_fen=60_000,
+            fund_rate_min=Decimal("0.40"),
+            fund_rate_max=Decimal("0.70"),
         )

@@ -671,7 +671,37 @@ class ReimbursementRange(DomainModel):
         return self
 
 
-HistoryResult = CalculationResult | ReimbursementRange
+class RoughReimbursementEstimate(DomainModel):
+    """政策参数不足时，用于课程展示的简化基金支付范围。"""
+
+    policy_scope_fen: int = Field(ge=0)
+    fund_payment_min_fen: int = Field(ge=0)
+    fund_payment_max_fen: int = Field(ge=0)
+    personal_total_min_fen: int = Field(ge=0)
+    personal_total_max_fen: int = Field(ge=0)
+    fund_rate_min: Decimal = Field(ge=Decimal("0"), le=Decimal("1"))
+    fund_rate_max: Decimal = Field(ge=Decimal("0"), le=Decimal("1"))
+    assumptions: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_rough_range(self) -> RoughReimbursementEstimate:
+        if self.fund_rate_min > self.fund_rate_max:
+            raise ValueError("基金支付比例范围上下界顺序错误")
+        if self.fund_payment_min_fen > self.fund_payment_max_fen:
+            raise ValueError("基金支付范围上下界顺序错误")
+        if self.personal_total_min_fen > self.personal_total_max_fen:
+            raise ValueError("个人负担范围上下界顺序错误")
+        if self.fund_payment_max_fen > self.policy_scope_fen:
+            raise ValueError("基金支付上限不能超过政策范围内费用")
+        return self
+
+
+HistoryResult = (
+    CalculationResult
+    | ReimbursementRange
+    | RoughReimbursementEstimate
+)
 
 
 class IntentSample(DomainModel):

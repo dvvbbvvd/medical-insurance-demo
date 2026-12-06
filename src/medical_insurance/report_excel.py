@@ -16,6 +16,7 @@ from medical_insurance.models import (
     PolicyDocument,
     PolicyRule,
     ReimbursementRange,
+    RoughReimbursementEstimate,
     RuleGap,
 )
 
@@ -135,6 +136,38 @@ def _write_range_result_sheet(
         ("个人负担预计上限（元）", _yuan(result.personal_total_max_fen)),
         ("未定条件", "；".join(result.missing_conditions) or "无"),
         ("测算提示", "；".join(result.warnings) or "无"),
+    ]
+    for row_number, (label, value) in enumerate(rows, start=2):
+        sheet.cell(row=row_number, column=1, value=label)
+        cell = sheet.cell(row=row_number, column=2, value=value)
+        if isinstance(value, float):
+            cell.number_format = _MONEY_FORMAT
+
+    _style_key_value_rows(sheet, len(rows) + 1)
+    sheet.column_dimensions["A"].width = 30
+    sheet.column_dimensions["B"].width = 52
+    sheet.freeze_panes = "A3"
+
+
+def _write_rough_result_sheet(
+    sheet: Worksheet,
+    data: CalculationInput,
+    result: RoughReimbursementEstimate,
+) -> None:
+    _style_disclaimer(sheet)
+    rows: list[tuple[str, int | float | str]] = [
+        ("本年度第几次住院", data.hospitalization_sequence),
+        ("结算日期", data.settlement_date.isoformat()),
+        ("医疗总费用（元）", _yuan(data.total_cost_fen)),
+        ("目录外全自费（元）", _yuan(data.full_self_pay_fen)),
+        ("乙类先自付（元）", _yuan(data.partial_first_self_pay_fen)),
+        ("政策范围内费用（元）", _yuan(result.policy_scope_fen)),
+        ("基金支付粗估下限（元）", _yuan(result.fund_payment_min_fen)),
+        ("基金支付粗估上限（元）", _yuan(result.fund_payment_max_fen)),
+        ("个人负担粗估下限（元）", _yuan(result.personal_total_min_fen)),
+        ("个人负担粗估上限（元）", _yuan(result.personal_total_max_fen)),
+        ("结果类型", "课程演示粗估"),
+        ("测算提示", "；".join(result.warnings)),
     ]
     for row_number, (label, value) in enumerate(rows, start=2):
         sheet.cell(row=row_number, column=1, value=label)
@@ -288,6 +321,64 @@ def _write_range_steps_sheet(
         "G": 16,
         "H": 28,
     }
+    for column, width in widths.items():
+        sheet.column_dimensions[column].width = width
+    sheet.freeze_panes = "A4"
+
+
+def _write_rough_steps_sheet(
+    sheet: Worksheet,
+    result: RoughReimbursementEstimate,
+) -> None:
+    _style_disclaimer(sheet)
+    headers = ("步骤序号", "估算步骤", "公式", "结果（元）")
+    for column, header in enumerate(headers, start=1):
+        cell = sheet.cell(row=3, column=column, value=header)
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill("solid", fgColor="1F4E78")
+        cell.border = _THIN_BORDER
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+
+    rows: list[tuple[int, str, str, float]] = [
+        (
+            1,
+            "计算政策范围内费用",
+            "医疗总费用 - 目录外全自费 - 乙类先自付",
+            _yuan(result.policy_scope_fen),
+        ),
+        (
+            2,
+            "基金支付粗估下限",
+            "政策范围内费用 × 40%",
+            _yuan(result.fund_payment_min_fen),
+        ),
+        (
+            3,
+            "基金支付粗估上限",
+            "政策范围内费用 × 70%",
+            _yuan(result.fund_payment_max_fen),
+        ),
+        (
+            4,
+            "个人负担粗估下限",
+            "医疗总费用 - 基金支付粗估上限",
+            _yuan(result.personal_total_min_fen),
+        ),
+        (
+            5,
+            "个人负担粗估上限",
+            "医疗总费用 - 基金支付粗估下限",
+            _yuan(result.personal_total_max_fen),
+        ),
+    ]
+    for row_number, values in enumerate(rows, start=4):
+        for column, value in enumerate(values, start=1):
+            cell = sheet.cell(row=row_number, column=column, value=value)
+            cell.border = _THIN_BORDER
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+        sheet.cell(row=row_number, column=4).number_format = _MONEY_FORMAT
+
+    widths = {"A": 12, "B": 24, "C": 44, "D": 18}
     for column, width in widths.items():
         sheet.column_dimensions[column].width = width
     sheet.freeze_panes = "A4"
@@ -496,20 +587,52 @@ def _write_range_policy_sheet(
     sheet.freeze_panes = "A4"
 
 
+def _write_rough_policy_sheet(sheet: Worksheet) -> None:
+    _style_disclaimer(sheet)
+    rows = (
+        ("结果类型", "课程演示粗估"),
+        ("官方测算依据", "无官方可计算规则"),
+        (
+            "说明",
+            "政策参数不足，40% 和 70% 为课程演示假设，不是官方政策比例。",
+        ),
+        ("使用边界", "不得将本表金额作为真实医保结算或报销依据。"),
+    )
+    for row_number, (label, value) in enumerate(rows, start=2):
+        sheet.cell(row=row_number, column=1, value=label)
+        sheet.cell(row=row_number, column=2, value=value)
+
+    _style_key_value_rows(sheet, len(rows) + 1)
+    sheet.column_dimensions["A"].width = 24
+    sheet.column_dimensions["B"].width = 64
+    sheet.freeze_panes = "A3"
+
+
 def build_calculation_workbook(
     data: CalculationInput,
-    result: CalculationResult | ReimbursementRange,
+    result: (
+        CalculationResult
+        | ReimbursementRange
+        | RoughReimbursementEstimate
+    ),
     rule: PolicyRule | None = None,
     document: PolicyDocument | None = None,
     rule_gaps: Sequence[RuleGap] = (),
     documents: Mapping[str, PolicyDocument] | None = None,
 ) -> bytes:
-    """在内存中生成单结果或候选范围的复核工作簿。"""
+    """在内存中生成精确、候选范围或课程粗估的复核工作簿。"""
 
     workbook = Workbook()
     result_sheet = workbook.active
     result_sheet.title = "测算结果"
-    if isinstance(result, ReimbursementRange):
+    if isinstance(result, RoughReimbursementEstimate):
+        steps_sheet = workbook.create_sheet("计算过程")
+        policy_sheet = workbook.create_sheet("政策依据")
+        gaps_sheet = workbook.create_sheet("规则缺口")
+        _write_rough_result_sheet(result_sheet, data, result)
+        _write_rough_steps_sheet(steps_sheet, result)
+        _write_rough_policy_sheet(policy_sheet)
+    elif isinstance(result, ReimbursementRange):
         candidates_sheet = workbook.create_sheet("候选范围")
         steps_sheet = workbook.create_sheet("计算过程")
         policy_sheet = workbook.create_sheet("政策依据")
