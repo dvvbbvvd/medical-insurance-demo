@@ -71,6 +71,66 @@ def test_rule_gap_returns_condition_insufficient(
     assert result.gap.missing_fields == ["payment_tiers[0].rate"]
 
 
+def test_hospitalization_sequence_selects_matching_rule(
+    make_input,
+    make_rule,
+) -> None:
+    first_rule = make_rule(
+        id="first-hospitalization",
+        hospitalization_sequence_min=1,
+        hospitalization_sequence_max=1,
+    )
+    later_rule = make_rule(
+        id="second-and-later-hospitalization",
+        hospitalization_sequence_min=2,
+    )
+
+    first = match_policy_rule(
+        make_input(hospitalization_sequence=1),
+        [later_rule, first_rule],
+    )
+    later = match_policy_rule(
+        make_input(hospitalization_sequence=3),
+        [later_rule, first_rule],
+    )
+
+    assert first.rule is first_rule
+    assert later.rule is later_rule
+
+
+def test_rule_gap_is_filtered_by_current_conditions(
+    make_input,
+    make_gap,
+    region_catalog: RegionCatalog,
+) -> None:
+    employee_gap = make_gap(
+        region_code="110000",
+        insurance_type="employee",
+        missing_fields=["payment_tiers[0].rate"],
+        explanation="北京职工医保测试缺口。",
+    )
+    resident_gap = make_gap(
+        region_code="110000",
+        insurance_type="resident",
+        missing_fields=["deductible_fen"],
+        explanation="北京居民医保测试缺口。",
+    )
+
+    result = match_policy_rule(
+        make_input(
+            insured_region_code="110000",
+            treatment_region_code="440100",
+            insurance_type="employee",
+        ),
+        [],
+        [resident_gap, employee_gap],
+        region_catalog,
+    )
+
+    assert result.status is RuleMatchStatus.condition_insufficient
+    assert result.gap is employee_gap
+
+
 def test_effective_from_is_inclusive_and_effective_to_is_exclusive(
     make_rule, make_input
 ) -> None:
@@ -180,3 +240,75 @@ def test_invalid_version_is_rejected_for_a_matching_rule(make_rule, make_input) 
 
     with pytest.raises(ValueError, match="invalid-version-rule"):
         match_policy_rule(make_input(), [rule])
+
+
+def test_unset_age_keeps_age_specific_rules_as_range(
+    make_input,
+    make_rule,
+    region_catalog: RegionCatalog,
+) -> None:
+    under_60 = make_rule(id="under-60", age_min=0, age_max=59)
+    over_60 = make_rule(id="over-60", age_min=60, age_max=None)
+
+    result = match_policy_rule(
+        make_input(
+            insured_region_code="440100",
+            treatment_region_code="320100",
+            age=None,
+        ),
+        [under_60, over_60],
+        [],
+        region_catalog,
+    )
+
+    assert result.status is RuleMatchStatus.range_estimated
+    assert [rule.id for rule in result.rules] == ["over-60", "under-60"]
+    assert result.missing_conditions == ["年龄"]
+
+
+def test_selected_age_keeps_only_matching_rule(
+    make_input,
+    make_rule,
+    region_catalog: RegionCatalog,
+) -> None:
+    under_60 = make_rule(id="under-60", age_min=0, age_max=59)
+    over_60 = make_rule(id="over-60", age_min=60, age_max=None)
+
+    result = match_policy_rule(
+        make_input(
+            insured_region_code="440100",
+            treatment_region_code="320100",
+            age=65,
+        ),
+        [under_60, over_60],
+        [],
+        region_catalog,
+    )
+
+    assert result.status is RuleMatchStatus.matched
+    assert result.rule is over_60
+
+
+def test_range_deduplicates_older_versions_per_condition_branch(
+    make_input,
+    make_rule,
+    region_catalog: RegionCatalog,
+) -> None:
+    rules = [
+        make_rule(id="low-v1", contribution_tier="low", version="1.0.0"),
+        make_rule(id="low-v2", contribution_tier="low", version="2.0.0"),
+        make_rule(id="high-v1", contribution_tier="high", version="1.0.0"),
+    ]
+
+    result = match_policy_rule(
+        make_input(
+            insured_region_code="440100",
+            treatment_region_code="320100",
+            contribution_tier=None,
+        ),
+        rules,
+        [],
+        region_catalog,
+    )
+
+    assert [rule.id for rule in result.rules] == ["high-v1", "low-v2"]
