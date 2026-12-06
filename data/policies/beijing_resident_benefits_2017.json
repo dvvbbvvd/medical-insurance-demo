@@ -1,0 +1,88 @@
+{
+  "id": "beijing-resident-benefits-2017",
+  "title": "北京市城乡居民基本医疗保险办法实施细则",
+  "document_number": "京人社农合发〔2017〕250号",
+  "issuer": "北京市人力资源和社会保障局",
+  "published_at": "2024-06-12",
+  "effective_from": "2018-01-01",
+  "effective_to": null,
+  "effective_date_status": "verified",
+  "region_code": "110000",
+  "region_name": "北京市",
+  "region_codes": [
+    "110000"
+  ],
+  "region_role": "both",
+  "policy_type": "benefits",
+  "source_url": "https://ybj.beijing.gov.cn/zwgk/2024zcwj/202406/t20240612_3710806.html",
+  "source_domain": "ybj.beijing.gov.cn",
+  "source_checked_at": "2026-12-06",
+  "source_status": "official_gov",
+  "retrieved_at": "2026-12-06",
+  "version": "官方原文-2017.250",
+  "tags": [
+    "北京",
+    "北京市",
+    "城乡居民医保",
+    "居民医保",
+    "住院待遇",
+    "起付标准",
+    "支付比例",
+    "最高支付数额"
+  ],
+  "summary": "北京市城乡居民基本医疗保险住院起付标准、基金支付比例、累计最高支付数额和施行日期的官方政策摘录。",
+  "sections": [
+    {
+      "heading": "第二十一条 城乡居民住院待遇",
+      "text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。 起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+      "anchor": "beijing-resident-benefits"
+    },
+    {
+      "heading": "第四十八条 施行日期",
+      "text": "本实施细则自2018年1月1日起施行。自本细则发布之日起，其他原有文件与本细则不符的，依照本细则执行。",
+      "anchor": "beijing-resident-effective-date"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "本规则适用于北京市城乡居民基本医疗保险参保人员；项目将城乡老年人、劳动年龄内居民映射为 resident_adult，将学生儿童映射为 resident_student 和 resident_child。",
+        "anchor": "beijing-resident-benefits"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "跨省异地就医直接结算执行“就医地支付范围、参保地待遇政策”，因此北京市参保人的起付标准、支付比例和最高支付数额按本页规则执行。",
+        "anchor": "beijing-resident-benefits"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "成人居民首次住院在一级及以下、二级、三级医院的起付标准分别为300元、800元、1300元；第二次及以后按首次标准的50%确定。",
+        "anchor": "beijing-resident-benefits"
+      },
+      {
+        "text": "学生儿童在一级及以下、二级、三级医院的起付标准分别为150元、400元、650元。",
+        "anchor": "beijing-resident-benefits"
+      },
+      {
+        "text": "起付标准以上部分，一级及以下、二级、三级医院分别按80%、78%、75%由城乡居民医保基金支付，累计最高支付数额为20万元。",
+        "anchor": "beijing-resident-benefits"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "原文仅明确成人居民第二次及以后住院起付标准减半，未明确学生儿童后续住院的相同调整，因此学生儿童规则只覆盖首次住院。",
+        "anchor": "beijing-resident-benefits"
+      },
+      {
+        "text": "20万元是城乡居民医保基金的累计最高支付数额，不等同于某一次住院的专项封顶线；测算时还需结合本年度已使用额度。",
+        "anchor": "beijing-resident-benefits"
+      },
+      {
+        "text": "家庭病床、特殊人群医疗救助、第三方责任等特殊情形未纳入自动测算，仅供课程演示，不替代医保经办机构最终结算。",
+        "anchor": "beijing-resident-benefits"
+      }
+    ]
+  }
+}

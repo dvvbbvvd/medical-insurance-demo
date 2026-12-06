@@ -1,0 +1,100 @@
+{
+  "id": "tianjin-resident-benefits-2025",
+  "title": "市医保局办公室关于印发《2026年度本市城乡居民基本医疗保险宣传提纲》的通知",
+  "document_number": "津医保办发〔2025〕35号",
+  "issuer": "天津市医疗保障局办公室",
+  "published_at": "2025-12-10",
+  "effective_from": "2026-01-01",
+  "effective_to": "2027-01-01",
+  "effective_date_status": "verified",
+  "region_code": "120000",
+  "region_name": "天津市",
+  "region_codes": [
+    "120000"
+  ],
+  "region_role": "both",
+  "policy_type": "benefits",
+  "source_url": "https://ylbz.tj.gov.cn/xwzx/tzgg/202512/t20251210_7195873.html",
+  "source_domain": "ylbz.tj.gov.cn",
+  "source_checked_at": "2026-12-06",
+  "source_status": "official_gov",
+  "coverage_note": "网页 URL 与页面日期为 2025-12-10，正文落款为 2025 年 12 月 5 日；发布日期字段采用网页页面日期，并在核验台账记录该差异。",
+  "retrieved_at": "2026-12-06",
+  "version": "官方原文-2025.35",
+  "tags": [
+    "天津",
+    "天津市",
+    "城乡居民医保",
+    "居民医保",
+    "住院待遇",
+    "起付标准",
+    "支付比例",
+    "最高支付限额"
+  ],
+  "summary": "天津市 2026 年度城乡居民基本医疗保险住院起付标准、封顶线、不同缴费档次支付比例和学生儿童待遇的官方政策摘录。",
+  "sections": [
+    {
+      "heading": "住院起付标准",
+      "text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+      "anchor": "tianjin-resident-deductible"
+    },
+    {
+      "heading": "住院最高支付限额",
+      "text": "封顶线25万元（一个年度内）",
+      "anchor": "tianjin-resident-annual-limit"
+    },
+    {
+      "heading": "学生儿童缴费与待遇",
+      "text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+      "anchor": "tianjin-resident-student-benefit"
+    },
+    {
+      "heading": "住院支付比例",
+      "text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+      "anchor": "tianjin-resident-payment-rates"
+    },
+    {
+      "heading": "施行与有效期",
+      "text": "本宣传提纲适用于2026年度城乡居民基本医疗保险，自2026年1月1日起执行至2026年12月31日。",
+      "anchor": "tianjin-resident-effective-date"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "本规则适用于天津市城乡居民基本医疗保险参保人员；成人按高档、低档缴费档次区分住院支付比例。",
+        "anchor": "tianjin-resident-payment-rates"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "跨省异地就医直接结算执行就医地支付范围、参保地起付标准、支付比例和最高支付限额等待遇政策。",
+        "anchor": "tianjin-resident-payment-rates"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "一、二、三级医院首次住院起付线统一为500元；同一医保年度第二次及以后住院不再设置起付线。",
+        "anchor": "tianjin-resident-deductible"
+      },
+      {
+        "text": "一、二、三级医院高档缴费支付比例分别为85%、80%、75%，低档缴费分别为75%、70%、65%。",
+        "anchor": "tianjin-resident-payment-rates"
+      },
+      {
+        "text": "城乡居民基本医疗保险住院封顶线为一个年度25万元。",
+        "anchor": "tianjin-resident-annual-limit"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "网页 URL 和页面日期为2025-12-10，正文落款为2025年12月5日；课程展示采用页面日期，并保留该差异供复核。",
+        "anchor": "tianjin-resident-effective-date"
+      },
+      {
+        "text": "门诊待遇、大病保险、医疗救助、生育待遇及特殊人群待遇不在本住院规则范围内。",
+        "anchor": "tianjin-resident-effective-date"
+      }
+    ]
+  }
+}

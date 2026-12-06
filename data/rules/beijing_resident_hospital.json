@@ -1,0 +1,2042 @@
+[
+  {
+    "id": "beijing-resident-adult-primary-initial-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在primary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取primary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-adult-primary-initial-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在primary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取primary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-adult-secondary-initial-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.78",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在secondary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取secondary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-adult-secondary-initial-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.78",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在secondary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取secondary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-adult-tertiary-initial-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 130000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在tertiary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取tertiary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-adult-tertiary-initial-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 130000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在tertiary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取tertiary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-adult-primary-subsequent-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 15000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在primary医院的subsequent住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取primary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-adult-primary-subsequent-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 15000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在primary医院的subsequent住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取primary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-adult-secondary-subsequent-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 40000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.78",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在secondary医院的subsequent住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取secondary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-adult-secondary-subsequent-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 40000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.78",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在secondary医院的subsequent住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取secondary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-adult-tertiary-subsequent-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 65000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在tertiary医院的subsequent住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取tertiary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-adult-tertiary-subsequent-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 65000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_adult在tertiary医院的subsequent住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取tertiary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-student-primary-initial-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 15000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_student在primary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取primary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-student-primary-initial-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 15000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_student在primary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取primary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-student-secondary-initial-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 40000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.78",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_student在secondary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取secondary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-student-secondary-initial-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 40000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.78",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_student在secondary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取secondary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-student-tertiary-initial-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 65000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_student在tertiary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取tertiary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-student-tertiary-initial-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 65000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_student在tertiary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取tertiary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-child-primary-initial-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 15000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_child在primary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取primary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-child-primary-initial-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 15000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_child在primary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取primary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-child-secondary-initial-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 40000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.78",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_child在secondary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取secondary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-child-secondary-initial-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 40000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.78",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_child在secondary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取secondary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-child-tertiary-initial-within-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 65000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_child在tertiary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取tertiary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2018-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  },
+  {
+    "id": "beijing-resident-child-tertiary-initial-cross-province",
+    "source_document_id": "beijing-resident-benefits-2017",
+    "source_anchor": "beijing-resident-benefits",
+    "region_code": "110000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 65000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 20000000,
+    "annual_limit_scope": "城乡居民医保基金累计最高支付数额",
+    "calculation_component": "城乡居民医保基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "在一个医疗保险年度内，城乡老年人、劳动年龄内居民医保首次住院的起付标准为：一级及以下定点医疗机构300元、二级定点医疗机构800元、三级定点医疗机构1300元，第二次及以后住院按首次住院起付标准的50%确定；学生儿童住院的起付标准为：一级及以下定点医疗机构150元、二级定点医疗机构400元、三级定点医疗机构650元。",
+        "derivation": "按原文选取resident_child在tertiary医院的initial住院起付标准，金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "起付标准以上部分由城乡居民医保基金按比例支付，支付比例为：一级及以下定点医疗机构80%、二级定点医疗机构78%、三级定点医疗机构75%，累计最高支付数额为20万元。",
+        "derivation": "选取tertiary医院对应的城乡居民医保基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "beijing-resident-benefits-2017",
+        "anchor": "beijing-resident-benefits",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "累计最高支付数额为20万元。",
+        "derivation": "原文金额20万元换算为20000000分；原文“累计最高支付数额”说明该限额是城乡居民医保基金累计口径，并非住院单次限额。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-payment-policy",
+        "document_id": "beijing-ybj-2022-41",
+        "anchor": "beijing-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "北京跨省异地就医直接结算按参保地待遇政策执行，因此沿用北京市城乡居民医保同级医院起付标准和支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2023-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "学生儿童只配置原文明确规定的首次住院标准；家庭病床、特殊人群医疗救助、第三方责任等情形未纳入自动测算。"
+  }
+]

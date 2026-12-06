@@ -1,0 +1,1634 @@
+[
+  {
+    "id": "shanghai-resident-adult-under60-primary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 5000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": 59,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取primary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在primary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-adult-60plus-primary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 5000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.90",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 60,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取primary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-over-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁及以上人员、重残人员，在社区卫生服务中心或者一级医疗机构住院的支付90%；二级支付80%；三级支付70%。",
+        "derivation": "选取over_60年龄组在primary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-student-primary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 5000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取primary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在primary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-child-primary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 5000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取primary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在primary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-adult-under60-primary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 5000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": 59,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取primary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在primary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-adult-60plus-primary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 5000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.90",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 60,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取primary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-over-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁及以上人员、重残人员，在社区卫生服务中心或者一级医疗机构住院的支付90%；二级支付80%；三级支付70%。",
+        "derivation": "选取over_60年龄组在primary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-student-primary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 5000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取primary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在primary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-child-primary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 5000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取primary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在primary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-adult-under60-secondary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 10000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": 59,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取secondary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在secondary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-adult-60plus-secondary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 10000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 60,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取secondary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-over-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁及以上人员、重残人员，在社区卫生服务中心或者一级医疗机构住院的支付90%；二级支付80%；三级支付70%。",
+        "derivation": "选取over_60年龄组在secondary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-student-secondary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 10000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取secondary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在secondary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-child-secondary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 10000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取secondary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在secondary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-adult-under60-secondary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 10000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": 59,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取secondary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在secondary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-adult-60plus-secondary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 10000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 60,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取secondary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-over-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁及以上人员、重残人员，在社区卫生服务中心或者一级医疗机构住院的支付90%；二级支付80%；三级支付70%。",
+        "derivation": "选取over_60年龄组在secondary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-student-secondary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 10000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取secondary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在secondary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-child-secondary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 10000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取secondary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在secondary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-adult-under60-tertiary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.60",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": 59,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取tertiary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在tertiary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-adult-60plus-tertiary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 60,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取tertiary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-over-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁及以上人员、重残人员，在社区卫生服务中心或者一级医疗机构住院的支付90%；二级支付80%；三级支付70%。",
+        "derivation": "选取over_60年龄组在tertiary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-student-tertiary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.60",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取tertiary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在tertiary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-child-tertiary-within-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.60",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取tertiary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在tertiary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-adult-under60-tertiary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.60",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": 59,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取tertiary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在tertiary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-adult-60plus-tertiary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 60,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取tertiary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-over-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁及以上人员、重残人员，在社区卫生服务中心或者一级医疗机构住院的支付90%；二级支付80%；三级支付70%。",
+        "derivation": "选取over_60年龄组在tertiary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-student-tertiary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.60",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取tertiary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在tertiary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  },
+  {
+    "id": "shanghai-resident-child-tertiary-cross-province",
+    "source_document_id": "shanghai-resident-benefits-2025",
+    "source_anchor": "shanghai-resident-deductible",
+    "region_code": "310000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.60",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+        "derivation": "选取tertiary医院住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "shanghai-resident-benefits-2025",
+        "anchor": "shanghai-resident-rate-under-60",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+        "derivation": "选取under_60年龄组在tertiary医院的城乡居民医保住院支付比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2031-01-01",
+    "version": "1.0.0",
+    "notes": "学生儿童使用60周岁以下人员比例；成人按年龄分档。重残人员特殊身份、门诊、大病保险和医疗救助未纳入自动测算。"
+  }
+]

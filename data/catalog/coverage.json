@@ -1,25 +1,25 @@
 {
-  "data_checked_at": "2026-12-05",
+  "data_checked_at": "2026-12-06",
   "regions": [
     {
       "region_code": "110000",
-      "status": "gap",
+      "status": "computable",
       "policy_searchable": true,
-      "rule_status": "gap",
+      "rule_status": "computable",
       "hospital_status": "recommendable"
     },
     {
       "region_code": "120000",
-      "status": "gap",
+      "status": "computable",
       "policy_searchable": true,
-      "rule_status": "gap",
+      "rule_status": "computable",
       "hospital_status": "recommendable"
     },
     {
       "region_code": "310000",
-      "status": "gap",
+      "status": "computable",
       "policy_searchable": true,
-      "rule_status": "gap",
+      "rule_status": "computable",
       "hospital_status": "recommendable"
     },
     {
@@ -38,9 +38,9 @@
     },
     {
       "region_code": "440100",
-      "status": "gap",
+      "status": "computable",
       "policy_searchable": true,
-      "rule_status": "gap",
+      "rule_status": "computable",
       "hospital_status": "recommendable"
     },
     {
@@ -94,9 +94,9 @@
     },
     {
       "region_code": "330100",
-      "status": "gap",
+      "status": "computable",
       "policy_searchable": true,
-      "rule_status": "gap",
+      "rule_status": "computable",
       "hospital_status": "recommendable"
     }
   ],
@@ -120,12 +120,14 @@
         "基础支付比例与分段比例",
         "年度最高支付限额及其计算范围"
       ],
-      "explanation": "北京官方文书已明确异地就医结算原则和备案规则，但尚未核验可形成完整金额计算的险种、人员、医院等级、起付线、基础分段比例及限额。"
+      "insurance_type": "employee",
+      "explanation": "北京居民医保住院规则已依据官方文件形成可计算结果；职工医保完整住院金额规则尚未核验，因此职工医保继续显示条件不足。"
     },
     {
       "region_code": "120000",
       "policy_document_ids": [
-        "tianjin-ybj-2022-5"
+        "tianjin-ybj-2022-5",
+        "tianjin-resident-benefits-2025"
       ],
       "missing_fields": [
         "insurance_type",
@@ -136,17 +138,18 @@
         "annual_limit_fen"
       ],
       "missing_conditions": [
-        "险种、人员类别、医院等级与待遇组合",
-        "起付标准",
-        "基础支付比例与分段比例",
-        "年度最高支付限额及其计算范围"
+        "天津市职工医保起付标准",
+        "天津市职工医保基础支付比例与分段比例",
+        "天津市职工医保年度最高支付限额及其计算范围"
       ],
-      "explanation": "天津官方文书已明确结算原则和部分比例调整，但尚未核验可形成完整金额计算的险种、人员、医院等级、起付线、基础分段比例及限额。"
+      "insurance_type": "employee",
+      "explanation": "天津居民医保住院规则已依据官方文件形成可计算结果；职工医保完整住院金额规则尚未核验，因此职工医保继续显示条件不足。"
     },
     {
       "region_code": "310000",
       "policy_document_ids": [
-        "shanghai-ybj-2022-cross-province"
+        "shanghai-ybj-2022-cross-province",
+        "shanghai-resident-benefits-2025"
       ],
       "missing_fields": [
         "insurance_type",
@@ -157,13 +160,12 @@
         "annual_limit_fen"
       ],
       "missing_conditions": [
-        "正式施行的有效日期",
-        "险种、人员类别、医院等级与待遇组合",
-        "起付标准",
-        "基础支付比例与分段比例",
-        "年度最高支付限额及其计算范围"
+        "上海市职工医保起付标准",
+        "上海市职工医保基础支付比例与分段比例",
+        "上海市职工医保年度最高支付限额及其计算范围"
       ],
-      "explanation": "上海官方文书已明确结算原则和双向待遇，但当前摘录未提供明确施行日期，也未给出可形成完整金额计算的起付线、基础分段比例及限额。"
+      "insurance_type": "employee",
+      "explanation": "上海居民医保住院规则已依据官方文件形成可计算结果；职工医保完整住院金额规则尚未核验，因此职工医保继续显示条件不足。"
     },
     {
       "region_code": "500000",
@@ -190,6 +192,7 @@
     {
       "region_code": "440100",
       "policy_document_ids": [
+        "guangzhou-employee-benefits-2022",
         "guangdong-hsa-2024-10"
       ],
       "missing_fields": [
@@ -201,12 +204,12 @@
         "annual_limit_fen"
       ],
       "missing_conditions": [
-        "险种、人员类别、医院等级与待遇组合",
-        "广州市起付标准",
-        "广州市基础支付比例与分段比例",
-        "广州市年度最高支付限额及其计算范围"
+        "广州市居民医保起付标准",
+        "广州市居民医保基础支付比例与分段比例",
+        "广州市居民医保年度最高支付限额及其计算范围"
       ],
-      "explanation": "广东省级规程明确目录由全省统一、待遇执行参保市政策，但未提供广州市按险种、人员类别和医院等级组合的完整金额规则。"
+      "insurance_type": "resident",
+      "explanation": "广州职工医保住院待遇已有官方金额证据并可计算；当前尚未核验广州市居民医保完整金额规则，因此居民医保继续显示条件不足。"
     },
     {
       "region_code": "320100",
@@ -273,27 +276,6 @@
         "西安市年度最高支付限额及其计算范围"
       ],
       "explanation": "当前可追溯正文是陕西省医保局官网转载的国家文件；国家文件明确结算原则，但不能替代西安市具体待遇金额规则。"
-    },
-    {
-      "region_code": "330100",
-      "policy_document_ids": [
-        "zhejiang-ybj-2022-17"
-      ],
-      "missing_fields": [
-        "insurance_type",
-        "person_category",
-        "hospital_level",
-        "deductible_fen",
-        "payment_tiers",
-        "annual_limit_fen"
-      ],
-      "missing_conditions": [
-        "险种、人员类别、医院等级与待遇组合",
-        "杭州市起付标准",
-        "杭州市基础支付比例与分段比例",
-        "杭州市年度最高支付限额及其计算范围"
-      ],
-      "explanation": "浙江省级通知明确结算原则和临时外出就医比例降幅上限，但具体起付线、基础支付段和限额仍按参保地规定执行，尚未提供杭州完整金额规则。"
     }
   ]
 }

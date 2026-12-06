@@ -1,0 +1,4514 @@
+[
+  {
+    "id": "tianjin-resident-adult-high-primary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-primary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-primary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-primary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-high-primary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-primary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-primary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-primary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-high-secondary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-secondary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-secondary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-secondary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-high-secondary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-secondary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-secondary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-secondary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-high-tertiary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-tertiary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.65",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-tertiary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-tertiary-initial-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-high-tertiary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-tertiary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.65",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-tertiary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-tertiary-initial-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": 1,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应initial住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-high-primary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-primary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-primary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-primary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-high-primary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-primary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-primary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-primary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取primary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-high-secondary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-secondary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-secondary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-secondary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-high-secondary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-secondary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-secondary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-secondary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取secondary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-high-tertiary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-tertiary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.65",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-tertiary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-tertiary-subsequent-within-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-high-tertiary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "high",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用high，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-adult-low-tertiary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.65",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": 0,
+    "age_max": null,
+    "contribution_tier": "low",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用low，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-student-tertiary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  },
+  {
+    "id": "tianjin-resident-child-tertiary-subsequent-cross-province",
+    "source_document_id": "tianjin-resident-benefits-2025",
+    "source_anchor": "tianjin-resident-deductible",
+    "region_code": "120000",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 0,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": 25000000,
+    "annual_limit_scope": "城乡居民基本医疗保险住院年度封顶线",
+    "calculation_component": "城乡居民基本医疗保险基金",
+    "age_min": null,
+    "age_max": null,
+    "contribution_tier": null,
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "一、二、三级医院统一为500元；一个年度内住院治疗2次以上的，从第二次住院治疗起，不再设置起付线。",
+        "derivation": "首次住院取500元并换算为50000分；第二次及以后按原文取0分。本规则对应subsequent住院。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "一级医院85% 75%，二级医院80% 70%，三级医院75% 65%",
+        "derivation": "选取tertiary医院对应比例；本期规则采用学生儿童享受的高档待遇，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "annual-limit",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-annual-limit",
+        "supports": [
+          "annual_limit_fen",
+          "annual_limit_scope"
+        ],
+        "quoted_text": "封顶线25万元（一个年度内）",
+        "derivation": "25万元换算为25000000分；原文限定为一个年度内，作为城乡居民基本医疗保险住院基金年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "student-high-tier",
+        "document_id": "tianjin-resident-benefits-2025",
+        "anchor": "tianjin-resident-student-benefit",
+        "supports": [
+          "person_category"
+        ],
+        "quoted_text": "各级各类在校学生、未成年居民、新生儿按照低档个人缴费标准缴费，享受高档缴费报销待遇。",
+        "derivation": "学生和儿童不限制顾客输入的缴费档次，直接采用高档缴费比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "tianjin-ybj-2022-5",
+        "anchor": "tianjin-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "天津跨省异地就医执行参保地待遇政策，因此沿用本次核验的天津市城乡居民医保住院起付线、比例和年度封顶线。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "成人按缴费档次区分比例；学生儿童按官方规定享受高档待遇。转诊、未备案调整、大病保险、医疗救助等特殊情形未纳入自动测算。"
+  }
+]

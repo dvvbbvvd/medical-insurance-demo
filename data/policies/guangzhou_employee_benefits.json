@@ -1,0 +1,111 @@
+{
+  "id": "guangzhou-employee-benefits-2022",
+  "title": "广州市医疗保障局 广州市财政局 广州市卫生健康委员会关于广州市职工医疗保险和生育保险待遇标准的通知",
+  "document_number": "穗医保规字〔2022〕2号",
+  "issuer": "广州市医疗保障局",
+  "published_at": "2022-11-30",
+  "effective_from": "2022-12-01",
+  "effective_to": "2027-01-01",
+  "effective_date_status": "verified",
+  "region_code": "440100",
+  "region_name": "广州市",
+  "region_codes": [
+    "440100"
+  ],
+  "region_role": "both",
+  "policy_type": "benefits",
+  "source_url": "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzsylbzj/content/post_8689748.html",
+  "source_domain": "www.gz.gov.cn",
+  "source_checked_at": "2026-12-06",
+  "source_status": "official_gov",
+  "retrieved_at": "2026-12-06",
+  "version": "官方原文-2022.2",
+  "tags": [
+    "广州",
+    "广州市",
+    "职工医保",
+    "住院待遇",
+    "起付标准",
+    "支付比例",
+    "异地就医"
+  ],
+  "summary": "广州市职工基本医疗保险住院起付标准、在职与退休人员统筹基金支付比例、异地就医待遇和未备案调整的官方政策摘录。",
+  "sections": [
+    {
+      "heading": "住院起付标准",
+      "text": "对参保人员每次住院发生的基本医疗费用，统筹基金设定起付标准。起付标准及以下部分统筹基金不予支付，由个人全额负担。在职职工和退休人员的起付标准相同。具体标准如下：因精神病在本市精神病专科医疗机构或者指定综合性医疗机构精神病专区住院治疗的，起付标准为0元。其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元；但若是在专科医院连续住院治疗结核病的，每超过180天需重新计算一次起付标准，其他连续住院情形治疗时间每超过90天需重新计算一次起付标准。",
+      "anchor": "guangzhou-deductible"
+    },
+    {
+      "heading": "住院支付比例",
+      "text": "参保人员住院发生的基本医疗费用，起付标准以上部分由统筹基金和个人按比例共同分担：在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+      "anchor": "guangzhou-payment-rates"
+    },
+    {
+      "heading": "异地就医支付比例",
+      "text": "参保人员按规定在异地医疗机构发生的基本医疗费用，由统筹基金和补助金按照本市同级医疗机构支付比例执行。",
+      "anchor": "guangzhou-cross-region"
+    },
+    {
+      "heading": "未备案待遇调整",
+      "text": "除急救和抢救需要外，未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点。",
+      "anchor": "guangzhou-unfiled-adjustment"
+    },
+    {
+      "heading": "年度最高支付限额",
+      "text": "在一个医保年度内，统筹基金对参保人员住院、门诊特定病种治疗发生的基本医疗费用，累计最高支付限额为本市上上年度城镇单位在岗职工年平均工资的6倍",
+      "anchor": "guangzhou-annual-limit"
+    },
+    {
+      "heading": "施行与有效期",
+      "text": "本通知自2022年12月1日起施行，有效期至2026年12月31日。",
+      "anchor": "guangzhou-effective-date"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "本通知适用于广州市职工基本医疗保险参保人员。",
+        "anchor": "guangzhou-payment-rates"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "异地就医按规定办理备案后，未备案降幅不适用；未按规定备案的住院支付比例降低10个百分点。",
+        "anchor": "guangzhou-unfiled-adjustment"
+      },
+      {
+        "text": "急救和抢救需要不适用未备案降低10个百分点的规则。",
+        "anchor": "guangzhou-unfiled-adjustment"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "一、二、三级医疗机构起付标准分别为250元、500元、1,000元。",
+        "anchor": "guangzhou-deductible"
+      },
+      {
+        "text": "在职职工一、二、三级医疗机构统筹基金支付比例分别为90%、85%、80%；退休人员分别为93%、89.5%、86%。",
+        "anchor": "guangzhou-payment-rates"
+      },
+      {
+        "text": "按规定异地就医按广州市同级医疗机构支付比例执行。",
+        "anchor": "guangzhou-cross-region"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "年度最高支付限额是动态工资倍数，当前未换算为可直接截断的固定金额。",
+        "anchor": "guangzhou-annual-limit"
+      },
+      {
+        "text": "精神病专科或专区住院0元起付线、连续住院重新计算起付线等特殊情形当前未纳入自动测算。",
+        "anchor": "guangzhou-deductible"
+      },
+      {
+        "text": "当前可计算范围仅为职工医保住院基本医保统筹基金待遇；居民医保及其他特殊待遇仍需另行核验。",
+        "anchor": "guangzhou-payment-rates"
+      }
+    ]
+  }
+}

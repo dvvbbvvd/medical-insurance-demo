@@ -1,0 +1,103 @@
+{
+  "id": "hangzhou-benefits-2025",
+  "title": "杭州市人民政府关于印发杭州市基本医疗保障办法的通知",
+  "document_number": "杭政函〔2025〕88号",
+  "issuer": "杭州市人民政府",
+  "published_at": "2025-10-15",
+  "effective_from": "2026-01-01",
+  "effective_to": null,
+  "effective_date_status": "verified",
+  "region_code": "330100",
+  "region_name": "杭州市",
+  "region_codes": [
+    "330100"
+  ],
+  "region_role": "both",
+  "policy_type": "benefits",
+  "source_url": "https://www.hangzhou.gov.cn/col/col1229051171/xszfwj/art/2025/art_be0c5ecb219a497491621830b71bc2c8.html",
+  "source_domain": "www.hangzhou.gov.cn",
+  "source_checked_at": "2026-12-06",
+  "source_status": "official_gov",
+  "retrieved_at": "2026-12-06",
+  "version": "官方原文-2025.88",
+  "tags": [
+    "杭州",
+    "杭州市",
+    "职工医保",
+    "居民医保",
+    "住院待遇",
+    "起付标准",
+    "支付比例",
+    "支付限额"
+  ],
+  "summary": "杭州市基本医疗保障办法中职工和居民医保住院起付标准、分档支付比例和统筹基金参与支付限额的官方政策摘录。",
+  "sections": [
+    {
+      "heading": "住院起付标准",
+      "text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+      "anchor": "hangzhou-hospital-deductible"
+    },
+    {
+      "heading": "居民医保住院支付限额",
+      "text": "居民医保统筹基金参与支付的住院支付限额为30万元。",
+      "anchor": "hangzhou-resident-participation-limit"
+    },
+    {
+      "heading": "职工医保住院分档支付比例",
+      "text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+      "anchor": "hangzhou-employee-payment-rates"
+    },
+    {
+      "heading": "居民医保住院支付比例",
+      "text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+      "anchor": "hangzhou-resident-payment-rates"
+    },
+    {
+      "heading": "施行日期",
+      "text": "本办法自2026年1月1日起施行。",
+      "anchor": "hangzhou-effective-date"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "本规则适用于杭州市职工基本医疗保险和城乡居民基本医疗保险参保人员的住院基本医保待遇。",
+        "anchor": "hangzhou-employee-payment-rates"
+      },
+      {
+        "text": "三级医疗机构、其他医疗机构和社区卫生服务机构在系统中分别映射为 tertiary、other、community。",
+        "anchor": "hangzhou-hospital-deductible"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "跨省异地就医直接结算执行就医地支付范围、参保地起付标准、支付比例和最高支付限额等待遇政策。",
+        "anchor": "hangzhou-hospital-deductible"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "三级、其他和社区医疗机构住院起付标准分别为800元、500元、300元。",
+        "anchor": "hangzhou-hospital-deductible"
+      },
+      {
+        "text": "职工住院起付标准以上至4万元、4万元至40万元分段支付，并按在职与退休人员及医疗机构类型区分比例。",
+        "anchor": "hangzhou-employee-payment-rates"
+      },
+      {
+        "text": "居民统筹基金在三级、其他和社区医疗机构分别承担70%、75%、80%。",
+        "anchor": "hangzhou-resident-payment-rates"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "30万元和40万元是统筹基金参与支付的住院医疗费用限额，不是基金实际支付封顶金额，系统不使用其截断基金支付额。",
+        "anchor": "hangzhou-resident-participation-limit"
+      },
+      {
+        "text": "大病保险、医疗救助、特殊人群和其他门诊待遇不在当前住院规则范围内。",
+        "anchor": "hangzhou-effective-date"
+      }
+    ]
+  }
+}

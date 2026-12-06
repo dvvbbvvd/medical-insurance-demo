@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import medical_insurance.ui.runtime as runtime
+from medical_insurance.policy_loader import load_policy_package
 from medical_insurance.policy_repository import PolicyRepository
 from medical_insurance.ui.runtime import bootstrap_policy_database
 
@@ -22,6 +23,34 @@ def test_bootstrap_policy_database_populates_an_empty_database(tmp_path: Path) -
     assert package is not None
     assert {"110000", "330000"}.issubset(package.regions)
     assert repository.list_search_units()
+
+
+def test_bootstrap_policy_database_replaces_a_stale_package_version(
+    tmp_path: Path,
+) -> None:
+    db_path = tmp_path / "stale.db"
+    package = load_policy_package(
+        PROJECT_ROOT / "data" / "policies",
+        PROJECT_ROOT / "data" / "rules",
+    )
+    stale_package = package.model_copy(
+        update={
+            "manifest": package.manifest.model_copy(
+                update={"version": "0.9.0"}
+            )
+        }
+    )
+    PolicyRepository(db_path).import_package(stale_package)
+
+    bootstrap_policy_database(
+        db_path,
+        PROJECT_ROOT / "data" / "policies",
+        PROJECT_ROOT / "data" / "rules",
+    )
+
+    imported = PolicyRepository(db_path).get_package_info()
+    assert imported is not None
+    assert imported.version == "1.5.0"
 
 
 def test_hospital_validation_failure_keeps_policy_services_available(

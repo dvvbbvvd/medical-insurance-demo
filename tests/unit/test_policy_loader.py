@@ -24,32 +24,40 @@ def save_json(path: Path, value: object) -> None:
     )
 
 
-def test_product_package_loads_only_official_sources_and_rule_gaps() -> None:
+def test_product_package_loads_official_sources_rules_and_rule_gaps() -> None:
     package = load_policy_package(Path("data/policies"), Path("data/rules"))
-    assert len(package.documents) == 9
-    assert package.rules == []
-    assert len(package.rule_gaps) == 9
+    assert len(package.documents) == 14
+    assert len(package.rules) == 174
+    assert len(package.rule_gaps) == 8
     assert package.manifest.source_kind == "official"
-    assert package.data_checked_at.isoformat() == "2026-12-05"
+    assert package.data_checked_at.isoformat() == "2026-12-06"
 
     documents = {document.id: document for document in package.documents}
     beijing = documents["beijing-ybj-2022-41"]
+    guangzhou = documents["guangzhou-employee-benefits-2022"]
     zhejiang = documents["zhejiang-ybj-2022-17"]
 
     assert beijing.region_code == "110000"
     assert beijing.source_url.startswith("https://ybj.beijing.gov.cn/")
+    assert guangzhou.region_code == "440100"
+    assert guangzhou.source_url.startswith("https://www.gz.gov.cn/")
     assert zhejiang.region_code == "330000"
     assert zhejiang.source_url.startswith("https://ybj.zj.gov.cn/")
 
     assert {document.id for document in package.documents} == {
         beijing.id,
+        "beijing-resident-benefits-2017",
         "chongqing-ybj-2022-26",
         "guangdong-hsa-2024-10",
+        "guangzhou-employee-benefits-2022",
+        "hangzhou-benefits-2025",
         "heilongjiang-ybj-2023-self-referral",
         "jiangsu-ybj-2024-56",
         "shaanxi-nhsa-2022-22",
         "shanghai-ybj-2022-cross-province",
+        "shanghai-resident-benefits-2025",
         "tianjin-ybj-2022-5",
+        "tianjin-resident-benefits-2025",
         zhejiang.id,
     }
 

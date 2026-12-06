@@ -1,0 +1,2444 @@
+[
+  {
+    "id": "hangzhou-employee-active-tertiary-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.82",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.88",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取tertiary医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在tertiary医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在tertiary医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-employee-active-tertiary-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.82",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.88",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取tertiary医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在tertiary医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在tertiary医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-employee-active-other-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "other",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.84",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.90",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取other医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在other医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在other医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-employee-active-other-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "other",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.84",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.90",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取other医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在other医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在other医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-employee-active-community-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "community",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.88",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.92",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取community医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在community医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在community医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-employee-active-community-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "community",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.88",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.92",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取community医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在community医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取active_employee在community医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-employee-retired-tertiary-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.86",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.92",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取tertiary医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在tertiary医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在tertiary医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-employee-retired-tertiary-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.86",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.92",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取tertiary医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在tertiary医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在tertiary医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-employee-retired-other-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "other",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.88",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.94",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取other医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在other医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在other医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-employee-retired-other-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "other",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.88",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.94",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取other医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在other医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在other医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-employee-retired-community-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "community",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.92",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.96",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取community医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在community医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在community医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-employee-retired-community-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "community",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": 4000000,
+        "rate": "0.92",
+        "label": "起付标准以上至4万元",
+        "evidence_ids": [
+          "first-tier-rate"
+        ]
+      },
+      {
+        "lower_fen": 4000000,
+        "upper_fen": 40000000,
+        "rate": "0.96",
+        "label": "4万元至40万元",
+        "evidence_ids": [
+          "second-tier-rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取community医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "first-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在community医疗机构起付标准以上至4万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "second-tier-rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-employee-payment-rates",
+        "supports": [
+          "payment_tiers[1].rate"
+        ],
+        "quoted_text": "住院起付标准以上至4万元（含），三级在职82%，退休86%；其他在职84%，退休88%；社区在职88%，退休92%。4万元至40万元（含），三级在职88%，退休92%；其他在职90%，退休94%；社区在职92%，退休96%。",
+        "derivation": "选取retired_employee在community医疗机构4万元至40万元的比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "职工住院按可支付费用连续分档计算；40万元是原文规定的参与支付费用分段上限，系统不把其等同于基金支付封顶金额。"
+  },
+  {
+    "id": "hangzhou-resident-adult-tertiary-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取tertiary医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取tertiary医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-adult-tertiary-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取tertiary医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取tertiary医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-adult-other-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "other",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取other医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取other医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-adult-other-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "other",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取other医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取other医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-adult-community-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "community",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取community医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取community医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-adult-community-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_adult",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "community",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取community医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取community医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-student-tertiary-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取tertiary医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取tertiary医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-student-tertiary-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取tertiary医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取tertiary医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-student-other-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "other",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取other医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取other医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-student-other-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "other",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取other医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取other医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-student-community-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "community",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取community医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取community医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-student-community-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_student",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "community",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取community医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取community医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-child-tertiary-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取tertiary医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取tertiary医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-child-tertiary-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "tertiary",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 80000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.70",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取tertiary医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取tertiary医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-child-other-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "other",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取other医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取other医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-child-other-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "other",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.75",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取other医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取other医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-child-community-within-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "all",
+    "hospital_subtype": "community",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取community医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取community医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  },
+  {
+    "id": "hangzhou-resident-child-community-cross-province",
+    "source_document_id": "hangzhou-benefits-2025",
+    "source_anchor": "hangzhou-hospital-deductible",
+    "region_code": "330100",
+    "insurance_type": "resident",
+    "person_category": "resident_child",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "all",
+    "hospital_subtype": "community",
+    "hospitalization_sequence_min": 1,
+    "hospitalization_sequence_max": null,
+    "deductible_fen": 30000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医疗保险统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-hospital-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "三级医疗机构800元，其他医疗机构500元，社区卫生服务机构300元",
+        "derivation": "选取community医疗机构住院起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "hangzhou-benefits-2025",
+        "anchor": "hangzhou-resident-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "居民统筹基金承担比例为：三级70%，其他75%，社区80%。",
+        "derivation": "选取community医疗机构对应的居民统筹基金承担比例。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "cross-province-policy",
+        "document_id": "zhejiang-ybj-2022-17",
+        "anchor": "zhejiang-payment-policy",
+        "supports": [
+          "treatment_scope"
+        ],
+        "quoted_text": "异地就医直接结算，执行就医地规定的基本医疗保险药品、医疗服务项目和医用耗材等支付范围及有关规定，执行参保地规定的基本医疗保险基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等有关政策。",
+        "derivation": "杭州跨省异地就医执行参保地待遇政策，因此沿用本次核验的杭州市住院起付标准、支付段比例和参与支付费用限额口径。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "version": "1.0.0",
+    "notes": "居民医保不按成人、学生儿童区分比例；30万元是参与支付费用限额，不是基金实际支付封顶金额，未用于截断基金支付额。"
+  }
+]

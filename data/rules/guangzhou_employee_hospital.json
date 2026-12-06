@@ -1,0 +1,3218 @@
+[
+  {
+    "id": "guangzhou-employee-active-primary-long-term-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.90",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-primary-long-term-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.90",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-primary-referral-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.90",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-primary-referral-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.90",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-primary-emergency-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.90",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-primary-emergency-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.90",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-primary-unfiled-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.90",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-primary-unfiled-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.90",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-secondary-long-term-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-secondary-long-term-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-secondary-referral-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-secondary-referral-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-secondary-emergency-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-secondary-emergency-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-secondary-unfiled-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-secondary-unfiled-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.85",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-tertiary-long-term-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-tertiary-long-term-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-tertiary-referral-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-tertiary-referral-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-tertiary-emergency-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-tertiary-emergency-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-tertiary-unfiled-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-active-tertiary-unfiled-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "active_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.80",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取active_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-primary-long-term-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.93",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-primary-long-term-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.93",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-primary-referral-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.93",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-primary-referral-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.93",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-primary-emergency-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.93",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-primary-emergency-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.93",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-primary-unfiled-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "within_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.93",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-primary-unfiled-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "cross_province",
+    "hospital_level": "primary",
+    "deductible_fen": 25000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.93",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取primary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在primary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-secondary-long-term-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.895",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-secondary-long-term-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.895",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-secondary-referral-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.895",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-secondary-referral-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.895",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-secondary-emergency-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.895",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-secondary-emergency-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.895",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-secondary-unfiled-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "within_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.895",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-secondary-unfiled-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "cross_province",
+    "hospital_level": "secondary",
+    "deductible_fen": 50000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.895",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取secondary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在secondary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-tertiary-long-term-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.86",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-tertiary-long-term-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "long_term",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.86",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-tertiary-referral-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.86",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-tertiary-referral-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "referral",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.86",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-tertiary-emergency-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.86",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-tertiary-emergency-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "emergency",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "0",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.86",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-tertiary-unfiled-within-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "within_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.86",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  },
+  {
+    "id": "guangzhou-employee-retired-tertiary-unfiled-cross-province",
+    "source_document_id": "guangzhou-employee-benefits-2022",
+    "source_anchor": "guangzhou-deductible",
+    "region_code": "440100",
+    "insurance_type": "employee",
+    "person_category": "retired_employee",
+    "filing_scenario": "unfiled",
+    "treatment_scope": "cross_province",
+    "hospital_level": "tertiary",
+    "deductible_fen": 100000,
+    "pre_fund_self_pay_rate": null,
+    "rate_adjustment_points": "-10",
+    "payment_tiers": [
+      {
+        "lower_fen": 0,
+        "upper_fen": null,
+        "rate": "0.86",
+        "label": "起付标准以上",
+        "evidence_ids": [
+          "rate"
+        ]
+      }
+    ],
+    "annual_limit_fen": null,
+    "annual_limit_scope": null,
+    "calculation_component": "基本医保统筹基金",
+    "evidence": [
+      {
+        "evidence_id": "deductible",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-deductible",
+        "supports": [
+          "deductible_fen"
+        ],
+        "quoted_text": "其他在一、二、三级定点医疗机构（以下简称医疗机构）住院的起付标准分别为250元、500元、1,000元",
+        "derivation": "选取tertiary医院对应起付线，原文金额换算为整数分。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-payment-rates",
+        "supports": [
+          "payment_tiers[0].rate"
+        ],
+        "quoted_text": "在职职工在一、二、三级医疗机构住院，统筹基金支付比例分别为90%、85%、80%；退休人员在一、二、三级医疗机构住院，统筹基金支付比例分别为93%、89.5%、86%。",
+        "derivation": "选取retired_employee在tertiary医院的统筹基金支付比例，保留原文精度。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      },
+      {
+        "evidence_id": "rate-adjustment",
+        "document_id": "guangzhou-employee-benefits-2022",
+        "anchor": "guangzhou-unfiled-adjustment",
+        "supports": [
+          "rate_adjustment_points"
+        ],
+        "quoted_text": "未按规定办理异地就医备案手续进行住院、门诊特定病种治疗发生的基本医疗费用，统筹基金和补助金的支付比例降低10个百分点",
+        "derivation": "原文“降低10个百分点”映射为-10。",
+        "checked_by": "B",
+        "checked_at": "2026-12-06"
+      }
+    ],
+    "required_inputs": [
+      "total_cost_fen",
+      "full_self_pay_fen",
+      "partial_first_self_pay_fen"
+    ],
+    "annual_cap_fen": null,
+    "effective_from": "2022-12-01",
+    "effective_to": "2027-01-01",
+    "version": "1.0.0",
+    "notes": "年度最高支付限额为动态工资倍数，未配置为固定金额；精神病专科或专区、连续住院重新计算起付线及其他特殊待遇未纳入自动测算。"
+  }
+]

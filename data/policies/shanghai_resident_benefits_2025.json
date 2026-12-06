@@ -1,0 +1,97 @@
+{
+  "id": "shanghai-resident-benefits-2025",
+  "title": "上海市人民政府关于印发修订后的《上海市城乡居民基本医疗保险办法》的通知",
+  "document_number": "沪府规〔2025〕12号",
+  "issuer": "上海市人民政府",
+  "published_at": "2026-01-22",
+  "effective_from": "2026-01-01",
+  "effective_to": "2031-01-01",
+  "effective_date_status": "verified",
+  "region_code": "310000",
+  "region_name": "上海市",
+  "region_codes": [
+    "310000"
+  ],
+  "region_role": "both",
+  "policy_type": "benefits",
+  "source_url": "https://www.shanghai.gov.cn/202602zfwj/20260122/dd5803f7d07b4b53ae92f1c1e64e3595.html",
+  "source_domain": "www.shanghai.gov.cn",
+  "source_checked_at": "2026-12-06",
+  "source_status": "official_gov",
+  "retrieved_at": "2026-12-06",
+  "version": "官方原文-2025.12",
+  "tags": [
+    "上海",
+    "上海市",
+    "城乡居民医保",
+    "居民医保",
+    "住院待遇",
+    "起付标准",
+    "支付比例"
+  ],
+  "summary": "上海市城乡居民基本医疗保险住院起付标准、60周岁及以上与60周岁以下人员支付比例和施行有效期的官方政策摘录。",
+  "sections": [
+    {
+      "heading": "住院起付标准",
+      "text": "社区卫生服务中心或者一级医疗机构住院的为50元；二级医疗机构住院的为100元；三级医疗机构住院的为300元。",
+      "anchor": "shanghai-resident-deductible"
+    },
+    {
+      "heading": "60周岁及以上人员住院支付比例",
+      "text": "60周岁及以上人员、重残人员，在社区卫生服务中心或者一级医疗机构住院的支付90%；二级支付80%；三级支付70%。",
+      "anchor": "shanghai-resident-rate-over-60"
+    },
+    {
+      "heading": "60周岁以下人员住院支付比例",
+      "text": "60周岁以下人员，在社区卫生服务中心或者一级医疗机构住院的支付80%；二级支付75%；三级支付60%。",
+      "anchor": "shanghai-resident-rate-under-60"
+    },
+    {
+      "heading": "施行与有效期",
+      "text": "自2026年1月1日起施行，有效期至2030年12月31日。",
+      "anchor": "shanghai-resident-effective-date"
+    }
+  ],
+  "interpretation": {
+    "applicable_conditions": [
+      {
+        "text": "本规则适用于上海市城乡居民基本医疗保险参保人员；成年居民按60周岁及以上、60周岁以下区分住院支付比例。",
+        "anchor": "shanghai-resident-rate-under-60"
+      },
+      {
+        "text": "学生和儿童使用60周岁以下人员的住院支付比例。",
+        "anchor": "shanghai-resident-rate-under-60"
+      }
+    ],
+    "filing_tips": [
+      {
+        "text": "本页只配置住院基本医保待遇，不把门诊起付标准用于住院测算。",
+        "anchor": "shanghai-resident-deductible"
+      }
+    ],
+    "benefit_points": [
+      {
+        "text": "社区卫生服务中心或一级、二级、三级医疗机构住院起付标准分别为50元、100元、300元。",
+        "anchor": "shanghai-resident-deductible"
+      },
+      {
+        "text": "60周岁及以上人员在一级、二级、三级医疗机构住院分别支付90%、80%、70%。",
+        "anchor": "shanghai-resident-rate-over-60"
+      },
+      {
+        "text": "60周岁以下人员在一级、二级、三级医疗机构住院分别支付80%、75%、60%。",
+        "anchor": "shanghai-resident-rate-under-60"
+      }
+    ],
+    "cautions": [
+      {
+        "text": "政策自2026年1月1日起施行，有效期至2030年12月31日；系统按右开区间记为2031年1月1日失效。",
+        "anchor": "shanghai-resident-effective-date"
+      },
+      {
+        "text": "重残人员特殊身份、门诊待遇、大病保险和医疗救助未纳入当前住院规则。",
+        "anchor": "shanghai-resident-rate-over-60"
+      }
+    ]
+  }
+}
