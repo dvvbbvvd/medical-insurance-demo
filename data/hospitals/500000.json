@@ -42,6 +42,78 @@
           "specialty": "心血管内科临床与心血管疾病诊治",
           "official_profile_url": "https://www.xqhospital.com.cn/info/1073/5400.htm",
           "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "cq-xinqiao-doctor-xu-zhi",
+          "name": "徐智",
+          "professional_title": "主任医师",
+          "department_code": "respiratory",
+          "specialty": "肺癌早诊及个体化治疗、肺部小结节、肺部感染和呼吸危重症救治，呼吸专科介入技术",
+          "official_profile_url": "https://www.xqhospital.com.cn/info/1074/8569.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "cq-xinqiao-doctor-yang-qingwu",
+          "name": "杨清武",
+          "professional_title": "主任医师",
+          "department_code": "neurology",
+          "specialty": "急性脑血管病防治的基础与临床转化研究",
+          "official_profile_url": "https://www.xqhospital.com.cn/info/1076/6797.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "cq-xinqiao-doctor-yang-shiming",
+          "name": "杨仕明",
+          "professional_title": "主任医师",
+          "department_code": "gastroenterology",
+          "specialty": "胃黏膜癌变的早期诊断及基因治疗研究",
+          "official_profile_url": "https://www.xqhospital.com.cn/info/1075/8629.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "cq-xinqiao-doctor-zhang-yuping",
+          "name": "张雨平",
+          "professional_title": "主任医师",
+          "department_code": "pediatrics",
+          "specialty": "儿科常见病、早产儿高危儿发育评估及干预、儿童营养保健、儿童神经及心理疾病",
+          "official_profile_url": "https://www.xqhospital.com.cn/info/1098/6668.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "cq-xinqiao-doctor-li-changqing",
+          "name": "李长青",
+          "professional_title": "主任医师",
+          "department_code": "orthopedics",
+          "specialty": "腰椎间盘突出症、腰椎管狭窄症、腰椎不稳及滑脱症、脊柱骨折、颈椎病等疾患的微创外科治疗",
+          "official_profile_url": "https://www.xqhospital.com.cn/info/1083/5439.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "cq-xinqiao-doctor-li-yuanchao",
+          "name": "李元朝",
+          "professional_title": "副主任医师",
+          "department_code": "dermatology",
+          "specialty": "皮肤光电治疗和高原脱发相关研究",
+          "official_profile_url": "https://www.xqhospital.com.cn/info/1094/8359.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "cq-xinqiao-doctor-wu-nan",
+          "name": "吴楠",
+          "professional_title": "副主任医师",
+          "department_code": "ophthalmology",
+          "specialty": "眼底内外科、重症眼外伤救治及玻璃体视网膜手术",
+          "official_profile_url": "https://www.xqhospital.com.cn/info/1108/5495.htm",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "cq-xinqiao-doctor-deng-anchun",
+          "name": "邓安春",
+          "professional_title": "副主任医师",
+          "department_code": "otolaryngology",
+          "specialty": "耳石症诊断和手法复位、眩晕与耳鸣个性化诊治、人工耳蜗植入及中耳疾病诊治",
+          "official_profile_url": "https://www.xqhospital.com.cn/info/1095/6696.htm",
+          "source_checked_at": "2026-12-05"
         }
       ],
       "reviews": [],

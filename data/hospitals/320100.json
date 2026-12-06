@@ -42,6 +42,78 @@
           "specialty": "心血管内科与冠心病介入诊疗",
           "official_profile_url": "https://www.njglyy.com/ksdh/zj_detail.aspx?id=261&mtt=26",
           "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "nj-gulou-doctor-xiao-yonglong",
+          "name": "肖永龙",
+          "professional_title": "主任医师",
+          "department_code": "respiratory",
+          "specialty": "呼吸罕见病、间质性肺病、睡眠呼吸障碍疾病和肺小结节诊疗",
+          "official_profile_url": "https://www.njglyy.com/ksdh/zj_detail.aspx?id=340&mtt=28",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "nj-gulou-doctor-wang-chong",
+          "name": "王翀",
+          "professional_title": "主任医师",
+          "department_code": "neurology",
+          "specialty": "脑血管病、周围神经病、癫痫尤其是难治性癫痫",
+          "official_profile_url": "https://www.njglyy.com/ksdh/zj_detail.aspx?id=172&mtt=11",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "nj-gulou-doctor-yu-chenggong",
+          "name": "于成功",
+          "professional_title": "主任医师",
+          "department_code": "gastroenterology",
+          "specialty": "炎症性肠病的中西医免疫治疗，胰腺炎，Barrett食管，消化道肿瘤早期诊治以及疑难病诊治",
+          "official_profile_url": "https://www.njglyy.com/ksdh/zj_detail.aspx?id=90&mtt=10",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "nj-gulou-doctor-liu-guangling",
+          "name": "刘光陵",
+          "professional_title": "主任医师",
+          "department_code": "pediatrics",
+          "specialty": "儿童免疫低下所致反复呼吸道感染和儿童肾病诊治",
+          "official_profile_url": "https://www.njglyy.com/ksdh/zj_detail.aspx?id=889&mtt=104",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "nj-gulou-doctor-chen-yixin",
+          "name": "陈一心",
+          "professional_title": "主任医师",
+          "department_code": "orthopedics",
+          "specialty": "骨折的微创治疗",
+          "official_profile_url": "https://www.njglyy.com/ksdh/zj_detail.aspx?id=177&mtt=6",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "nj-gulou-doctor-bao-jun",
+          "name": "包军",
+          "professional_title": "主任医师",
+          "department_code": "dermatology",
+          "specialty": "痤疮及性病诊治，脱发门诊，皮肤激光美容和皮肤外科",
+          "official_profile_url": "https://www.njglyy.com/ksdh/zj_detail.aspx?id=456&mtt=25",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "nj-gulou-doctor-xie-zhenggao",
+          "name": "解正高",
+          "professional_title": "主任医师",
+          "department_code": "ophthalmology",
+          "specialty": "玻璃体视网膜显微手术、复杂性白内障超声乳化及严重眼外伤救治",
+          "official_profile_url": "https://www.njglyy.com/ksdh/zj_detail.aspx?id=557&mtt=23",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "nj-gulou-doctor-gao-xia",
+          "name": "高下",
+          "professional_title": "主任医师",
+          "department_code": "otolaryngology",
+          "specialty": "耳聋外科治疗和基础研究，人工耳蜗植入为代表的听觉重建",
+          "official_profile_url": "https://www.njglyy.com/ksdh/zj_detail.aspx?id=586&mtt=22",
+          "source_checked_at": "2026-12-05"
         }
       ],
       "reviews": [],

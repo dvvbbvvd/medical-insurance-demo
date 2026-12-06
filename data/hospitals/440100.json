@@ -42,6 +42,78 @@
           "specialty": "心血管内科临床与高血压诊疗",
           "official_profile_url": "https://www.gdghospital.org.cn/Expertlistt/info_itemid_25506_subjectid_79.html",
           "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "gz-gdph-doctor-gao-xinglin",
+          "name": "高兴林",
+          "professional_title": "主任医师",
+          "department_code": "respiratory",
+          "specialty": "慢性咳嗽、哮喘、感染、肿瘤的诊治",
+          "official_profile_url": "https://www.gdghospital.org.cn/Expertlistt/info_itemid_33972_subjectid_19.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "gz-gdph-doctor-wang-lijuan",
+          "name": "王丽娟",
+          "professional_title": "一级主任医师",
+          "department_code": "neurology",
+          "specialty": "帕金森病、脑血管病、记忆障碍等的临床诊治及研究",
+          "official_profile_url": "https://www.gdghospital.org.cn/Expertlistt/info_itemid_24878_subjectid_44.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "gz-gdph-doctor-sha-weihong",
+          "name": "沙卫红",
+          "professional_title": "主任医师",
+          "department_code": "gastroenterology",
+          "specialty": "消化性溃疡、胃食管返流病、功能性消化不良及脂肪肝、肝硬化、胆石症、胰腺炎、炎症性肠病等疾病的诊治及其内镜下的诊断与治疗",
+          "official_profile_url": "https://www.gdghospital.org.cn/Expertlistt/info_itemid_24663_subjectid_17.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "gz-gdph-doctor-yang-min",
+          "name": "杨敏",
+          "professional_title": "主任医师",
+          "department_code": "pediatrics",
+          "specialty": "儿科常见病诊治，对儿童胃十二指肠疾病、幽门螺杆菌感染、反流性食管病、急慢性腹泻、急慢性胰腺炎、便秘等有丰富的临床经验",
+          "official_profile_url": "https://www.gdghospital.org.cn/Expertlistt/info_itemid_34627_subjectid_55.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "gz-gdph-doctor-zheng-qiujian",
+          "name": "郑秋坚",
+          "professional_title": "主任医师",
+          "department_code": "orthopedics",
+          "specialty": "股骨头坏死、关节软骨损伤的修复等复杂问题研究",
+          "official_profile_url": "https://www.gdghospital.org.cn/Expertlistt/info_itemid_24830_subjectid_49.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "gz-gdph-doctor-shen-zhu",
+          "name": "沈柱",
+          "professional_title": "主任医师",
+          "department_code": "dermatology",
+          "specialty": "银屑病、特应性皮炎、皮肤感染、罕见及疑难皮肤病诊治",
+          "official_profile_url": "https://www.gdghospital.org.cn/Expertlistt/info_itemid_34870_subjectid_22.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "gz-gdph-doctor-yang-xiaohong",
+          "name": "杨小红",
+          "professional_title": "主任医师",
+          "department_code": "ophthalmology",
+          "specialty": "眼底病、视光学和眼健康管理",
+          "official_profile_url": "https://www.gdghospital.org.cn/Expertlistt/info_itemid_24981_subjectid_46.html",
+          "source_checked_at": "2026-12-05"
+        },
+        {
+          "doctor_id": "gz-gdph-doctor-ge-pingjiang",
+          "name": "葛平江",
+          "professional_title": "主任医师",
+          "department_code": "otolaryngology",
+          "specialty": "耳鼻咽喉头颈外科临床工作，嗓音及相关疾病诊治",
+          "official_profile_url": "https://www.gdghospital.org.cn/Expertlistt/info_itemid_24944_subjectid_45.html",
+          "source_checked_at": "2026-12-05"
         }
       ],
       "reviews": [],
