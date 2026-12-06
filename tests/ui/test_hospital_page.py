@@ -59,3 +59,25 @@ def test_changing_department_invalidates_previous_recommendation() -> None:
     assert "使用说明" in visible
     assert "科室匹配：心血管内科" not in visible
     assert "recommendation_response" not in app.session_state
+
+
+def test_city_page_shows_actual_direct_coverage_summary() -> None:
+    app = hospital_app()
+    app.selectbox(key="city_code").select("北京市").run(timeout=10)
+
+    captions = [item.value for item in app.caption]
+    assert any("直接匹配" in text and "个科室" in text for text in captions)
+
+
+def test_fallback_department_is_marked_unverified_and_unscored() -> None:
+    app = hospital_app()
+    app.selectbox(key="city_code").select("北京市")
+    app.text_area(key="condition_text").set_value("需要妇产科咨询")
+    app.selectbox(key="department_code").select("妇产科")
+    app.button(key="recommend").click().run(timeout=10)
+
+    visible = "\n".join(item.value for item in app.markdown)
+    warnings = "\n".join(item.value for item in app.warning)
+    assert "该科室的医生匹配尚未核验" in f"{visible}\n{warnings}"
+    assert "这些医院不是按该科室质量排序" in visible
+    assert "当前可比得分" not in visible

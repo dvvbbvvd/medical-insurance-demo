@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from medical_insurance.models import HospitalScore
+from medical_insurance.models import HospitalEvidence, HospitalScore
 from medical_insurance.recommendation import HospitalRecommendation
 
 
@@ -136,4 +136,21 @@ def render_hospital_card(
     st.info("医院信息可能变动，就诊前请以医院官方发布为准。")
 
 
-__all__ = ["render_hospital_card"]
+def render_fallback_hospital_card(
+    hospital: HospitalEvidence,
+    department_label: str,
+) -> None:
+    """渲染未评分兜底医院，不展示或生成科室质量得分。"""
+
+    st.markdown(f"### {hospital.name}")
+    st.markdown(
+        f"**目标科室：** {department_label}  \n"
+        f"**医院等级：** {hospital.hospital_level.value}  \n"
+        f"**地址：** {hospital.address}  \n"
+        f"**官网：** [{hospital.name}]({hospital.official_site_url})  \n"
+        f"**资料核验日期：** {hospital.checked_at.isoformat()}"
+    )
+    st.markdown("**该科室的医生匹配尚未核验。**")
+
+
+__all__ = ["render_fallback_hospital_card", "render_hospital_card"]

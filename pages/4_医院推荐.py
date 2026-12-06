@@ -22,7 +22,10 @@ from medical_insurance.recommendation import (
     RecommendationResponse,
 )
 from medical_insurance.regions import RegionCatalog
-from medical_insurance.ui.evidence_cards import render_hospital_card
+from medical_insurance.ui.evidence_cards import (
+    render_fallback_hospital_card,
+    render_hospital_card,
+)
 from medical_insurance.ui.runtime import RuntimeUnavailable, get_runtime
 
 CATALOG_DIR = DEFAULT_POLICIES_DIR.parent / "catalog"
@@ -147,6 +150,18 @@ city = next(
     for city in cities_by_province[province_code]
     if city.name == city_name
 )
+direct_count, department_count = (
+    runtime.hospital_recommender.direct_department_coverage(
+        city.code,
+        [item["code"] for item in departments.values()],
+        date.today(),
+    )
+)
+coverage_percent = round(direct_count / department_count * 100)
+st.caption(
+    f"当前城市直接匹配 {direct_count}/{department_count} 个科室"
+    f"（{coverage_percent}%）"
+)
 
 st.text_area(
     "描述病情、症状或希望就诊的科室",
@@ -260,6 +275,22 @@ if response.status == "department_required":
             "病情可能涉及：" + "、".join(response.mapping.labels)
             + "。请在上方“科室”中明确选择，然后再次获取推荐。"
         )
+    st.stop()
+
+if response.status == "same_city_fallback":
+    department_label = next(
+        (
+            item["label"]
+            for item in departments.values()
+            if item["code"] == response.selected_department
+        ),
+        response.selected_department or "已选科室",
+    )
+    st.warning("该科室的医生匹配尚未核验。")
+    st.markdown(f"### 同城医院候选 · {department_label}")
+    for hospital in response.fallback_hospitals:
+        render_fallback_hospital_card(hospital, department_label)
+    st.markdown("这些医院不是按该科室质量排序，也不能替代分诊。")
     st.stop()
 
 if response.status in {
