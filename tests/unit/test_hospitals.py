@@ -7,9 +7,125 @@ import pytest
 from pydantic import ValidationError
 
 from medical_insurance.hospitals import HospitalCatalog
+from medical_insurance.models import HospitalEvidence
 
 FIXTURES = Path("tests/fixtures/hospitals")
 REVIEW_SOURCES = Path("data/catalog/review_sources.json")
+
+
+def _specialty(
+    source_id: str,
+    designation: str,
+    strength_summary: str = "",
+    focus_terms: list[str] | None = None,
+) -> dict[str, object]:
+    return {
+        "department_code": "cardiology",
+        "department_name": "心血管内科",
+        "designation": designation,
+        "strength_summary": strength_summary,
+        "focus_terms": focus_terms or [],
+        "source": {
+            "source_id": source_id,
+            "institution": "测试医院",
+            "url": "https://hospital.example/department",
+            "title": f"测试科室来源 {source_id}",
+            "published_at": None,
+            "checked_at": "2026-12-01",
+        },
+    }
+
+
+def _make_hospital(
+    specialties: list[dict[str, object]],
+) -> HospitalEvidence:
+    return HospitalEvidence.model_validate(
+        {
+            "hospital_id": "model-test-hospital",
+            "name": "测试医院",
+            "city_code": "110000",
+            "address": "北京市测试路 1 号",
+            "hospital_level": "tertiary",
+            "emergency_department": True,
+            "official_site_url": "https://hospital.example",
+            "grade_sources": [
+                {
+                    "source_id": "model-test-grade",
+                    "institution": "测试卫生健康部门",
+                    "url": "https://hospital.example/grade",
+                    "title": "测试医院等级来源",
+                    "published_at": None,
+                    "checked_at": "2026-12-01",
+                }
+            ],
+            "specialties": specialties,
+            "doctors": [],
+            "reviews": [],
+            "checked_at": "2026-12-01",
+            "next_review_at": "2027-12-01",
+        }
+    )
+
+
+def test_same_department_allows_government_and_hospital_evidence() -> None:
+    hospital = _make_hospital(
+        specialties=[
+            _specialty(
+                "specialty-national",
+                "national_key_specialty",
+                "冠心病国家临床重点专科",
+                ["冠心病"],
+            ),
+            _specialty(
+                "specialty-center",
+                "hospital_distinctive_center",
+                "医院官网设有冠心病介入诊疗中心",
+                ["冠心病", "介入治疗"],
+            ),
+        ]
+    )
+
+    assert len(hospital.specialties) == 2
+    assert (
+        hospital.specialties[1].designation.value
+        == "hospital_distinctive_center"
+    )
+    assert hospital.specialties[1].focus_terms == ["冠心病", "介入治疗"]
+
+
+def test_legacy_specialty_without_new_fields_still_loads() -> None:
+    hospital = _make_hospital(
+        specialties=[_specialty("legacy-specialty", "national_key_specialty")]
+    )
+
+    assert hospital.specialties[0].strength_summary == ""
+    assert hospital.specialties[0].focus_terms == []
+
+
+def test_duplicate_department_designation_and_url_is_rejected() -> None:
+    with pytest.raises(ValidationError, match="同一科室、证据类型和 URL 不能重复"):
+        _make_hospital(
+            specialties=[
+                _specialty("duplicate-a", "provincial_key_specialty"),
+                _specialty("duplicate-b", "provincial_key_specialty"),
+            ]
+        )
+
+
+def test_duplicate_source_id_across_grade_and_strength_is_rejected() -> None:
+    specialty = _specialty("model-test-grade", "national_key_specialty")
+
+    with pytest.raises(ValidationError, match="来源 ID 必须唯一"):
+        _make_hospital(specialties=[specialty])
+
+
+def test_hospital_self_reported_strength_requires_summary() -> None:
+    with pytest.raises(ValidationError, match="医院官网自述优势必须填写优势摘要"):
+        _make_hospital(
+            specialties=[
+                _specialty("hospital-center", "hospital_distinctive_center")
+            ]
+        )
 
 
 def test_review_rating_cannot_exceed_its_scale() -> None:

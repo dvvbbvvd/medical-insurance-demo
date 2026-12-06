@@ -110,6 +110,8 @@ class DesignationKind(StrEnum):
     provincial_key_specialty = "provincial_key_specialty"
     regional_medical_center = "regional_medical_center"
     government_recognized = "government_recognized"
+    hospital_distinctive_center = "hospital_distinctive_center"
+    hospital_feature_clinic = "hospital_feature_clinic"
 
 
 class SplitName(StrEnum):
@@ -749,7 +751,18 @@ class SpecialtyEvidence(DomainModel):
     department_code: str = Field(min_length=1)
     department_name: str = Field(min_length=1)
     designation: DesignationKind
+    strength_summary: str = ""
+    focus_terms: list[str] = Field(default_factory=list)
     source: SourceEvidence
+
+    @model_validator(mode="after")
+    def validate_hospital_reported_strength(self) -> SpecialtyEvidence:
+        if self.designation in {
+            DesignationKind.hospital_distinctive_center,
+            DesignationKind.hospital_feature_clinic,
+        } and not self.strength_summary:
+            raise ValueError("医院官网自述优势必须填写优势摘要")
+        return self
 
 
 class DoctorEvidence(DomainModel):
@@ -818,9 +831,12 @@ class HospitalEvidence(DomainModel):
         doctor_ids = [doctor.doctor_id for doctor in self.doctors]
         if len(doctor_ids) != len(set(doctor_ids)):
             raise ValueError("医生 ID 必须唯一")
-        specialty_codes = [item.department_code for item in self.specialties]
-        if len(specialty_codes) != len(set(specialty_codes)):
-            raise ValueError("重点专科代码必须唯一")
+        specialty_keys = [
+            (item.department_code, item.designation, str(item.source.url))
+            for item in self.specialties
+        ]
+        if len(specialty_keys) != len(set(specialty_keys)):
+            raise ValueError("同一科室、证据类型和 URL 不能重复")
         source_ids = [
             *(source.source_id for source in self.grade_sources),
             *(item.source.source_id for item in self.specialties),
