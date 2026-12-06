@@ -213,18 +213,20 @@ def _score_doctor_evidence(
     symptom_terms: list[str],
     as_of: date,
     config: RecommendationConfig,
-) -> tuple[int | None, list[str], list[str]]:
+) -> tuple[int | None, list[str], list[str], bool]:
     if not (hospital.checked_at <= as_of <= hospital.next_review_at):
         return (
             None,
             ["医院公开资料已过期，医生资料不计入当前匹配分。"],
             [],
+            False,
         )
 
     normalized_terms = [
         normalize_text(term) for term in symptom_terms if normalize_text(term)
     ]
     candidates: list[tuple[int, str]] = []
+    symptom_direction_matched = False
     stale_count = 0
     for doctor in hospital.doctors:
         if doctor.department_code != department_code:
@@ -244,6 +246,7 @@ def _score_doctor_evidence(
         symptom_match = any(
             term in normalized_specialty for term in normalized_terms
         )
+        symptom_direction_matched = symptom_direction_matched or symptom_match
         points = (
             title_points
             + config.doctor_department_points
@@ -260,14 +263,14 @@ def _score_doctor_evidence(
         reason = "没有当前有效的目标科室医生公开资料，不计医生匹配分。"
         if stale_count:
             reason = "目标科室医生公开资料已超过核验有效期，不计医生匹配分。"
-        return None, [reason], []
+        return None, [reason], [], False
 
     best_points, best_detail = max(
         candidates,
         key=lambda candidate: (-candidate[0], candidate[1]),
     )
     reason, doctor_id = best_detail.rsplit("|", maxsplit=1)
-    return best_points, [reason], [doctor_id]
+    return best_points, [reason], [doctor_id], symptom_direction_matched
 
 
 def _score_review_evidence(
@@ -351,7 +354,12 @@ def score_hospital(
         as_of,
         config,
     )
-    doctor_points, doctor_reasons, doctor_ids = _score_doctor_evidence(
+    (
+        doctor_points,
+        doctor_reasons,
+        doctor_ids,
+        symptom_direction_matched,
+    ) = _score_doctor_evidence(
         hospital,
         department_code,
         symptom_terms,
@@ -372,7 +380,33 @@ def score_hospital(
     else:
         comparable = round(official_points + doctor_points + review_points, 1)
 
+    normalized_terms = [
+        normalize_text(term) for term in symptom_terms if normalize_text(term)
+    ]
+    matching_specialties = [
+        specialty
+        for specialty in hospital.specialties
+        if specialty.department_code == department_code
+    ]
+    symptom_focus_matched = any(
+        normalized_focus in normalized_term
+        or normalized_term in normalized_focus
+        for specialty in matching_specialties
+        for focus in specialty.focus_terms
+        if (normalized_focus := normalize_text(focus))
+        for normalized_term in normalized_terms
+    )
+    if symptom_focus_matched:
+        distinctive_match_level = "symptom"
+    elif matching_specialties:
+        distinctive_match_level = "department"
+    elif symptom_direction_matched:
+        distinctive_match_level = "doctor"
+    else:
+        distinctive_match_level = "none"
+
     return HospitalScore(
+        distinctive_match_level=distinctive_match_level,
         official_points=official_points,
         doctor_points=doctor_points,
         review_points=review_points,
@@ -562,6 +596,12 @@ class HospitalRecommender:
 
         ranked.sort(
             key=lambda item: (
+                -{
+                    "symptom": 3,
+                    "department": 2,
+                    "doctor": 1,
+                    "none": 0,
+                }[item.score.distinctive_match_level],
                 -item.score.total_or_comparable_points,
                 item.hospital.name,
                 item.hospital.hospital_id,

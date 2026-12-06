@@ -864,6 +864,7 @@ class ReviewSourceConfig(DomainModel):
 class HospitalScore(DomainModel):
     """医院证据分；缺失维度保持 None，不用零分或满分代替。"""
 
+    distinctive_match_level: Literal["symptom", "department", "doctor", "none"]
     official_points: int | None = Field(default=None, ge=0, le=45)
     doctor_points: int | None = Field(default=None, ge=0, le=30)
     review_points: float | None = Field(default=None, ge=0, le=25)

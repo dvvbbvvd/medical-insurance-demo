@@ -194,6 +194,74 @@ def test_specialty_points_follow_designation_and_cap_at_twenty(
     assert "科室独特优势" in "\n".join(result.reasons)
 
 
+def test_distinctive_match_level_prioritizes_official_focus_terms(
+    make_hospital: Callable[..., HospitalEvidence],
+) -> None:
+    config = RecommendationConfig.from_file(WEIGHTS)
+    hospital = make_hospital(
+        specialties=[
+            {
+                "department_code": "cardiology",
+                "department_name": "心血管内科",
+                "designation": "hospital_distinctive_center",
+                "strength_summary": "医院官网设有冠心病介入诊疗中心",
+                "focus_terms": ["冠心病"],
+                "source": {
+                    "source_id": "match-center",
+                    "institution": "测试医院",
+                    "url": "https://hospital.example/match-center",
+                    "title": "冠心病介入诊疗中心",
+                    "published_at": None,
+                    "checked_at": "2026-12-01",
+                },
+            }
+        ]
+    )
+
+    matched = score_hospital(
+        hospital,
+        "cardiology",
+        ["冠心病"],
+        date(2026, 12, 5),
+        config,
+    )
+    unmatched = score_hospital(
+        hospital,
+        "cardiology",
+        ["胸闷"],
+        date(2026, 12, 5),
+        config,
+    )
+
+    assert matched.distinctive_match_level == "symptom"
+    assert unmatched.distinctive_match_level == "department"
+
+
+def test_doctor_direction_is_a_distinctive_strength_only_when_symptom_matches(
+    make_hospital: Callable[..., HospitalEvidence],
+) -> None:
+    config = RecommendationConfig.from_file(WEIGHTS)
+    hospital = make_hospital(specialties=[])
+
+    matched = score_hospital(
+        hospital,
+        "cardiology",
+        ["冠心病"],
+        date(2026, 12, 5),
+        config,
+    )
+    unmatched = score_hospital(
+        hospital,
+        "cardiology",
+        ["高血压"],
+        date(2026, 12, 5),
+        config,
+    )
+
+    assert matched.distinctive_match_level == "doctor"
+    assert unmatched.distinctive_match_level == "none"
+
+
 def test_large_moderate_sample_is_scored_but_single_review_is_insufficient(
     make_hospital: Callable[..., HospitalEvidence],
 ) -> None:
@@ -227,7 +295,7 @@ def test_stale_doctor_evidence_has_no_doctor_score(
     config = RecommendationConfig.from_file(WEIGHTS)
 
     result = score_hospital(
-        make_hospital(doctor_checked_at="2024-01-01"),
+        make_hospital(specialties=[], doctor_checked_at="2024-01-01"),
         "cardiology",
         ["胸闷"],
         date(2026, 12, 5),
@@ -237,6 +305,7 @@ def test_stale_doctor_evidence_has_no_doctor_score(
     assert result.doctor_status == "insufficient"
     assert result.doctor_points is None
     assert result.total_or_comparable_points is None
+    assert result.distinctive_match_level == "none"
 
 
 def test_expired_review_is_not_used(

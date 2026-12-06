@@ -5,6 +5,7 @@ import pytest
 
 from medical_insurance.emergency import EmergencyDetector
 from medical_insurance.hospitals import HospitalCatalog
+from medical_insurance.models import DesignationKind
 from medical_insurance.recommendation import (
     DepartmentMapper,
     HospitalRecommender,
@@ -112,6 +113,115 @@ def test_explicit_department_allows_ranking(
     assert response.hospitals[0].hospital.city_code == "110000"
     assert response.hospitals[0].score.total_or_comparable_points is not None
     assert response.fallback_hospitals == []
+
+
+def test_symptom_matched_strength_ranks_before_higher_unmatched_score() -> None:
+    base_catalog = HospitalCatalog.from_directory(
+        HOSPITALS,
+        Path("data/catalog/review_sources.json"),
+    )
+    base = base_catalog.get("fixture-beijing-a").model_copy(deep=True)
+
+    hospital_a = base.model_copy(deep=True)
+    hospital_a.hospital_id = "rank-strength-a"
+    hospital_a.name = "测试医院甲"
+    source_a = hospital_a.specialties[0].source.model_copy(
+        update={
+            "source_id": "rank-strength-a-source",
+            "url": "https://example.com/rank-strength-a",
+        }
+    )
+    hospital_a.specialties = [
+        hospital_a.specialties[0].model_copy(
+            update={
+                "designation": DesignationKind.hospital_distinctive_center,
+                "strength_summary": "医院官网设有胸闷专病中心",
+                "focus_terms": ["胸闷"],
+                "source": source_a,
+            }
+        )
+    ]
+    hospital_a.doctors = [
+        hospital_a.doctors[0].model_copy(
+            update={
+                "doctor_id": "rank-strength-a-doctor",
+                "official_profile_url": "https://example.com/rank-strength-a-doctor",
+            }
+        )
+    ]
+    hospital_a.reviews = []
+
+    hospital_b = base.model_copy(deep=True)
+    hospital_b.hospital_id = "rank-strength-b"
+    hospital_b.name = "测试医院乙"
+    hospital_b.official_site_url = "https://example.com/rank-strength-b"
+    hospital_b.grade_sources = [
+        hospital_b.grade_sources[0].model_copy(
+            update={
+                "source_id": "rank-strength-b-grade",
+                "url": "https://example.com/rank-strength-b-grade",
+            }
+        )
+    ]
+    hospital_b.specialties = [
+        hospital_b.specialties[0].model_copy(
+            update={
+                "strength_summary": "肺炎国家临床重点专科",
+                "focus_terms": ["肺炎"],
+                "source": hospital_b.specialties[0].source.model_copy(
+                    update={
+                        "source_id": "rank-strength-b-source-1",
+                        "url": "https://example.com/rank-strength-b-source-1",
+                    }
+                ),
+            }
+        ),
+        hospital_b.specialties[0].model_copy(
+            update={
+                "strength_summary": "肺部感染国家临床重点专科",
+                "focus_terms": ["肺炎"],
+                "source": hospital_b.specialties[0].source.model_copy(
+                    update={
+                        "source_id": "rank-strength-b-source-2",
+                        "url": "https://example.com/rank-strength-b-source-2",
+                    }
+                ),
+            }
+        ),
+    ]
+    hospital_b.doctors = [
+        hospital_b.doctors[0].model_copy(
+            update={
+                "doctor_id": "rank-strength-b-doctor",
+                "specialty": "高血压",
+                "official_profile_url": "https://example.com/rank-strength-b-doctor",
+            }
+        )
+    ]
+    hospital_b.reviews = []
+
+    recommender = HospitalRecommender(
+        catalog=HospitalCatalog([hospital_a, hospital_b]),
+        mapper=DepartmentMapper.from_file(MAP),
+        emergency_detector=EmergencyDetector.from_file(EMERGENCY),
+        config=RecommendationConfig.from_file(WEIGHTS),
+    )
+
+    response = recommender.recommend(
+        RecommendationRequest(
+            city_code="110000",
+            description="最近胸闷",
+            department_code="cardiology",
+            as_of=date(2026, 12, 5),
+        )
+    )
+
+    assert response.hospitals[0].hospital.name == "测试医院甲"
+    assert response.hospitals[0].score.distinctive_match_level == "symptom"
+    assert (
+        response.hospitals[0].score.total_or_comparable_points
+        < response.hospitals[1].score.total_or_comparable_points
+    )
 
 
 def test_missing_department_returns_same_city_fallback(
