@@ -18,7 +18,12 @@ def test_readme_explains_history_and_rule_gap_boundaries() -> None:
     assert "MEDICAL_INSURANCE_HISTORY_MODE=session" in text
     assert "条件不足" in text
     assert "不代表最终结算结果" in text
-    assert "当前没有完整可计算规则" in text
+    assert "14 份官方政策" in text
+    assert "174 条真实住院规则" in text
+    assert "8 条规则缺口" in text
+    assert "北京、天津、上海、广州、杭州五城真实规则可计算" in text
+    assert "重庆、南京、哈尔滨、西安及其他证据不足情形继续展示“条件不足”" in text
+    assert "合法候选范围" in text
     assert "DEMO-A" not in text
     assert "DEMO-B" not in text
 

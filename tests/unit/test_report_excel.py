@@ -27,7 +27,10 @@ def test_workbook_contains_required_sheets_and_disclaimer(
         "政策依据",
         "规则缺口",
     ]
-    assert "课程演示" in workbook["测算结果"]["A1"].value
+    disclaimer = workbook["测算结果"]["A1"].value
+    assert "课程演示" in disclaimer
+    assert "版本化政策规则" in disclaimer
+    assert "内置演示测算规则" not in disclaimer
     exported_steps = [
         row[1].value for row in workbook["计算过程"].iter_rows(min_row=2)
     ]

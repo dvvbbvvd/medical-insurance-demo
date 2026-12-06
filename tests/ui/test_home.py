@@ -15,15 +15,16 @@ def test_home_shows_package_and_disclaimer() -> None:
     assert not app.exception
     assert "课程演示" in visible_markdown
     assert "异地就医医保政策检索与报销测算包" in visible_markdown
-    assert "1.2.0" in visible_markdown
-    assert "2026-12-05" in visible_markdown
+    assert "1.5.0" in visible_markdown
+    assert "2026-12-06" in visible_markdown
     assert "14 个地区" in visible_markdown
     assert "数据核验日期" in visible_markdown
     assert "北京市" in visible_markdown
     assert "广东省" in visible_markdown
     assert "浙江省" in visible_markdown
     assert "已登记来源的官方政策正文" in visible_markdown
-    assert "政策可检索但完整金额规则存在缺口" in visible_markdown
+    assert "广州职工医保住院规则可计算" in visible_markdown
+    assert "北京居民医保住院规则可计算" in visible_markdown
     assert "DEMO-A" not in visible_markdown
 
 

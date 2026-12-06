@@ -650,3 +650,114 @@ SQLite 需要新增或扩展：
 4. 网络评价不足 20 条时不进入综合分，仍显示官方资质和医生证据。
 
 只有以上选择得到确认后，才进入实现计划。
+
+## 21. 2026-12-06 范围测算补充设计
+
+> 用户已要求将精确估算改为官方候选范围估算，并把北京、天津、上海、重庆、南京、哈尔滨、西安、杭州、广州全部接入可计算流程。本节补充已批准方案的实现语义，不改变“双轨数据与可追溯规则引擎”的总体选择。
+
+### 21.1 目标调整
+
+九座城市均需完成“政策可检索”和“至少一个险种可计算”。每个可计算险种还必须覆盖该政策明确支持的人员类别、医院等级和住院次数组合；某一子条件尚未核验时，系统显示缺口，不能用其他条件的数值补齐。
+
+当用户没有提供年龄、缴费档次、退休批次、医院子类型等会改变待遇的条件时，系统返回所有合法官方候选规则形成的支付范围：
+
+```text
+基金支付下限 = min(所有有效候选规则的基金支付额)
+基金支付上限 = max(所有有效候选规则的基金支付额)
+个人负担下限 = 医疗总费用 - 基金支付上限
+个人负担上限 = 医疗总费用 - 基金支付下限
+```
+
+候选只有一个时显示精确金额；候选多于一个时显示范围、候选规则清单和每一项未定条件。范围只表达“仅缺少这些条件造成的政策差异”，不把目录匹配、DRG/DIP、大病保险等未知因素混入其中。
+
+### 21.2 模型扩展
+
+`CalculationInput` 增加可选的规则细分条件：
+
+```text
+- age: int | null
+- contribution_tier: str | null
+- retirement_batch: str | null
+- hospital_subtype: str | null
+```
+
+`PolicyRule` 增加对应条件，空值表示政策不按该条件区分：
+
+```text
+- age_min: int | null
+- age_max: int | null
+- contribution_tier: str | null
+- retirement_batch: str | null
+- hospital_subtype: str | null
+```
+
+新增 `PolicyRule.secondary_payments`，用于上海职工医保“统筹基金最高支付限额以上由附加基金支付 80%”等同一规则内的第二支付层：
+
+```text
+PaymentLayer
+- layer_id: str
+- label: str
+- lower_fen: int
+- upper_fen: int | null
+- rate: Decimal
+- annual_limit_fen: int | null
+- evidence_ids: list[str]
+```
+
+第一层仍由现有 `payment_tiers`、`annual_limit_fen` 计算。第二层只对超过第一层年度限额的同一可支付基数继续计算，不能先删掉超出部分再假装个人全负担。
+
+### 21.3 匹配与缺口门禁
+
+规则匹配分为两阶段：
+
+1. 必修条件必须完全匹配：参保城市、险种、就医范围、备案情形、结算日期、住院次数。
+2. 可选细分条件为 `null` 时，保留所有对该条件有不同取值的规则作为候选；用户提供条件后，只保留与条件一致的规则。
+
+以下任一情况必须返回 `RuleGap`，不得给出金额：
+
+- 缺少起付线、基础支付比例、支付段上下界或必要的年度限额；
+- 支付档位判定基数未核实；
+- 同一具体条件存在互相冲突且无法用版本或生效日期消解的规则；
+- 规则声明的 `required_inputs` 未提供；
+- 来源正文、anchor、字段证据不完整，或政策有效期未核实。
+
+仅因可选的年龄、缴费档次、退休批次、医院子类型未提供而产生多个候选时，不返回 `RuleGap`，而返回 `range_estimated`。
+
+### 21.4 结果状态与展示
+
+新增匹配状态：
+
+```text
+- matched              单一规则，显示精确金额
+- range_estimated      多条候选规则，显示支付和个人负担范围
+- condition_insufficient
+- expired_only
+- not_found
+```
+
+新增范围结果模型：
+
+```text
+ReimbursementRange
+- candidate_results: list[CandidateCalculation]
+- fund_payment_min_fen: int
+- fund_payment_max_fen: int
+- personal_total_min_fen: int
+- personal_total_max_fen: int
+- missing_conditions: list[str]
+- warnings: list[str]
+```
+
+页面在范围模式下显示“基金预计支付 A–B 元”“个人预计负担 C–D 元”，并列出每个候选的规则 ID、适用条件、计算结果和政策链接。Excel 新增“候选范围”工作表；历史记录保存整个范围结果，重新打开时仍显示当时的全部候选和规则快照。
+
+### 21.5 数据交付与验收
+
+每座城市的规则包必须包含：
+
+1. 官方正文 URL、发布机构、文号、发布日期和核验日期；
+2. 起付线、支付比例、限额和所有细分条件的字段级证据；
+3. 至少一个可重复的人工算例；
+4. 一个“条件未选时显示范围”的算例；
+5. 一个“关键字段缺失时不显示金额”的反例。
+
+九城验收顺序为北京、天津、上海、重庆、南京、哈尔滨、西安、杭州、广州。每完成一城即运行规则测试和页面算例；九城全部完成后执行全量 pytest、Ruff、Streamlit 页面测试和线上手工复核。

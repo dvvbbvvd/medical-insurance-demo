@@ -623,8 +623,15 @@ default_treatment = _region_label_for_code(
     region_labels[0],
 )
 
+st.markdown("### 1. 选择参保与就医条件")
+insurance_label = st.selectbox(
+    "基本医疗保险类型",
+    list(INSURANCE_LABELS),
+    key="insurance_type",
+)
+insurance_type = INSURANCE_LABELS[insurance_label]
+
 with st.form("calculation_form"):
-    st.markdown("### 1. 选择参保与就医条件")
     region_column, treatment_column = st.columns(2)
     with region_column:
         insured_label = st.selectbox(
@@ -641,23 +648,14 @@ with st.form("calculation_form"):
             key="treatment_region_code",
         )
 
-    insurance_column, person_column = st.columns(2)
-    with insurance_column:
-        insurance_label = st.selectbox(
-            "基本医疗保险类型",
-            list(INSURANCE_LABELS),
-            key="insurance_type",
-        )
-    insurance_type = INSURANCE_LABELS[insurance_label]
     person_options = list(PERSON_LABELS[insurance_type])
     if st.session_state.get("person_category") not in person_options:
         st.session_state["person_category"] = person_options[0]
-    with person_column:
-        person_label = st.selectbox(
-            "人员类别",
-            person_options,
-            key="person_category",
-        )
+    person_label = st.selectbox(
+        "人员类别",
+        person_options,
+        key="person_category",
+    )
 
     filing_column, hospital_column, sequence_column, date_column = st.columns(4)
     with filing_column:

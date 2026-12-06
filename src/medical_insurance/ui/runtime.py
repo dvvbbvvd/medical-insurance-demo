@@ -52,9 +52,10 @@ def bootstrap_policy_database(
     """首次启动时用版本化 JSON 初始化空政策库。"""
 
     repository = PolicyRepository(db_path)
-    if repository.get_package_info() is not None:
-        return
     package = load_policy_package(policies_dir, rules_dir)
+    imported = repository.get_package_info()
+    if imported is not None and imported.version == package.manifest.version:
+        return
     repository.import_package(package)
 
 

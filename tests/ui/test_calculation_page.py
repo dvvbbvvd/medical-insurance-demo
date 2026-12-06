@@ -248,6 +248,17 @@ def test_public_history_notice_is_visible(app: AppTest) -> None:
     assert "刷新后可能丢失" in info_text
 
 
+def test_resident_insurance_refreshes_person_category_options(
+    app: AppTest,
+) -> None:
+    app.selectbox(key="insurance_type").select("城乡居民医保")
+    app.run(timeout=10)
+
+    person_options = app.selectbox(key="person_category").options
+
+    assert person_options == ["成年居民", "在校学生", "儿童"]
+
+
 def test_matching_rule_shows_calculable_cited_result(app: AppTest) -> None:
     _fill_guangzhou_cross_province_case(app)
     app.button(key="calculate").click().run(timeout=10)
